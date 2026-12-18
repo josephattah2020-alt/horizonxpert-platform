@@ -1,0 +1,695 @@
+/* HORIZONXPERT ADMIN V2.4.2 — brand-led enterprise visual system
+   Scoped to the private administration so the public website is unchanged. */
+.hx-admin-page.hx-admin-app{
+  --hx-ink:#172f4b;
+  --hx-navy:#071b5a;
+  --hx-blue:#0750b7;
+  --hx-blue-soft:#eaf1f8;
+  --hx-orange:#f59e0b;
+  --hx-orange-deep:#e8750a;
+  --hx-gold:#d7a36e;
+  --hx-canvas:#eef3f8;
+  --hx-surface:#ffffff;
+  --hx-line:#dce5ee;
+  --hx-muted:#64778b;
+  background:
+    radial-gradient(900px 420px at 92% -8%,rgba(239,132,47,.10),transparent 62%),
+    radial-gradient(700px 420px at -10% 28%,rgba(28,78,138,.08),transparent 60%),
+    var(--hx-canvas);
+  color:var(--hx-ink);
+}
+.hx-admin-app,
+.hx-admin-app *{box-sizing:border-box}
+.hx-admin-app button,
+.hx-admin-app input,
+.hx-admin-app select,
+.hx-admin-app textarea{font-family:'DM Sans',sans-serif}
+.hx-admin-app button:focus-visible,
+.hx-admin-app a:focus-visible,
+.hx-admin-app input:focus-visible,
+.hx-admin-app select:focus-visible,
+.hx-admin-app textarea:focus-visible{
+  outline:3px solid rgba(239,132,47,.45);
+  outline-offset:3px;
+}
+
+/* Navigation — stronger contrast and a clearer brand signature. */
+.hx-admin-sidebar{
+  background:
+    radial-gradient(440px 300px at 0% 0%,rgba(239,132,47,.19),transparent 66%),
+    radial-gradient(520px 400px at 100% 100%,rgba(36,91,147,.20),transparent 65%),
+    linear-gradient(165deg,#082d79 0%,#071b5a 52%,#03133f 100%);
+  border-right:1px solid rgba(255,255,255,.11);
+  box-shadow:10px 0 34px rgba(10,31,54,.08);
+}
+.hx-admin-sidebar-brand{
+  min-height:62px;
+  padding:2px 8px 20px;
+  border-bottom:1px solid rgba(255,255,255,.14);
+}
+.hx-admin-sidebar-brand-mark{
+  width:46px;height:46px;flex-basis:46px;
+  border-radius:14px;
+  background:linear-gradient(145deg,#ff9a4e 0%,#df762c 55%,#bd5e24 100%);
+  color:#fff;
+  box-shadow:0 9px 22px rgba(2,13,25,.28),inset 0 1px 0 rgba(255,255,255,.3);
+}
+.hx-admin-sidebar-brand strong{font-size:13px;letter-spacing:.09em}
+.hx-admin-sidebar-brand small{font-size:8px;letter-spacing:.24em;color:#c6d4e2}
+.hx-admin-nav-search{
+  min-height:46px;
+  margin:19px 3px 22px;
+  border:1px solid rgba(207,222,236,.20);
+  border-radius:12px;
+  background:rgba(255,255,255,.07);
+  color:#c5d3e0;
+}
+.hx-admin-nav-search:focus-within{
+  border-color:rgba(239,132,47,.78);
+  background:rgba(255,255,255,.105);
+  box-shadow:0 0 0 4px rgba(239,132,47,.12);
+}
+.hx-admin-nav-search input{font-size:12px}
+.hx-admin-nav-search input::placeholder{color:#b2c2d1}
+.hx-admin-nav-group{margin-bottom:23px}
+.hx-admin-nav-heading{
+  padding:0 11px 10px;
+  color:#9eb2c6;
+  font-size:8px;
+  letter-spacing:.2em;
+}
+.hx-admin-nav-item{
+  min-height:46px;
+  margin:3px 0;
+  padding:10px 12px;
+  border-left:3px solid transparent;
+  border-radius:10px;
+  color:#d4dfeb;
+  font-size:11.5px;
+  font-weight:650;
+}
+.hx-admin-nav-item>svg{color:#a9bfd2}
+.hx-admin-nav-item:hover{
+  background:rgba(255,255,255,.085);
+  color:#fff;
+}
+.hx-admin-nav-item:hover>svg{color:#ffb276}
+.hx-admin-nav-item.is-active{
+  border-left-color:#f59e0b;
+  background:linear-gradient(100deg,rgba(239,132,47,.24),rgba(255,255,255,.09));
+  color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 8px 18px rgba(2,14,26,.12);
+}
+.hx-admin-nav-item.is-active>svg{color:#ffb52e}
+.hx-admin-nav-item.is-planned{color:#a9bac9;opacity:.88}
+.hx-admin-nav-item.is-planned small{
+  border:1px solid rgba(255,255,255,.10);
+  border-radius:20px;
+  background:rgba(255,255,255,.08);
+  color:#d1dce6;
+  padding:4px 7px;
+  font-size:7px;
+}
+.hx-admin-nav-planned-group{border-top-color:rgba(255,255,255,.14)}
+.hx-admin-sidebar-bottom{border-top-color:rgba(255,255,255,.15)}
+.hx-admin-sidebar-account{padding:10px 7px 15px}
+.hx-admin-sidebar-avatar{
+  width:42px;height:42px;flex-basis:42px;
+  border:2px solid rgba(255,255,255,.42);
+  box-shadow:0 4px 14px rgba(0,0,0,.22);
+}
+.hx-admin-sidebar-account strong{font-size:10.5px}
+.hx-admin-sidebar-account small{font-size:8.5px;color:#b8c8d6}
+.hx-admin-public-link{
+  min-height:40px;
+  border:1px solid rgba(255,255,255,.09);
+  border-radius:10px;
+  background:rgba(255,255,255,.045);
+  color:#e1eaf2;
+  font-size:10.5px;
+}
+.hx-admin-public-link svg{color:#ffb52e}
+.hx-admin-public-link:hover{border-color:rgba(239,132,47,.38);background:rgba(255,255,255,.09)}
+
+/* Main application header and page canvas. */
+.hx-admin-main-header{
+  min-height:82px;
+  padding:13px clamp(17px,2.7vw,38px);
+  border-bottom:1px solid #dfe7ef;
+  background:rgba(255,255,255,.94);
+  box-shadow:0 5px 24px rgba(17,44,72,.055);
+}
+.hx-admin-main-header:after{
+  content:"";
+  position:absolute;
+  left:0;right:0;bottom:-1px;height:2px;
+  background:linear-gradient(90deg,#0750b7 0%,#2675c8 38%,#f59e0b 72%,rgba(239,132,47,0) 100%);
+  opacity:.62;
+  pointer-events:none;
+}
+.hx-admin-header-context>span{
+  color:#9a6945;
+  font-size:8px;
+  letter-spacing:.17em;
+}
+.hx-admin-header-context h1{
+  color:var(--hx-ink);
+  font-size:19px;
+  letter-spacing:-.045em;
+}
+.hx-admin-header-refresh,
+.hx-admin-header-signout,
+.hx-admin-mobile-menu{
+  min-height:39px;
+  border:1px solid #dbe4ed;
+  border-radius:10px;
+  background:#fff;
+  color:#3e5a7a;
+  box-shadow:0 2px 6px rgba(18,46,73,.025);
+}
+.hx-admin-header-refresh:hover,
+.hx-admin-header-signout:hover,
+.hx-admin-mobile-menu:hover{
+  border-color:#f3c36a;
+  background:#fff8e8;
+  color:#a85f00;
+}
+.hx-admin-header-user{border-left-color:#e2e9ef}
+.hx-admin-header-user strong{color:#183a70;font-size:10.5px}
+.hx-admin-header-user small{color:#788b9d}
+.hx-admin-header-avatar.hx-admin-avatar-button{
+  width:38px;height:38px;flex-basis:38px;
+  border:2px solid #fff!important;
+  box-shadow:0 0 0 1px #d9e2eb,0 3px 10px rgba(20,48,75,.12);
+}
+.hx-admin-avatar-edit{
+  width:17px;height:17px;
+  background:var(--hx-orange);
+  box-shadow:0 1px 4px rgba(0,0,0,.22);
+}
+.hx-admin-content{
+  max-width:1740px;
+  padding:27px clamp(16px,2.7vw,38px) 22px;
+}
+.hx-admin-content .hx-admin-footer{
+  border-top-color:#dbe4ed;
+  color:#8191a1;
+}
+
+/* Dashboard hero — executive control-room identity. */
+.hx-v24-dashboard{padding:25px clamp(14px,2.2vw,32px) 38px}
+.hx-v24-command-hero{
+  min-height:222px;
+  padding:31px clamp(22px,3vw,40px);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:20px;
+  background:
+    radial-gradient(ellipse at 82% 18%,rgba(239,132,47,.28),transparent 31%),
+    radial-gradient(ellipse at 16% 110%,rgba(42,103,163,.28),transparent 42%),
+    linear-gradient(116deg,#071b5a 0%,#0a347f 52%,#0b58b5 100%);
+  box-shadow:0 18px 42px rgba(12,39,72,.17);
+}
+.hx-v24-command-hero:before{
+  opacity:.9;
+  background:
+    linear-gradient(90deg,transparent 49.8%,rgba(255,255,255,.035) 50%,transparent 50.2%),
+    linear-gradient(0deg,transparent 49.8%,rgba(255,255,255,.03) 50%,transparent 50.2%);
+  background-size:34px 34px;
+  mask-image:linear-gradient(90deg,transparent 12%,#000 70%);
+}
+.hx-v24-command-title-row h2{font-size:clamp(27px,3.3vw,39px)}
+.hx-v24-command-copy>p{color:#d8e4ef;font-size:12.5px}
+.hx-v24-live-state{
+  border-color:rgba(132,218,169,.28);
+  background:rgba(37,137,91,.19);
+}
+.hx-v24-role-chip,
+.hx-v24-date-chip,
+.hx-v24-role-count{
+  min-height:31px;
+  border-radius:9px;
+  background:rgba(255,255,255,.09);
+  border-color:rgba(255,255,255,.17);
+}
+.hx-v24-role-chip svg{color:#ffd078}
+.hx-v24-profile-avatar{
+  width:82px;height:82px;
+  border:3px solid #fff;
+  background:linear-gradient(145deg,#ffcf9f,#f5a623);
+  box-shadow:0 10px 28px rgba(0,0,0,.28),0 0 0 8px rgba(255,255,255,.045);
+}
+.hx-v24-profile-card{
+  border-color:rgba(255,255,255,.2);
+  background:rgba(7,25,45,.86);
+  box-shadow:0 12px 28px rgba(0,0,0,.2);
+}
+.hx-v24-profile-card small{color:#ffd078}
+.hx-v24-source-note{
+  border-color:#dce6ef;
+  border-left:3px solid #f59e0b;
+  border-radius:10px;
+  background:rgba(255,255,255,.88);
+  color:#63788d;
+  box-shadow:0 4px 14px rgba(21,48,74,.025);
+}
+.hx-v24-source-note svg{color:#1c5790}
+
+/* Dashboard sections and KPI cards. */
+.hx-v2-section{margin-top:27px}
+.hx-v2-section-head{margin-bottom:15px}
+.hx-v2-section-head h3{
+  color:#092d68;
+  font-size:20px;
+  letter-spacing:-.04em;
+}
+.hx-v2-eyebrow{color:#bd7900;font-size:8px;letter-spacing:.2em}
+.hx-v2-date{
+  border:1px solid #dce5ed;
+  background:#f7f9fb;
+  color:#60768a;
+}
+.hx-v2-metrics{gap:14px}
+.hx-v24-metric{
+  min-height:153px;
+  padding:18px 18px 17px;
+  border:1px solid #dfe7ef;
+  border-radius:15px;
+  background:linear-gradient(150deg,#fff 0%,#fbfdff 100%);
+  box-shadow:0 8px 24px rgba(18,47,76,.055);
+}
+.hx-v24-metric:before{
+  content:"";
+  position:absolute;
+  top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,#0750b7,#f59e0b);
+}
+.hx-v24-metric-1:before{background:linear-gradient(90deg,#0750b7,#6d9cc8)}
+.hx-v24-metric-2:before{background:linear-gradient(90deg,#e8750a,#f7bf59)}
+.hx-v24-metric-3:before{background:linear-gradient(90deg,#28866e,#79bda2)}
+.hx-v24-metric-4:before{background:linear-gradient(90deg,#6a68a8,#aaa5d7)}
+.hx-v24-metric:after{
+  border-color:#e6edf3;
+  box-shadow:0 0 0 13px #f9fbfd,0 0 0 26px #fcfdff;
+}
+.hx-v24-metric .hx-v2-metric-icon{
+  width:41px;height:41px;
+  border:1px solid #f2e3c6;
+  border-radius:12px;
+  background:linear-gradient(145deg,#fff7e9,#fff1d6);
+  color:#c36d08;
+}
+.hx-v24-metric-1 .hx-v2-metric-icon{background:#edf4fb;border-color:#dce8f5;color:#285d91}
+.hx-v24-metric-3 .hx-v2-metric-icon{background:#eaf5f0;border-color:#d8ece3;color:#2c8067}
+.hx-v24-metric-4 .hx-v2-metric-icon{background:#f0eff9;border-color:#e3e1f2;color:#6965a0}
+.hx-v24-metric .hx-v2-metric-label{color:#647a8e;font-size:10px}
+.hx-v24-metric>strong{color:#092d68;font-size:clamp(21px,2.2vw,27px)}
+.hx-v24-metric>small{color:#8292a1;font-size:9.5px}
+.hx-v24-insights-grid{gap:15px;margin-top:16px}
+.hx-v24-insight-panel{
+  border-color:#dfe7ef;
+  border-radius:16px;
+  background:linear-gradient(150deg,#fff 0%,#fbfdff 100%);
+  box-shadow:0 8px 24px rgba(18,47,76,.05);
+}
+.hx-v24-panel-heading h4{color:#092d68;font-size:14px}
+.hx-v24-panel-period{background:#edf3f8;color:#60768a}
+.hx-v24-chart-total strong{color:#174a7a}
+.hx-v24-bar-track{background:#edf2f7}
+.hx-v24-bar-track i{background:linear-gradient(180deg,#f59e0b 0%,#e8750a 100%)}
+.hx-v24-activity-dot{background:#edf4fb;color:#245d93}
+.hx-v24-panel-heading>button{
+  border-color:#f5e4c4;
+  background:#fff8e8;
+  color:#ad6a00;
+}
+.hx-v24-panel-heading>button:hover{border-color:#e6b48d;background:#fff8e8}
+
+/* Data areas, forms, tables and status chips across the other admin modules. */
+.hx-admin-content .hx-admin-data-panel,
+.hx-admin-content .hx-admin-table-wrap,
+.hx-admin-content .hx-admin-audit-list,
+.hx-admin-content .hx-admin-module-card,
+.hx-admin-content .hx-admin-project-card,
+.hx-admin-content .hx-ecosystem-card,
+.hx-admin-content .hx-security-panel,
+.hx-admin-content .hx-security-status-card,
+.hx-admin-content .hx-project-demo-panel{
+  border-color:#dce5ed;
+  border-radius:14px;
+  box-shadow:0 7px 22px rgba(17,45,73,.045);
+}
+.hx-admin-content .hx-admin-data-panel,
+.hx-admin-content .hx-admin-table-wrap,
+.hx-admin-content .hx-admin-audit-list,
+.hx-admin-content .hx-security-panel,
+.hx-admin-content .hx-security-status-card{
+  background:linear-gradient(150deg,#fff 0%,#fbfdff 100%);
+}
+.hx-admin-content .hx-admin-section-heading h2,
+.hx-admin-content .hx-security-heading h2,
+.hx-admin-content .hx-project-workspace-title h2{
+  color:#092d68;
+  letter-spacing:-.04em;
+}
+.hx-admin-content .hx-admin-section-heading{margin-bottom:18px}
+.hx-admin-content .hx-admin-primary,
+.hx-admin-content .hx-security-primary,
+.hx-admin-content .hx-project-add{
+  border:1px solid #e8750a;
+  border-radius:10px;
+  background:linear-gradient(135deg,#f59e0b 0%,#e8750a 100%);
+  color:#fff;
+  box-shadow:0 5px 14px rgba(220,112,42,.16);
+  transition:transform .16s,box-shadow .16s,filter .16s;
+}
+.hx-admin-content .hx-admin-primary:hover,
+.hx-admin-content .hx-security-primary:hover,
+.hx-admin-content .hx-project-add:hover{
+  transform:translateY(-1px);
+  filter:saturate(1.08);
+  box-shadow:0 8px 18px rgba(220,112,42,.22);
+}
+.hx-admin-content .hx-admin-secondary,
+.hx-admin-content .hx-security-secondary,
+.hx-admin-content .hx-module-refresh,
+.hx-admin-content .hx-ecosystem-refresh,
+.hx-admin-content .hx-security-refresh{
+  border:1px solid #dce5ed;
+  border-radius:10px;
+  background:#fff;
+  color:#385773;
+}
+.hx-admin-content .hx-admin-secondary:hover,
+.hx-admin-content .hx-security-secondary:hover,
+.hx-admin-content .hx-module-refresh:hover,
+.hx-admin-content .hx-ecosystem-refresh:hover,
+.hx-admin-content .hx-security-refresh:hover{
+  border-color:#f0bf72;
+  background:#fff8e8;
+  color:#a65b00;
+}
+.hx-admin-content input:not([type="checkbox"]):not([type="radio"]),
+.hx-admin-content select,
+.hx-admin-content textarea{
+  border-color:#d7e1ea;
+  border-radius:9px;
+  background:#fbfdff;
+  color:#203c57;
+}
+.hx-admin-content input:focus,
+.hx-admin-content select:focus,
+.hx-admin-content textarea:focus{
+  border-color:#f0b14a;
+  box-shadow:0 0 0 3px rgba(239,132,47,.12);
+}
+.hx-admin-content .hx-admin-table th{
+  background:#f0f5f9;
+  color:#46617a;
+}
+.hx-admin-content .hx-admin-table td{border-color:#e7edf2;color:#40586f}
+.hx-admin-content .hx-admin-table tr:hover td{background:#f8fbfd}
+.hx-admin-content .hx-admin-status-active{background:#e8f5ee;color:#287452}
+.hx-admin-content .hx-admin-status-suspended{background:#fff0ed;color:#a74e43}
+.hx-admin-content .hx-admin-count{
+  border:1px solid #dce6ee;
+  background:#edf3f8;
+  color:#315a7f;
+}
+.hx-admin-content .hx-admin-muted{color:#718397}
+.hx-admin-content .hx-admin-empty{
+  border:1px dashed #cbd8e3;
+  border-radius:12px;
+  background:#f8fbfd;
+  color:#718397;
+}
+.hx-admin-content .hx-admin-error,
+.hx-admin-content .hx-security-message.is-error{
+  border:1px solid #f0d2cc;
+  border-radius:9px;
+}
+.hx-admin-content .hx-admin-success{border:1px solid #cce7d8;border-radius:9px}
+
+/* Login, notices and setup states use the same brand system. */
+.hx-admin-page:not(.hx-admin-app){
+  background:
+    radial-gradient(ellipse at 8% 0%,rgba(239,132,47,.11),transparent 35%),
+    linear-gradient(145deg,#eef3f8,#f8fafc);
+}
+.hx-admin-page:not(.hx-admin-app) .hx-admin-brand-mark{
+  background:linear-gradient(145deg,#f59e0b,#e8750a);
+  box-shadow:0 10px 24px rgba(217,110,37,.2);
+}
+.hx-admin-page:not(.hx-admin-app) .hx-admin-brand>div strong,
+.hx-admin-page:not(.hx-admin-app) .hx-admin-notice h1{color:#092d68}
+.hx-admin-page:not(.hx-admin-app) .hx-admin-login-side{
+  background:
+    radial-gradient(ellipse at 85% 10%,rgba(239,132,47,.24),transparent 35%),
+    linear-gradient(145deg,#071b5a,#1b4c7a);
+}
+.hx-admin-page:not(.hx-admin-app) .hx-admin-primary,
+.hx-admin-page:not(.hx-admin-app) .hx-admin-secondary{
+  border-radius:10px;
+  background:linear-gradient(135deg,#f59e0b,#e8750a);
+  box-shadow:0 6px 15px rgba(220,112,42,.16);
+}
+.hx-admin-page:not(.hx-admin-app) .hx-admin-secondary{background:#fff;color:#35536f;border:1px solid #dce5ed;box-shadow:none}
+.hx-admin-page:not(.hx-admin-app) .hx-admin-login,
+.hx-admin-page:not(.hx-admin-app) .hx-admin-notice{
+  border-color:#dce5ed;
+  border-radius:20px;
+  box-shadow:0 24px 70px rgba(18,47,76,.10);
+}
+.hx-admin-page:not(.hx-admin-app) .hx-admin-login-form input{
+  border-radius:10px;
+  background:#fbfdff;
+}
+.hx-admin-page:not(.hx-admin-app) .hx-admin-login-form input:focus{
+  border-color:#f0b14a;
+  box-shadow:0 0 0 3px rgba(239,132,47,.13);
+}
+
+/* Security page and photo feedback. */
+.hx-admin-content .hx-security-kicker{color:#bd7900;letter-spacing:.19em}
+.hx-admin-content .hx-security-panel-heading h3{color:#092d68}
+.hx-admin-content .hx-security-status-icon,
+.hx-admin-content .hx-security-panel-icon{
+  border-radius:12px;
+  background:linear-gradient(145deg,#fff2e6,#f8e6c5);
+  color:#bd7900;
+}
+.hx-admin-content .hx-security-warning{border-color:#f0ddc9;background:#fff8f1;color:#805a3a}
+.hx-admin-content .hx-admin-avatar-feedback{
+  border:1px solid rgba(255,255,255,.13);
+  border-left:3px solid #f59e0b;
+  border-radius:9px;
+  background:rgba(255,255,255,.08);
+  color:#e2ebf3;
+  font-size:9px;
+}
+
+/* Responsive details: preserve legibility and touch targets on phones. */
+@media(max-width:900px){
+  .hx-admin-content{padding:22px 18px 16px}
+  .hx-v24-command-hero{grid-template-columns:minmax(0,1fr) 185px}
+}
+@media(max-width:760px){
+  .hx-admin-sidebar{
+    background:
+      radial-gradient(380px 250px at 0% 0%,rgba(239,132,47,.2),transparent 68%),
+      linear-gradient(165deg,#082d79 0%,#071b5a 58%,#03133f 100%);
+  }
+  .hx-admin-main-header{min-height:70px;padding:10px 13px}
+  .hx-admin-header-context>span{font-size:7px;letter-spacing:.1em}
+  .hx-admin-header-context h1{font-size:16px}
+  .hx-admin-content{padding:15px 13px 12px}
+  .hx-v24-dashboard{padding:15px 11px 25px}
+  .hx-v24-command-hero{grid-template-columns:minmax(0,1fr);gap:13px;padding:22px 19px;border-radius:16px}
+  .hx-v24-command-title-row h2{font-size:26px}
+  .hx-v24-command-copy>p{font-size:11.5px}
+  .hx-v24-profile-orbit{min-height:100px}
+  .hx-v24-metric{min-height:132px;padding:14px}
+  .hx-v2-section-head h3{font-size:17px}
+  .hx-admin-content .hx-admin-data-panel,
+  .hx-admin-content .hx-admin-table-wrap,
+  .hx-admin-content .hx-admin-audit-list,
+  .hx-admin-content .hx-security-panel{border-radius:12px}
+}
+@media(max-width:390px){
+  .hx-admin-header-context>span{max-width:145px}
+  .hx-admin-header-context h1{max-width:145px;font-size:14px}
+  .hx-admin-header-actions{gap:4px}
+  .hx-admin-header-refresh,.hx-admin-header-signout{min-width:34px;width:34px;min-height:35px}
+  .hx-admin-header-avatar.hx-admin-avatar-button{width:32px;height:32px;flex-basis:32px}
+  .hx-v24-command-title-row h2{font-size:23px}
+  .hx-v24-role-chip,.hx-v24-date-chip,.hx-v24-role-count{font-size:7.5px;padding:5px 7px}
+}
+@media(prefers-reduced-motion:reduce){
+  .hx-admin-app *,
+  .hx-admin-page:not(.hx-admin-app) *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+
+
+/* HORIZONXPERT ADMIN V2.4.3 — official brand identity */
+.hx-admin-page.hx-admin-app{
+  --hx-ink:#092d68;
+  --hx-navy:#061b5a;
+  --hx-blue:#0750b7;
+  --hx-blue-soft:#eaf2ff;
+  --hx-orange:#f59e0b;
+  --hx-orange-deep:#e8750a;
+  --hx-gold:#ffc247;
+  --hx-canvas:#f2f6fc;
+  --hx-surface:#ffffff;
+  --hx-line:#dbe5f3;
+  --hx-muted:#62758d;
+  background:
+    radial-gradient(900px 420px at 92% -8%,rgba(245,158,11,.085),transparent 62%),
+    radial-gradient(780px 460px at -10% 28%,rgba(7,80,183,.095),transparent 60%),
+    var(--hx-canvas);
+}
+.hx-admin-sidebar{
+  background:
+    radial-gradient(480px 330px at 2% 0%,rgba(0,112,224,.30),transparent 66%),
+    radial-gradient(460px 380px at 100% 100%,rgba(245,158,11,.12),transparent 68%),
+    linear-gradient(160deg,#061747 0%,#082d79 52%,#03133f 100%);
+  border-right-color:rgba(179,211,255,.16);
+}
+.hx-admin-sidebar-brand{
+  min-height:82px;
+  padding:0 0 17px;
+  gap:8px;
+  align-items:center;
+}
+.hx-admin-sidebar-brand-identity{
+  display:flex;
+  flex:1 1 auto;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:5px;
+  min-width:0;
+  text-decoration:none;
+}
+.hx-admin-sidebar-brand-logo{
+  display:block;
+  width:min(100%,210px);
+  height:72px;
+  object-fit:contain;
+  padding:2px 3px;
+  border:1px solid rgba(255,255,255,.55);
+  border-radius:10px;
+  background:#fff;
+  box-shadow:0 8px 22px rgba(0,10,38,.26),0 1px 0 rgba(255,255,255,.35) inset;
+}
+.hx-admin-sidebar-brand-identity small{
+  padding-left:5px;
+  color:#dceaff;
+  font-size:7px;
+  font-weight:800;
+  letter-spacing:.26em;
+  line-height:1.2;
+}
+.hx-admin-sidebar-close{
+  flex:0 0 30px;
+  margin-left:auto;
+  border-radius:9px;
+  color:#fff;
+}
+.hx-admin-sidebar-close:hover{background:rgba(255,255,255,.10);color:#ffc247}
+.hx-admin-nav-search:focus-within{
+  border-color:rgba(245,158,11,.82);
+  box-shadow:0 0 0 4px rgba(245,158,11,.13);
+}
+.hx-admin-nav-item.is-active{
+  border-left-color:#f59e0b;
+  background:linear-gradient(100deg,rgba(245,158,11,.22),rgba(255,255,255,.09));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 8px 18px rgba(2,14,26,.12);
+}
+.hx-admin-nav-item.is-active>svg,
+.hx-admin-nav-item:hover>svg,
+.hx-admin-public-link svg{color:#ffc247}
+.hx-admin-main-header:after{
+  background:linear-gradient(90deg,#0646a5 0%,#0788df 43%,#f59e0b 78%,rgba(245,158,11,0) 100%);
+  opacity:.78;
+}
+.hx-admin-header-context>span{color:#a86a08}
+.hx-admin-header-refresh:hover,
+.hx-admin-header-signout:hover,
+.hx-admin-mobile-menu:hover{
+  border-color:#f1bd62;
+  background:#fff9ed;
+  color:#9a5b00;
+}
+.hx-v24-command-hero{
+  background:
+    radial-gradient(ellipse at 82% 18%,rgba(245,158,11,.25),transparent 31%),
+    radial-gradient(ellipse at 16% 110%,rgba(0,128,224,.30),transparent 42%),
+    linear-gradient(116deg,#061b5a 0%,#0a347f 52%,#0750b7 100%);
+}
+.hx-v24-profile-avatar{background:linear-gradient(145deg,#ffd98a,#e8750a)}
+.hx-v24-profile-card small{color:#ffc247}
+.hx-v24-source-note{border-left-color:#f59e0b}
+.hx-v24-source-note svg{color:#0750b7}
+.hx-v2-eyebrow{color:#b87508}
+.hx-v24-metric-1:before{background:linear-gradient(90deg,#0646a5,#1688d8)}
+.hx-v24-metric-2:before{background:linear-gradient(90deg,#f59e0b,#ffc247)}
+.hx-v24-bar-track i{background:linear-gradient(180deg,#ffc247 0%,#e8750a 100%)}
+.hx-admin-content .hx-security-kicker{color:#b87508}
+.hx-admin-content .hx-security-warning{border-color:#f1dfbd;background:#fff9ed;color:#805b20}
+@media(max-width:760px){
+  .hx-admin-sidebar-brand{min-height:82px;padding-bottom:16px}
+  .hx-admin-sidebar-brand-logo{width:min(100%,210px);height:70px;padding:2px 3px}
+}
+@media(max-width:350px){
+  .hx-admin-sidebar-brand-logo{width:min(100%,184px);height:61px;padding:2px 3px}
+}
+
+/* V2.4.7 — compact HorizonXpert identity for navigation and mobile header */
+.hx-admin-sidebar-brand-identity{gap:8px;}
+.hx-admin-sidebar-brand-lockup{display:flex;align-items:center;gap:10px;min-width:0;}
+.hx-admin-sidebar-brand-icon{display:block;width:43px;height:43px;flex:0 0 43px;object-fit:cover;border:1px solid rgba(255,255,255,.22);border-radius:12px;box-shadow:0 7px 18px rgba(0,8,30,.24);}
+.hx-admin-sidebar-brand-lockup>span{display:grid;gap:4px;min-width:0;}
+.hx-admin-sidebar-brand-lockup strong{color:#fff;font-family:'Manrope',sans-serif;font-size:13px;font-weight:850;letter-spacing:.08em;white-space:nowrap;}
+.hx-admin-sidebar-brand-lockup strong span{color:#ffb13b;}
+.hx-admin-sidebar-brand-lockup small{padding:0;color:#d5e2f0;font-size:7px;font-weight:750;letter-spacing:.12em;line-height:1.3;white-space:nowrap;}
+.hx-admin-sidebar-brand-caption{padding-left:53px;color:#9eb9d5!important;font-size:6.5px!important;letter-spacing:.25em!important;}
+.hx-admin-header-brand-icon{width:28px;height:28px;flex:0 0 28px;object-fit:cover;border-radius:8px;box-shadow:0 2px 8px rgba(9,39,81,.16);}
+.hx-admin-header-left{gap:10px;}
+@media(max-width:760px){.hx-admin-header-brand-icon{width:25px;height:25px;flex-basis:25px;}.hx-admin-header-left{gap:7px;}.hx-admin-header-context h1{font-size:14px;}}
+@media(max-width:390px){.hx-admin-header-context>span{max-width:112px;}.hx-admin-header-context h1{max-width:112px;font-size:13px;}.hx-admin-sidebar-brand-lockup strong{font-size:12px;}}
+
+
+/* HORIZONXPERT ADMIN V2.4.8 — full-colour official logo in the administration sidebar */
+.hx-admin-sidebar-brand{
+  min-height:94px;
+  padding:0 0 15px;
+  gap:8px;
+  align-items:center;
+}
+.hx-admin-sidebar-brand-identity{
+  display:flex;
+  flex:1 1 auto;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:5px;
+  min-width:0;
+}
+.hx-admin-sidebar-brand-logo{
+  display:block;
+  width:min(100%,214px);
+  height:72px;
+  object-fit:contain;
+  padding:3px 5px;
+  border:1px solid rgba(255,255,255,.62);
+  border-radius:11px;
+  background:#fff;
+  box-shadow:0 8px 22px rgba(0,10,38,.26),0 1px 0 rgba(255,255,255,.35) inset;
+}
+.hx-admin-sidebar-brand-caption{
+  padding-left:5px;
+  color:#b8cce2!important;
+  font-size:6.5px!important;
+  letter-spacing:.25em!important;
+}
+@media(max-width:350px){
+  .hx-admin-sidebar-brand-logo{width:min(100%,184px);height:62px}
+}

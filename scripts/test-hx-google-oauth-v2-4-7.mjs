@@ -1,0 +1,28 @@
+import fs from 'node:fs';
+import path from 'node:path';
+const root=process.cwd();
+const read=(file)=>fs.readFileSync(path.join(root,file),'utf8');
+const checks=[];
+function check(name,condition){checks.push({name,pass:Boolean(condition)});}
+const edge=read('supabase/functions/hx-google-oauth/index.ts');
+const sql=read('supabase/manual/HX_GOOGLE_OAUTH_V2_4_7.sql');
+const ui=read('src/components/AdminIntegrationHub.tsx');
+const admin=read('src/pages/AdminControlCenter.tsx');
+const layout=read('src/components/Layout.tsx');
+const css=read('src/styles.css');
+check('OAuth uses Authorization Code and PKCE S256',edge.includes("response_type','code")&&edge.includes("grant_type:'authorization_code'")&&edge.includes('code_challenge_method')&&edge.includes('S256'));
+check('OAuth state is hashed, single-use and expiring',edge.includes('sha256Hex(state)')&&edge.includes("is('consumed_at',null)")&&edge.includes('10*60*1000'));
+check('OAuth start verifies user session and per-service authorization',edge.includes('auth.getUser()')&&edge.includes('hx_can_access_integration'));
+check('Direct OAuth adapters include GA4, Search Console and Business Profile only',edge.includes('google_analytics')&&edge.includes('google_search_console')&&edge.includes('google_business_profile')&&!edge.includes('google_ads:'));
+check('Google client secrets stay server-side',edge.includes('GOOGLE_OAUTH_CLIENT_SECRET')&& !ui.includes('GOOGLE_OAUTH_CLIENT_SECRET'));
+check('Tokens are AES-GCM encrypted before persistence',edge.includes('encryptJson(credentialPayload')&&edge.includes('hx_integration_secrets'));
+check('Connection status requires a successful provider API call',edge.includes('const connected=apiResponse.ok')&&edge.includes("status=connected?'connected':'credentials_configured'"));
+check('OAuth preflight enforces the origin allowlist',edge.includes('preflightAllowlist')&&edge.includes('ORIGIN_NOT_ALLOWED'));
+check('OAuth state table is RLS protected and client inaccessible',sql.includes('enable row level security')&&sql.includes('revoke all on public.hx_oauth_states from public, anon, authenticated')&&!sql.includes('create policy'));
+check('UI exposes direct Google connect actions',ui.includes('Connecter avec Google')||ui.includes('googleConnect')&&ui.includes('startGoogleOAuth'));
+check('OAuth callback returns to integrations tab',admin.includes("has('hx_google_oauth')")&&ui.includes('hx_google_oauth'));
+check('Public wordmark and compact admin app icon use approved brand assets',layout.includes('horizonxpert-logo.webp')&&admin.includes('horizonxpert-app-icon.png')&&admin.includes('hx-admin-header-brand-icon')&&css.includes('.brand-emblem'));
+check('No provider token is returned in OAuth responses',edge.includes('authorization_url:authUrl.toString()')&&!edge.includes('return jsonResponse(200,{ok:true,access_token'));
+for(const item of checks)console.log(`${item.pass?'PASS':'FAIL'} - ${item.name}`);
+console.log(`HORIZONXPERT V2.4.7 static checks: ${checks.filter(x=>x.pass).length}/${checks.length} passed`);
+if(checks.some(x=>!x.pass))process.exit(1);

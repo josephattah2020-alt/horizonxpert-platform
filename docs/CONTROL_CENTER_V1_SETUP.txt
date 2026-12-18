@@ -1,0 +1,88 @@
+HORIZONXPERT CONTROL CENTER V1
+================================
+
+OBJECTIF
+--------
+Installer la première fondation du Control Center central de HORIZONXPERT :
+- connexion administrateur par Supabase Auth (e-mail / mot de passe) ;
+- vérification du profil et du rôle côté base de données ;
+- profils administrateurs multiutilisateurs ;
+- annuaire administrateur en lecture seule pour Super Admin / Admin général / Auditeur ;
+- journal d'audit en lecture seule pour ces mêmes rôles ;
+- registre central HORIZONXPERT / EQUIPMALL / futures applications ;
+- base de permissions centrales et affectations par écosystème.
+
+CE QUI N'EST PAS ENCORE ACTIVÉ
+------------------------------
+- invitations et changements de rôles depuis l'interface : ils nécessitent une Edge Function sécurisée ;
+- Projects Hub, Capital Hub, crowdfunding, paiements, Media Center et IA : ce sont les modules suivants ;
+- aucun chiffre financier fictif n'est affiché ;
+- aucune collecte ni transaction n'est activée par ce module.
+
+PRÉREQUIS
+---------
+Le projet Supabase HORIZONXPERT existe déjà. N'utilisez pas le projet Supabase EQUIPMALL.
+
+INSTALLATION DANS TERMUX
+------------------------
+1. Télécharger horizonxpert_control_center_v1.zip dans le dossier Téléchargements.
+2. Dans Termux :
+
+   cd ~/HORIZONXPERT_RECOVERED || exit 1
+   mkdir -p ~/hx_control_center_v1
+   unzip -o ~/storage/downloads/horizonxpert_control_center_v1.zip -d ~/hx_control_center_v1
+   node ~/hx_control_center_v1/installer.js
+
+L'installateur ajoute @supabase/supabase-js, applique les fichiers, lance npm run build et restaure les fichiers précédents en cas d'échec.
+Une connexion Internet est nécessaire pendant npm install.
+
+CONFIGURATION SUPABASE
+----------------------
+3. Dans Supabase > Project Settings > API, récupérer :
+   - Project URL
+   - la clé publique anon / publishable
+
+4. À la racine du projet HORIZONXPERT, créer .env.local avec ces deux valeurs :
+
+   VITE_SUPABASE_URL=https://VOTRE-PROJET.supabase.co
+   VITE_SUPABASE_ANON_KEY=VOTRE_CLE_PUBLIQUE
+
+Ne partagez jamais la clé service_role / secret. Ne la placez jamais dans une variable VITE_.
+Le fichier .env.local est local et ne doit pas être téléversé dans GitHub.
+
+5. Dans Supabase > SQL Editor, ouvrir et exécuter :
+   supabase/migrations/202611170001_hx_control_center.sql
+
+6. Dans Supabase > Authentication > Users, créer le compte propriétaire avec l'adresse e-mail qui servira à administrer HORIZONXPERT.
+   Vérifier que l'adresse est confirmée ou que le processus de confirmation est terminé.
+
+7. Dans SQL Editor, ouvrir et exécuter :
+   supabase/bootstrap/01_first_super_admin.sql
+   Le script utilise horizonxpert1@gmail.com. Remplacer cette adresse dans le script si le compte Auth propriétaire utilise une autre adresse.
+
+8. Ajouter les URL de redirection dans Supabase > Authentication > URL Configuration :
+   - http://localhost:5173/admin
+   - l'URL publique du site suivie de /admin
+
+TEST LOCAL
+----------
+9. Redémarrer Vite après création de .env.local :
+   npm run dev -- --host 0.0.0.0
+   Ouvrir http://127.0.0.1:5173/admin
+
+10. Se connecter avec le compte propriétaire créé dans Supabase Auth.
+    Le compte doit avoir une ligne active dans public.hx_admin_profiles avec role = super_admin.
+
+PUBLICATION NETLIFY (PLUS TARD)
+-------------------------------
+Après validation locale seulement, ajouter les mêmes variables publiques VITE_SUPABASE_URL et VITE_SUPABASE_ANON_KEY dans les variables d'environnement du site Netlify, puis publier.
+Ne pas publier de fichier .env.local.
+
+SÉCURITÉ ET LIMITES
+-------------------
+- La clé anon / publishable est conçue pour être utilisée côté navigateur, avec RLS activé.
+- La clé service_role / secret contourne les politiques RLS : elle ne doit jamais être exposée au navigateur.
+- Le module ne permet pas encore de créer/inviter des administrateurs depuis l'interface.
+- L'attribution initiale du rôle Super Admin est réalisée dans SQL Editor par le propriétaire du projet.
+- Les permissions de production doivent être auditées avant ouverture à d'autres administrateurs.
+- Aucune collecte de fonds, émission de titres ou paiement d'investissement n'est activé.

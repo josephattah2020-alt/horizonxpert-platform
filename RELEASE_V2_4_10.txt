@@ -1,0 +1,11 @@
+HORIZONXPERT ADMIN V2.4.10 — RBAC multi-role administration patch
+
+Adds a Super Admin-only UI for assigning and revoking additional RBAC V2 roles
+with global, country, pole, ecosystem and project scopes and optional expiry.
+Uses the existing database RPCs; no SQL migration or live deployment is included.
+Adds initial Netlify HSTS and Permissions-Policy response headers.
+The legacy administrator-profile workflow remains intact.
+
+Static RBAC UI checks are added to npm run test:static.
+Production build and live Supabase authorization tests remain required.
+See docs/HORIZONXPERT_ADMIN_V2_4_10_RBAC_MULTIROLE.md.

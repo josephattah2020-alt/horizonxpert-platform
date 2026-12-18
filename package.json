@@ -1,0 +1,31 @@
+{
+  "name": "horizonxpert-platform",
+  "private": true,
+  "version": "2.4.20",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "test:integrations": "npm run test:static",
+    "test:static": "node scripts/test-hx-integration-v2-4-6.mjs && node scripts/test-hx-google-oauth-v2-4-7.mjs && node scripts/test-hx-integration-v2-4-9.mjs && node scripts/test-hx-rbac-ui-v2-4-10.mjs && node scripts/test-hx-public-search-v2-4-12.mjs && node scripts/test-hx-live-rbac-alignment-v2-4-13.mjs && node scripts/test-hx-project-territories-v2-4-14.mjs && node scripts/test-hx-module-cms-v2-4-16.mjs && node scripts/test-hx-editorial-refresh-v2-4-17.mjs && node scripts/test-hx-public-experience-v2-4-19.mjs && node scripts/test-hx-launch-workflows.mjs",
+    "deploy": "npm run build && npx netlify-cli deploy --prod --dir=dist"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-router-dom": "^7.1.0",
+    "lucide-react": "^0.468.0",
+    "@supabase/supabase-js": "^2.49.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "~5.7.2",
+    "vite": "^6.0.5"
+  },
+  "allowScripts": {
+    "esbuild@0.25.12": true
+  }
+}

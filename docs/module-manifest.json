@@ -1,0 +1,97 @@
+[
+  {
+    "code": "corporate",
+    "title_fr": "Corporate — Gouvernance et portefeuille multisectoriel",
+    "title_en": "Corporate — Governance and multisector portfolio"
+  },
+  {
+    "code": "cms_media_center",
+    "title_fr": "CMS & Media Center — Gestion éditoriale",
+    "title_en": "CMS & Media Center — Editorial management"
+  },
+  {
+    "code": "ecosystem_hub",
+    "title_fr": "Ecosystem Hub — Cartographie des écosystèmes",
+    "title_en": "Ecosystem Hub — Ecosystem directory"
+  },
+  {
+    "code": "identity_organizations",
+    "title_fr": "Identité & organisations — Référentiels de confiance",
+    "title_en": "Identity & Organizations — Trusted records"
+  },
+  {
+    "code": "control_center",
+    "title_fr": "Control Center — Administration et gouvernance",
+    "title_en": "Control Center — Administration and governance"
+  },
+  {
+    "code": "group_crm",
+    "title_fr": "CRM Groupe — Relations et opportunités",
+    "title_en": "Group CRM — Relationships and opportunities"
+  },
+  {
+    "code": "requests_service_desk",
+    "title_fr": "Requests & Service Desk — Gestion des demandes",
+    "title_en": "Requests & Service Desk — Request management"
+  },
+  {
+    "code": "partner_expert_network",
+    "title_fr": "Partner & Expert Network — Réseau qualifié",
+    "title_en": "Partner & Expert Network — Qualified network"
+  },
+  {
+    "code": "horizonxpert_projects",
+    "title_fr": "HorizonXpert Projects — Structuration des projets",
+    "title_en": "HorizonXpert Projects — Project structuring"
+  },
+  {
+    "code": "horizonxpert_invest",
+    "title_fr": "HorizonXpert Invest — Relations investisseurs",
+    "title_en": "HorizonXpert Invest — Investor relations"
+  },
+  {
+    "code": "procurement_sourcing",
+    "title_fr": "Procurement & Sourcing — Achats et approvisionnement",
+    "title_en": "Procurement & Sourcing — Purchasing and supply"
+  },
+  {
+    "code": "operations_assets",
+    "title_fr": "Operations & Assets — Opérations et actifs",
+    "title_en": "Operations & Assets — Operations and assets"
+  },
+  {
+    "code": "finance_bi",
+    "title_fr": "Finance & BI — Pilotage financier et analytique",
+    "title_en": "Finance & BI — Financial and analytical steering"
+  },
+  {
+    "code": "media_growth_ads",
+    "title_fr": "Media, Growth & ADS — Visibilité et croissance",
+    "title_en": "Media, Growth & ADS — Visibility and growth"
+  },
+  {
+    "code": "ai_intelligence",
+    "title_fr": "AI & Intelligence — Intelligence assistée",
+    "title_en": "AI & Intelligence — Assisted intelligence"
+  },
+  {
+    "code": "innovation_academy",
+    "title_fr": "Innovation & Academy — Compétences et innovation",
+    "title_en": "Innovation & Academy — Skills and innovation"
+  },
+  {
+    "code": "funding_impact",
+    "title_fr": "Funding & Impact — Financement et impact R3",
+    "title_en": "Funding & Impact — R3 funding and impact"
+  },
+  {
+    "code": "api_integrations",
+    "title_fr": "API & Integrations — Connexions gouvernées",
+    "title_en": "API & Integrations — Governed connections"
+  },
+  {
+    "code": "commercial_distribution_networks",
+    "title_fr": "Distribution & réseaux commerciaux — Accès marchés",
+    "title_en": "Distribution & Commercial Networks — Market access"
+  }
+]

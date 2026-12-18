@@ -1,0 +1,10 @@
+HORIZONXPERT ADMIN V2.4.10.1 — Integration runtime health and Super Admin UI correction
+
+- Retains the primary administrator profile role alongside delegated RBAC roles in the UI.
+- Restricts the per-service access manager to an active Super Admin profile.
+- Adds an authenticated health action to hx-integration-runtime.
+- Separates Edge Function availability from AES-256 key readiness.
+- Enables configuration checks only after the authenticated runtime responds.
+- Adds regression checks.
+
+No database migration, Supabase secret update, Edge Function deployment or Netlify deployment is included.

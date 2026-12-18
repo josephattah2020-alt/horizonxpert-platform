@@ -1,0 +1,112 @@
+.hx-project-workspace{padding:22px}
+.hx-project-workspace-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;margin-bottom:18px}
+.hx-project-back{display:inline-flex;align-items:center;gap:7px;border:1px solid #dce4eb;border-radius:5px;background:#fff;color:#536578;padding:9px 11px;font-size:10px;font-weight:700}
+.hx-project-workspace-title{min-width:0}
+.hx-project-workspace-title h2{margin:5px 0 0;color:#1b344c;font-size:22px;line-height:1.2;overflow-wrap:anywhere}
+.hx-project-workspace-tabs{display:flex;gap:7px;flex-wrap:wrap;border-bottom:1px solid #e4eaf0;padding-bottom:12px;margin-bottom:19px}
+.hx-project-workspace-tabs button{display:inline-flex;align-items:center;gap:7px;border:1px solid #e0e6ec;border-radius:5px;background:#fff;color:#617184;padding:9px 11px;font-size:10px;font-weight:700}
+.hx-project-workspace-tabs button.is-active{border-color:#d7793e;background:#fff6f0;color:#9d5b32}
+.hx-project-workspace-tabs button span{display:inline-flex;align-items:center;justify-content:center;min-width:19px;height:19px;border-radius:20px;background:#edf1f4;color:#536578;font-size:9px}
+.hx-project-workspace-section{min-width:0}
+.hx-project-workspace-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 15px}
+.hx-project-workspace-toolbar>div{display:flex;flex-direction:column;gap:4px}
+.hx-project-workspace-toolbar strong{font-size:13px;color:#1b344c}
+.hx-project-workspace-toolbar small{font-size:9px;color:#7d8996}
+.hx-project-detail-form{border:1px solid #dfe6ec;border-radius:7px;background:#f7f9fb;padding:16px;margin:0 0 18px}
+.hx-project-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.hx-project-detail-grid label{display:flex;flex-direction:column;gap:6px;min-width:0;color:#596a7b;font-size:9px;font-weight:700}
+.hx-project-detail-grid label.wide{grid-column:1/-1}
+.hx-project-detail-grid input,.hx-project-detail-grid select,.hx-project-detail-grid textarea{width:100%;min-width:0;border:1px solid #d7e0e8;border-radius:4px;background:#fff;color:#1d354d;padding:10px;font:inherit;font-size:10px}
+.hx-project-detail-grid input:disabled,.hx-project-detail-grid select:disabled,.hx-project-detail-grid textarea:disabled{background:#f0f3f6;color:#718092}
+.hx-project-detail-grid textarea{resize:vertical;line-height:1.55}
+.hx-project-detail-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.hx-project-detail-list article{min-width:0;border:1px solid #e2e8ee;border-radius:6px;background:#fff;padding:14px}
+.hx-project-detail-item-head{display:flex;align-items:flex-start;justify-content:space-between;gap:9px}
+.hx-project-detail-item-head strong{color:#1b344c;font-size:12px;line-height:1.45}
+.hx-project-detail-status,.hx-project-risk-score{flex-shrink:0;border-radius:20px;padding:5px 8px;background:#f0f3f6;color:#5c6e80;font-size:8px;font-weight:800}
+.hx-project-detail-status.status-completed{background:#e8f4ec;color:#2d7048}
+.hx-project-detail-status.status-blocked{background:#fff0ec;color:#a34f37}
+.hx-project-detail-list article p{margin:9px 0;color:#68788a;font-size:10px;line-height:1.65}
+.hx-project-detail-list article small{display:block;margin-top:8px;color:#748394;font-size:9px;line-height:1.6;overflow-wrap:anywhere}
+.hx-project-progress{height:6px;overflow:hidden;border-radius:8px;background:#edf1f4;margin:13px 0 8px}
+.hx-project-progress span{display:block;height:100%;border-radius:8px;background:#4c9b79;transition:width .2s ease}
+.hx-project-detail-meta{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;color:#7c8996;font-size:8px}
+.hx-project-detail-meta span{display:inline-flex;align-items:center;gap:4px}
+.hx-project-detail-actions{display:flex;justify-content:flex-end;gap:12px;border-top:1px solid #edf0f3;margin-top:11px;padding-top:9px}
+.hx-project-detail-actions button{display:inline-flex;align-items:center;gap:5px;border:0;background:transparent;color:#b86d3d;font-size:9px;font-weight:750}
+.hx-project-detail-actions button.danger{color:#a34f48}
+.hx-project-risk-summary{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:15px}
+.hx-project-risk-summary span{display:flex;align-items:center;gap:6px;border:1px solid #e2e8ee;border-radius:5px;background:#fff;padding:8px 11px;color:#718092;font-size:9px}
+.hx-project-risk-summary strong{color:#1b344c;font-size:13px}
+.hx-project-risk-score.low{background:#e8f4ec;color:#2d7048}
+.hx-project-risk-score.medium{background:#fff6df;color:#876627}
+.hx-project-risk-score.high{background:#fff0ec;color:#a34f37}
+.hx-project-finance-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 15px}
+.hx-project-finance-cards article{display:flex;flex-direction:column;gap:8px;min-width:0;border:1px solid #e1e7ed;border-radius:6px;padding:13px;background:#fff}
+.hx-project-finance-cards span{color:#7a8795;font-size:8px;line-height:1.45}
+.hx-project-finance-cards strong{color:#1b344c;font-size:15px;overflow-wrap:anywhere}
+.hx-project-finance-note,.hx-project-finance-disclaimer{display:flex;align-items:flex-start;gap:8px;border:1px solid #e4e9ee;border-radius:5px;background:#f7f9fb;padding:11px;color:#68788a;font-size:9px;line-height:1.6;margin:0 0 14px}
+.hx-project-finance-note svg,.hx-project-finance-disclaimer svg{flex-shrink:0;margin-top:1px}
+.hx-project-finance-disclaimer{margin-top:13px;margin-bottom:0;background:#fffaf5;border-color:#f0dfd0;color:#795c44}
+@media(max-width:760px){
+ .hx-project-workspace{padding:15px}
+ .hx-project-workspace-head{grid-template-columns:1fr auto;align-items:start}
+ .hx-project-back{grid-column:1/-1;justify-self:start}
+ .hx-project-workspace-title h2{font-size:19px}
+ .hx-project-detail-list{grid-template-columns:1fr}
+ .hx-project-finance-cards{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+ .hx-project-detail-grid{grid-template-columns:1fr}
+ .hx-project-detail-grid label.wide{grid-column:auto}
+ .hx-project-workspace-toolbar{align-items:flex-start;flex-direction:column}
+ .hx-project-workspace-tabs{display:grid;grid-template-columns:1fr}
+ .hx-project-workspace-tabs button{justify-content:flex-start}
+}
+
+/* Clearly separated, client-only demonstration fixtures */
+.hx-project-workspace-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.hx-project-demo-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid #e5d5c7;border-radius:5px;background:#fffaf5;color:#8d5a35;padding:9px 11px;font-size:10px;font-weight:750}
+.hx-project-demo-toggle.is-active{border-color:#d6a77f;background:#fff0e3;color:#7c4828}
+.hx-project-demo-banner{display:grid;gap:6px;margin:0 0 18px;padding:13px 15px;border:1px solid #ead4c0;border-radius:6px;background:#fff8f1;color:#78563d}
+.hx-project-demo-banner>span{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800}
+.hx-project-demo-banner>span svg{color:#c27a43}
+.hx-project-demo-banner p{font-size:10px;line-height:1.65}
+.hx-project-demo-banner small{font-size:9px;font-weight:750;color:#a26c45}
+.hx-project-demo-panel{margin:0 0 18px;padding:14px;border:1px dashed #d9b99e;border-radius:7px;background:linear-gradient(180deg,#fffaf5,#fff)}
+.hx-project-demo-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.hx-project-demo-heading>div{display:flex;flex-direction:column;gap:4px}
+.hx-project-demo-heading strong{font-size:12px;color:#6e482e}
+.hx-project-demo-heading small{font-size:8px;font-weight:800;letter-spacing:.08em;color:#a46c43}
+.hx-project-demo-heading>span{border-radius:20px;background:#f5e5d8;color:#955d35;padding:5px 8px;font-size:8px;font-weight:850;letter-spacing:.08em}
+.hx-project-demo-panel .hx-project-detail-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hx-project-demo-financial .hx-project-finance-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hx-project-demo-financial-note{display:flex;flex-wrap:wrap;gap:8px 20px;padding:11px 12px;border:1px solid #eadfd5;border-radius:5px;background:#fff;color:#79634f;font-size:9px}
+.hx-project-demo-financial-note strong{color:#243b52}
+.hx-project-demo-financial>p{margin-top:10px;color:#8b7664;font-size:9px;line-height:1.65}
+@media(max-width:760px){
+ .hx-project-workspace-actions{justify-content:flex-start}
+ .hx-project-demo-panel .hx-project-detail-list{grid-template-columns:1fr}
+ .hx-project-demo-financial .hx-project-finance-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:520px){
+ .hx-project-workspace-actions{width:100%;grid-column:1/-1}
+ .hx-project-workspace-actions button{flex:1}
+ .hx-project-demo-financial .hx-project-finance-cards{grid-template-columns:1fr}
+ .hx-project-demo-financial-note{flex-direction:column}
+}
+
+/* M09 territorial deployment management */
+.hx-project-territory-toolbar-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hx-project-territory-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.hx-project-territory-card{min-width:0;border:1px solid #e2e8ee;border-radius:6px;background:#fff;padding:14px}
+.hx-project-territory-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.hx-project-territory-card-head>div{min-width:0}
+.hx-project-territory-scope{display:inline-flex;align-items:center;gap:5px;color:#8a6a50;font-size:8px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.hx-project-territory-card h3{margin:7px 0 9px;color:#1b344c;font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+.hx-project-territory-primary-label{display:inline-flex;border-radius:20px;background:#edf5ef;color:#36734d;padding:4px 7px;font-size:8px;font-weight:800}
+.hx-project-territory-primary{display:flex!important;flex-direction:row!important;align-items:center;justify-content:space-between;border:1px solid #dfe6ec;border-radius:5px;background:#fff;padding:10px}
+.hx-project-territory-primary input{width:16px!important;height:16px;accent-color:#a7653e}
+.hx-project-territory-primary input:disabled{opacity:.45}
+@media(max-width:760px){.hx-project-territory-list{grid-template-columns:1fr}}
+@media(max-width:520px){.hx-project-territory-toolbar-actions{width:100%}.hx-project-territory-toolbar-actions button{flex:1}}

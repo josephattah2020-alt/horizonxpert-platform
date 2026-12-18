@@ -1,0 +1,8 @@
+HORIZONXPERT ADMIN V2.4.9.2
+
+This source preserves the V2.4.9.1 audited source and applies one targeted
+TypeScript nullability correction in AdminIntegrationHub.tsx.
+See docs/HORIZONXPERT_ADMIN_V2_4_9_2_BUILD_FIX.md.
+
+Static integration tests passed 47/47 after the correction. The production
+build still requires confirmation after a clean dependency installation.
