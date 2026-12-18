@@ -4,4 +4,4 @@ Disallow: /admin
 Disallow: /account
 Disallow: /search
 
-Sitemap: https://horizonxpert-tg.netlify.app/sitemap.xml
+Sitemap: https://horizonxpert-portal.phattah6.workers.dev/sitemap.xml
