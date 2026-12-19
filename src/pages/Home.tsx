@@ -122,7 +122,7 @@ export default function Home() {
   };
   return (
     <>
-      <div className="hx-home-searchbar"><div className="container"><div className="hx-home-pills"><a href="https://equipmall-horizonxpert.netlify.app/" target="_blank" rel="noreferrer" className="is-hot">EQUIPMALL ↗</a><Link to="/divisions">{fr?"Secteurs":"Sectors"}</Link><Link to="/solutions">{fr?"Services":"Services"}</Link><Link to="/crowdfunding">Crowdfunding</Link><Link to="/ads">{fr?"Régie Pub":"Ads"}</Link><Link to="/invest">{fr?"Investir":"Invest"}</Link></div></div></div>
+      <div className="hx-home-searchbar"><div className="container"><div className="hx-home-pills"><a href="https://equipmall-superapp.phattah6.workers.dev/" target="_blank" rel="noreferrer" className="is-hot">EQUIPMALL ↗</a><Link to="/divisions">{fr?"Secteurs":"Sectors"}</Link><Link to="/solutions">{fr?"Services":"Services"}</Link><Link to="/crowdfunding">Crowdfunding</Link><Link to="/ads">{fr?"Régie Pub":"Ads"}</Link><Link to="/invest">{fr?"Investir":"Invest"}</Link></div></div></div>
       <section className="hero">
         <img className="hero-image" src={imageUrl('photo-1494412519320-aa613dfb7738',2200)} alt={copy.heroAlt} fetchPriority="high"/>
         <div className="hero-overlay"/>

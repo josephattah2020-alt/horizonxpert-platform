@@ -92,7 +92,7 @@ export default function Layout() {
             </button>
           </div>
         </div>
-        <nav className="hx-quick-rail" aria-label="Accès rapide"><Link to="/ecosystems">Écosystèmes</Link><a href="https://equipmall-horizonxpert.netlify.app/" target="_blank" rel="noopener noreferrer" className="is-accent">EQUIPMALL ↗</a><Link to="/divisions">Secteurs</Link><Link to="/solutions">Offres &amp; services</Link><Link to="/invest">Investisseurs</Link><Link to="/crowdfunding">Crowdfunding</Link><Link to="/partners">Partenaires</Link><Link to="/requests">Mes demandes</Link><Link to="/ads">Régie Pub</Link><Link to="/contact">Contact</Link></nav>
+        <nav className="hx-quick-rail" aria-label="Accès rapide"><Link to="/ecosystems">Écosystèmes</Link><a href="https://equipmall-superapp.phattah6.workers.dev/" target="_blank" rel="noopener noreferrer" className="is-accent">EQUIPMALL ↗</a><Link to="/divisions">Secteurs</Link><Link to="/solutions">Offres &amp; services</Link><Link to="/invest">Investisseurs</Link><Link to="/crowdfunding">Crowdfunding</Link><Link to="/partners">Partenaires</Link><Link to="/requests">Mes demandes</Link><Link to="/ads">Régie Pub</Link><Link to="/contact">Contact</Link></nav>
         {searchOpen&&<div className="public-search-panel"><div className="container"><PublicSearchForm variant="header"/></div></div>}
       </header>
       <main id="main"><Outlet/></main>

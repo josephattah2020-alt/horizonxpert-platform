@@ -1,5 +1,5 @@
 export const ECOSYSTEM_URLS = {
-  equipmall: 'https://equipmall-horizonxpert.netlify.app/',
+  equipmall: 'https://equipmall-superapp.phattah6.workers.dev/',
 } as const;
 
 export type EcosystemDirectoryItem = {

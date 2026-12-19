@@ -37,14 +37,14 @@ export default function PortalAppChrome(){
       answer: fr
         ? 'EQUIPMALL est déjà opérationnel avec 925+ offres (équipements pro, solaire, BTP, électroménager) et paiement sécurisé Escrow MTCN. Vous pouvez explorer le catalogue ou déposer un cahier des charges sur mesure.'
         : 'EQUIPMALL is live with 925+ offers (pro equipment, solar, construction, appliances) and secure MTCN Escrow. Explore the live catalog or submit a custom sourcing brief.',
-      cta: { label: fr ? 'Ouvrir EQUIPMALL' : 'Open EQUIPMALL', to: 'https://equipmall-horizonxpert.netlify.app/', external: true }
+      cta: { label: fr ? 'Ouvrir EQUIPMALL' : 'Open EQUIPMALL', to: 'https://equipmall-superapp.phattah6.workers.dev/', external: true }
     },
     {
       label: fr ? 'Devenir e-vendeur EARN' : 'Join EQUIPMALL EARN',
       answer: fr
         ? 'Avec EQUIPMALL EARN, créez votre boutique affiliée personnelle en quelques minutes, partagez vos produits sur WhatsApp et percevez des commissions automatiques versées par Mobile Money ou carte.'
         : 'With EQUIPMALL EARN, launch your own affiliate shop in minutes, share products on WhatsApp and earn automatic commissions via Mobile Money or card.',
-      cta: { label: fr ? 'Activer ma boutique EARN' : 'Launch EARN shop', to: 'https://equipmall-horizonxpert.netlify.app/', external: true }
+      cta: { label: fr ? 'Activer ma boutique EARN' : 'Launch EARN shop', to: 'https://equipmall-superapp.phattah6.workers.dev/', external: true }
     },
     {
       label: fr ? 'Investir / Data Room' : 'Invest / Data Room',
@@ -80,7 +80,7 @@ export default function PortalAppChrome(){
     } else if (/pub|annonce|sponsor|vidéo|video|bannière/.test(low)) {
       setCta({ label: fr ? 'Ouvrir la Régie Pub' : 'Open Media Network', to: '/ads' });
     } else if (/equipmall|earn|boutique|acheter|prix|solaire|machine|produit/.test(low)) {
-      setCta({ label: fr ? 'Explorer EQUIPMALL (925+ offres)' : 'Explore EQUIPMALL (925+ offers)', to: 'https://equipmall-horizonxpert.netlify.app/', external: true });
+      setCta({ label: fr ? 'Explorer EQUIPMALL (925+ offres)' : 'Explore EQUIPMALL (925+ offers)', to: 'https://equipmall-superapp.phattah6.workers.dev/', external: true });
     } else {
       setCta({ label: fr ? 'Créer une demande suivie' : 'Submit a tracked request', to: `/requests?topic=${encodeURIComponent(query.slice(0,120))}` });
     }
