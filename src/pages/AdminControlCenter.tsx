@@ -43,6 +43,7 @@ import AdminProjectsManager from '../components/AdminProjectsManager';
 import AdminV2Dashboard from '../components/AdminV2Dashboard';
 import AdminSecurityCenter from '../components/AdminSecurityCenter';
 import AdminIntegrationHub from '../components/AdminIntegrationHub';
+import AdminV4GovernancePanel from '../components/AdminV4GovernancePanel';
 import CloudflareTurnstile from '../components/CloudflareTurnstile';
 import '../admin-control-center.css';
 import '../admin-v2-dashboard.css';
@@ -94,8 +95,8 @@ type AuditEntry = {
   created_at:string;
 };
 
-type Tab = 'overview'|'users'|'audit'|'ecosystems'|'modules'|'module-content'|'public-content'|'crowdfunding'|'commercial-requests'|'projects'|'security'|'integrations';
-const ADMIN_TABS:Tab[]=['overview','users','audit','ecosystems','modules','module-content','public-content','crowdfunding','commercial-requests','projects','security','integrations'];
+type Tab = 'overview'|'v4-governance'|'users'|'audit'|'ecosystems'|'modules'|'module-content'|'public-content'|'crowdfunding'|'commercial-requests'|'projects'|'security'|'integrations';
+const ADMIN_TABS:Tab[]=['overview','v4-governance','users','audit','ecosystems','modules','module-content','public-content','crowdfunding','commercial-requests','projects','security','integrations'];
 type NavigationItem = {id:Tab;label:string;icon:LucideIcon;visible:boolean};
 type PlannedItem = {label:string;description:string;icon:LucideIcon;roles:AdminRole[];permission?:string};
 type NavigationGroup = {label:string;items:NavigationItem[]};
@@ -533,6 +534,7 @@ export default function AdminControlCenter() {
       label:shell.workspace,
       items:[
         {id:'overview',label:t.overview,icon:LayoutDashboard,visible:true},
+        {id:'v4-governance',label:fr?'Gouvernance V4 & Data Room':'V4 Governance & Data Room',icon:ShieldCheck,visible:true},
         {id:'projects',label:t.projects,icon:FolderKanban,visible:canReadProjects},
         {id:'modules',label:t.modules,icon:Boxes,visible:canReadModules},
         {id:'module-content',label:fr?'Dossiers des modules':'Module dossiers',icon:Boxes,visible:canReadModuleContent},
@@ -572,7 +574,7 @@ export default function AdminControlCenter() {
     `${item.label} ${item.description}`.toLocaleLowerCase().includes(normalizedSearch)
   );
   const activeTitle:Record<Tab,string>={
-    overview:t.overview,users:t.users,audit:t.audit,ecosystems:t.ecosystems,modules:t.modules,'module-content':fr?'Dossiers des modules':'Module dossiers','public-content':fr?'Catalogue public & contenus':'Public catalogue & content',crowdfunding:'Crowdfunding','commercial-requests':fr?'Demandes commerciales':'Commercial requests',projects:t.projects,security:fr?'Sécurité & protection':'Security & protection',integrations:shell.integrations
+    overview:t.overview,'v4-governance':fr?'Gouvernance V4 & Data Room':'V4 Governance & Data Room',users:t.users,audit:t.audit,ecosystems:t.ecosystems,modules:t.modules,'module-content':fr?'Dossiers des modules':'Module dossiers','public-content':fr?'Catalogue public & contenus':'Public catalogue & content',crowdfunding:'Crowdfunding','commercial-requests':fr?'Demandes commerciales':'Commercial requests',projects:t.projects,security:fr?'Sécurité & protection':'Security & protection',integrations:shell.integrations
   };
 
   function navigateTo(next:Tab) {
@@ -688,6 +690,7 @@ export default function AdminControlCenter() {
             onNavigate={next=>navigateTo(next)}
           />}
 
+          {tab==='v4-governance'&&<AdminV4GovernancePanel locale={locale}/>}
           {tab==='security'&&canReadSecurity&&<AdminSecurityCenter locale={locale}/>}
           {tab==='users'&&canReadDirectory&&<AdminUserManager locale={locale} canManageRoles={hasRole('super_admin')}/>}
           {tab==='ecosystems'&&canReadEcosystems&&<AdminEcosystemManager locale={locale} canManage={canManageEcosystems}/>}
