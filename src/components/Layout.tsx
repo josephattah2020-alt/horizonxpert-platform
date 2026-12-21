@@ -33,7 +33,6 @@ export default function Layout() {
   const [open, setOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const location = useLocation();
-  const fr = locale === 'fr';
   const copy = getV4Copy(locale);
   const searchCopy = getPublicSearchCopy(locale);
 
@@ -67,11 +66,11 @@ export default function Layout() {
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: 16 }}>
             <Link to="/account">
               <UserRound size={13} />
-              {fr ? 'Mon espace / Compte' : t.account}
+              {copy.accountLink}
             </Link>
             <Link to="/admin">
               <ShieldCheck size={13} />
-              {fr ? 'Administration' : 'Admin'}
+              {copy.adminLink}
             </Link>
           </div>
         </div>
@@ -102,7 +101,7 @@ export default function Layout() {
               <ChevronDown size={13} className="hx-locale-arrow" aria-hidden="true" />
               <select
                 aria-label={t.chooseLanguage}
-                value={locale}
+                value={supportedLocales.includes(locale) ? locale : 'en'}
                 onChange={(event) => setLanguage(event.target.value as LocaleCode)}
               >
                 {supportedLocales.map((code) => (
@@ -174,44 +173,26 @@ export default function Layout() {
             <Link to="/partners">{copy.nav.partners}</Link>
             <Link to="/invest">{copy.nav.investors}</Link>
             <Link to="/news">{copy.nav.news}</Link>
-            <Link to="/solutions">{fr ? 'Offres & services' : 'Services & solutions'}</Link>
-            <Link to="/account">{fr ? 'Créer un compte / Mon espace' : 'Account / Sign up'}</Link>
-            <Link to="/admin">{fr ? 'Espace Administration' : 'Administration'}</Link>
+            <Link to="/solutions">{copy.servicesLink}</Link>
+            <Link to="/account">{copy.accountFooterLink}</Link>
+            <Link to="/admin">{copy.adminFooterLink}</Link>
             <Link to="/contact">
-              {copy.nav.contactCta}
-              <ArrowRight size={13} />
+              {copy.nav.contactCta} <ArrowRight size={13} />
             </Link>
           </div>
           <div className="footer-contact">
             <strong>{copy.footerHeadquarters}</strong>
-            <a href={HORIZONXPERT_CONTACT.mapUrl} target="_blank" rel="noreferrer">
-              {HORIZONXPERT_CONTACT.address} · RCCM: {HORIZONXPERT_CONTACT.rccm} · NIF: {HORIZONXPERT_CONTACT.nif}
-            </a>
-            {HORIZONXPERT_CONTACT.phones.map((phone) => (
-              <a key={phone.tel} href={'tel:' + phone.tel}>
-                {phone.label}
-              </a>
-            ))}
-            <a href={'mailto:' + HORIZONXPERT_CONTACT.email}>{HORIZONXPERT_CONTACT.email}</a>
-            {HORIZONXPERT_CONTACT.socials.map((s) => (
-              <a key={s.label} href={s.url} target="_blank" rel="noopener noreferrer">
-                {s.label} ↗
-              </a>
-            ))}
+            <span>{HORIZONXPERT_CONTACT.address}</span>
+            <span>RCCM : TG-LFW-01-2025-A10-00914</span>
+            <span>NIF : 1002020014</span>
+            <a href={HORIZONXPERT_CONTACT.emailHref}>{HORIZONXPERT_CONTACT.email}</a>
+            <a href={HORIZONXPERT_CONTACT.phoneHref}>{HORIZONXPERT_CONTACT.phoneDisplay}</a>
           </div>
         </div>
         <div className="container footer-bottom">
           <span>
-            © {new Date().getFullYear()} HORIZONXPERT. {t.rights}
+            © {new Date().getFullYear()} HORIZONXPERT · {copy.utility}
           </span>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '14px', alignItems: 'center' }}>
-            <Link to="/mentions-legales">{fr ? 'Mentions légales' : 'Legal notice'}</Link>
-            <Link to="/confidentialite">{fr ? 'Confidentialité' : 'Privacy'}</Link>
-            <Link to="/cgu">{fr ? 'CGU' : 'Terms'}</Link>
-            <Link to="/account">{fr ? 'Mon espace' : t.account}</Link>
-            <Link to="/admin">{fr ? 'Admin' : 'Admin'}</Link>
-            <span>{locale.toUpperCase()}</span>
-          </div>
         </div>
       </footer>
       <PortalAppChrome />

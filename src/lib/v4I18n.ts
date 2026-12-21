@@ -1,10 +1,28 @@
 import type { LocaleCode } from './hxTranslations';
 
+export type CoreLang = 'fr' | 'en' | 'es' | 'pt';
+
+export function resolveCoreLang(locale: LocaleCode | string): CoreLang {
+  if (locale === 'fr' || locale === 'es' || locale === 'pt') return locale;
+  return 'en';
+}
+
+export function pick4<T>(locale: LocaleCode | string, map: Record<CoreLang, T>): T {
+  return map[resolveCoreLang(locale)];
+}
+
 export interface V4UiCopy {
   swipeHint: string;
   prev: string;
   next: string;
   pillarPrefix: string;
+  stepPrefix: string;
+  explorePillar: string;
+  accountLink: string;
+  adminLink: string;
+  servicesLink: string;
+  accountFooterLink: string;
+  adminFooterLink: string;
   nav: {
     company: string;
     activities: string;
@@ -83,6 +101,13 @@ const FR: V4UiCopy = {
   prev: 'Précédent',
   next: 'Suivant',
   pillarPrefix: 'PÔLE',
+  stepPrefix: 'ÉTAPE',
+  explorePillar: 'Découvrir ce pôle',
+  accountLink: 'Mon espace / Compte',
+  adminLink: 'Administration',
+  servicesLink: 'Offres & services',
+  accountFooterLink: 'Créer un compte / Mon espace',
+  adminFooterLink: 'Espace Administration',
   nav: {
     company: 'L’entreprise',
     activities: 'Activités',
@@ -235,6 +260,13 @@ const EN: V4UiCopy = {
   prev: 'Previous',
   next: 'Next',
   pillarPrefix: 'PILLAR',
+  stepPrefix: 'STEP',
+  explorePillar: 'Explore pillar',
+  accountLink: 'My Account',
+  adminLink: 'Admin',
+  servicesLink: 'Services & solutions',
+  accountFooterLink: 'Account / Sign up',
+  adminFooterLink: 'Administration',
   nav: {
     company: 'Company',
     activities: 'Activities',
@@ -335,11 +367,17 @@ const EN: V4UiCopy = {
 };
 
 const ES: V4UiCopy = {
-  ...EN,
   swipeHint: 'Deslizar horizontalmente',
   prev: 'Anterior',
   next: 'Siguiente',
   pillarPrefix: 'POLO',
+  stepPrefix: 'PASO',
+  explorePillar: 'Explorar este polo',
+  accountLink: 'Mi espacio / Cuenta',
+  adminLink: 'Administración',
+  servicesLink: 'Servicios y soluciones',
+  accountFooterLink: 'Crear cuenta / Mi espacio',
+  adminFooterLink: 'Espacio de Administración',
   nav: {
     company: 'La empresa',
     activities: 'Actividades',
@@ -348,7 +386,7 @@ const ES: V4UiCopy = {
     partners: 'Socios',
     investors: 'Inversores',
     news: 'Noticias',
-    contactCta: 'Contactar',
+    contactCta: 'Contactar con HORIZONXPERT',
   },
   dock: {
     home: 'Inicio',
@@ -357,17 +395,148 @@ const ES: V4UiCopy = {
     invest: 'Inversores',
     account: 'Cuenta',
   },
+  utility: 'Empresa registrada en Togo en 2025 · RCCM y NIF disponibles · Sede en Lomé',
+  heroEyebrow: 'EMPRESA TOGOLESA · COMERCIO Y SERVICIOS MULTISECTORIALES',
   heroTitle: 'Soluciones de aprovisionamiento y servicios para impulsar sus proyectos.',
+  heroLead:
+    'Con sede en Lomé, HORIZONXPERT acompaña las necesidades de empresas, organizaciones y promotores de proyectos en comercio, sourcing, equipamiento, servicios profesionales e iniciativas multisectoriales.',
   heroPrimaryCta: 'Presentar mi necesidad',
   heroSecondaryCta: 'Descubrir nuestras actividades',
+  heroTrust: 'Empresa registrada en Togo en 2025 · RCCM y NIF disponibles · Sede en Lomé',
+  heroSignature: 'Soluciones concretas. Alianzas duraderas.',
+  tracksTitle: 'ACCESOS DIRECTOS',
+  tracks: [
+    {
+      title: 'Presentar una necesidad comercial o técnica',
+      sub: 'Sourcing, equipamiento, aprovisionamiento y análisis de pliegos',
+      to: '/contact',
+    },
+    {
+      title: 'Descubrir nuestros seis polos de actividad',
+      sub: 'Comercio, equipamiento, agroindustria, consultoría, proyectos y distribución',
+      to: '/divisions',
+    },
+    {
+      title: 'Explorar proyectos y espacio inversores',
+      sub: 'Cartera según madurez real y Data Room con acceso controlado',
+      to: '/projects',
+    },
+  ],
+  whatWeDo: {
+    eyebrow: 'NUESTRO CAMPO DE INTERVENCIÓN',
+    title: 'De las necesidades identificadas a soluciones coordinadas.',
+    text: 'Ayudamos a nuestros clientes a definir sus necesidades, identificar proveedores y soluciones adecuadas, comparar propuestas y organizar los intercambios con los actores correspondientes en sourcing, representación comercial, coordinación de servicios o estructuración de proyectos.',
+    promiseLabel: 'Nuestra promesa',
+    promiseText:
+      'Ayudar a empresas y organizaciones a identificar los recursos, proveedores, competencias y socios necesarios para sus operaciones, desarrollando iniciativas económicas adaptadas a los mercados africanos.',
+  },
+  sixPillars: [
+    {
+      code: '01',
+      slug: 'global-trade',
+      title: 'Comercio, sourcing y aprovisionamiento',
+      desc: 'Búsqueda y calificación de proveedores, comparación de ofertas y preparación de operaciones de compra en mercados locales e internacionales.',
+    },
+    {
+      code: '02',
+      slug: 'equipment',
+      title: 'Equipamiento, industria e infraestructuras',
+      desc: 'Identificación de maquinaria, herramientas, materiales y soluciones técnicas adaptadas a empresas, talleres, obras y proyectos.',
+    },
+    {
+      code: '03',
+      slug: 'agriculture',
+      title: 'Agroindustria y cadenas de valor',
+      desc: 'Estructuración de oportunidades en producción agrícola, ganadería, transformación, envasado y comercialización de productos.',
+    },
+    {
+      code: '04',
+      slug: 'digital',
+      title: 'Consultoría, ingeniería y soluciones digitales',
+      desc: 'Análisis de necesidades, estudios, definición de alcance, acompañamiento profesional y preparación de soluciones digitales a medida.',
+    },
+    {
+      code: '05',
+      slug: 'services',
+      title: 'Proyectos territoriales y desarrollo económico',
+      desc: 'Apoyo a la estructuración de iniciativas locales, movilización de competencias y búsqueda de alianzas para proyectos de impacto económico.',
+    },
+    {
+      code: '06',
+      slug: 'logistics',
+      title: 'Representación comercial y distribución',
+      desc: 'Desarrollo de mandatos, canales comerciales, representación de marcas y coordinación de redes de distribución según acuerdos firmados.',
+    },
+  ],
+  availabilityFormula: 'Estudio y disponibilidad bajo solicitud — alcance, condiciones y calendario confirmados tras calificar la necesidad.',
+  method: {
+    eyebrow: 'NUESTRO MÉTODO',
+    title: 'Un proceso claro, de la necesidad a la coordinación.',
+    steps: [
+      { num: '01', title: 'Comprender', text: 'Recogemos su necesidad, restricciones técnicas, presupuesto orientativo y calendario.' },
+      { num: '02', title: 'Calificar', text: 'Precisamos las especificaciones técnicas y los criterios de selección.' },
+      { num: '03', title: 'Buscar', text: 'Identificamos proveedores, prestadores o socios potencialmente adecuados.' },
+      { num: '04', title: 'Comparar', text: 'Organizamos el análisis de las propuestas disponibles y sus condiciones.' },
+      { num: '05', title: 'Coordinar', text: 'Una vez validados el mandato y las condiciones, facilitamos los intercambios y el seguimiento.' },
+    ],
+    note: 'La disponibilidad, precios, plazos, garantías y ejecución de cada operación se confirman por escrito antes de cualquier compromiso.',
+  },
+  sections: {
+    pillarsEyebrow: 'SEIS POLOS DE ACTIVIDAD',
+    pillarsTitle: 'Nuestras actividades y áreas de intervención.',
+    pillarsLead:
+      'HORIZONXPERT opera en la intersección del comercio, el aprovisionamiento y los servicios multisectoriales. El nivel de ejecución depende del alcance, los recursos movilizados y los socios requeridos.',
+    pillarsLink: 'Explorar actividades',
+    projectsEyebrow: 'PROYECTOS Y ECOSISTEMAS',
+    projectsTitle: 'Iniciativas distintas, un marco de desarrollo común.',
+    projectsLead:
+      'Además de sus actividades comerciales y de servicios, HORIZONXPERT estructura proyectos digitales, de aprovisionamiento y de cadenas de valor. Solo se presentan como operativos los proyectos verificados.',
+    projectsLink: 'Ver cartera de proyectos',
+    requestDossier: 'Solicitar expediente',
+    ecosystemsEyebrow: 'ECOSISTEMAS',
+    ecosystemsTitle: 'Plataformas independientes al servicio de necesidades complementarias.',
+    ecosystemsLead:
+      'Cada plataforma mantiene su propia identidad, alcance funcional, normas de uso y gobernanza.',
+    ecosystemsLink: 'Descubrir ecosistemas',
+    partnersEyebrow: 'ALIANZAS',
+    partnersTitle: 'Buscamos socios capaces de convertir los proyectos en realidades.',
+    partnersLead:
+      'Deseamos intercambiar con proveedores, fabricantes, distribuidores, expertos técnicos, consultoras, instituciones de apoyo, inversores y socios financieros.',
+    partnersNote: 'Esta sección presenta las categorías de colaboración buscadas; no constituye una lista de socios ya comprometidos. Ningún logotipo se publica sin autorización.',
+    partnersBtn: 'Proponer una alianza',
+    investEyebrow: 'INVERSORES',
+    investTitle: 'Analizar proyectos, comprender necesidades y estructurar modalidades adaptadas.',
+    investLead:
+      'HORIZONXPERT prepara expedientes de proyectos e hipótesis de movilización de recursos en financiación de proyectos, equipamiento, cooperación industrial, capital o programas de apoyo, sujetos a estudio y acuerdo formal.',
+    investBtn: 'Acceder al espacio inversores',
+    finalTitle: '¿Qué necesidad u oportunidad desea estudiar?',
+    finalText:
+      'Compártanos su proyecto, necesidad de aprovisionamiento o propuesta de colaboración. Le responderemos para calificar la solicitud y definir los próximos pasos.',
+    finalBtn: 'Contactar con HORIZONXPERT',
+  },
+  partnerCategories: [
+    { title: 'Proveedores y fabricantes', text: 'Presentar catálogos, fichas técnicas, condiciones comerciales, garantías y opciones de representación.' },
+    { title: 'Distribuidores y operadores comerciales', text: 'Desarrollar canales de distribución, presencia local y acuerdos comerciales claramente delimitados.' },
+    { title: 'Socios técnicos', text: 'Aportar experiencia calificada en instalación, mantenimiento, ingeniería, logística o transformación.' },
+    { title: 'Consultoras y expertos', text: 'Contribuir en estudios de viabilidad, diagnósticos, planes de negocio, estudios de mercado y cumplimiento.' },
+    { title: 'Instituciones y organismos de apoyo', text: 'Intercambiar sobre programas de apoyo, fortalecimiento de capacidades, innovación y desarrollo económico.' },
+    { title: 'Inversores y socios financieros', text: 'Estudiar necesidades documentadas y modalidades de financiación adaptadas a cada proyecto, sujetas a validación.' },
+  ],
+  footerHeadquarters: 'Sede y referencias legales',
 };
 
 const PT: V4UiCopy = {
-  ...EN,
   swipeHint: 'Deslizar horizontalmente',
   prev: 'Anterior',
   next: 'Seguinte',
   pillarPrefix: 'POLO',
+  stepPrefix: 'ETAPA',
+  explorePillar: 'Explorar este polo',
+  accountLink: 'Meu espaço / Conta',
+  adminLink: 'Administração',
+  servicesLink: 'Serviços e soluções',
+  accountFooterLink: 'Criar conta / Meu espaço',
+  adminFooterLink: 'Espaço de Administração',
   nav: {
     company: 'A empresa',
     activities: 'Atividades',
@@ -376,7 +545,7 @@ const PT: V4UiCopy = {
     partners: 'Parceiros',
     investors: 'Investidores',
     news: 'Notícias',
-    contactCta: 'Contactar',
+    contactCta: 'Contactar a HORIZONXPERT',
   },
   dock: {
     home: 'Início',
@@ -385,12 +554,136 @@ const PT: V4UiCopy = {
     invest: 'Investidores',
     account: 'Conta',
   },
+  utility: 'Empresa registada no Togo em 2025 · RCCM e NIF disponíveis · Sede em Lomé',
+  heroEyebrow: 'EMPRESA TOGOLESA · COMÉRCIO E SERVIÇOS MULTISSETORIAIS',
   heroTitle: 'Soluções de aprovisionamento e serviços para impulsionar os seus projetos.',
+  heroLead:
+    'Com sede em Lomé, a HORIZONXPERT apoia empresas, organizações e promotores de projetos em comércio, sourcing, equipamentos, serviços profissionais e iniciativas multissetoriais.',
+  heroPrimaryCta: 'Apresentar a minha necessidade',
+  heroSecondaryCta: 'Descobrir as nossas atividades',
+  heroTrust: 'Empresa registada no Togo em 2025 · RCCM e NIF disponíveis · Sede em Lomé',
+  heroSignature: 'Soluções concretas. Parcerias duradouras.',
+  tracksTitle: 'ACESSOS DIRETOS',
+  tracks: [
+    {
+      title: 'Apresentar uma necessidade comercial ou técnica',
+      sub: 'Sourcing, equipamentos, aprovisionamento e análise de especificações',
+      to: '/contact',
+    },
+    {
+      title: 'Descobrir os nossos seis polos de atividade',
+      sub: 'Comércio, equipamentos, agroindústria, consultoria, projetos e distribuição',
+      to: '/divisions',
+    },
+    {
+      title: 'Explorar projetos e espaço investidores',
+      sub: 'Portfólio por maturidade real e Data Room de acesso controlado',
+      to: '/projects',
+    },
+  ],
+  whatWeDo: {
+    eyebrow: 'O NOSSO CAMPO DE INTERVENÇÃO',
+    title: 'Das necessidades identificadas às soluções coordenadas.',
+    text: 'Ajudamos os nossos clientes a definir necessidades, identificar fornecedores e soluções adequadas, comparar propostas e organizar interações com os intervenientes relevantes em sourcing, representação comercial, coordenação de serviços ou estruturação de projetos.',
+    promiseLabel: 'A nossa promessa',
+    promiseText:
+      'Ajudar empresas e organizações a identificar os recursos, fornecedores, competências e parceiros necessários às suas operações, desenvolvendo iniciativas económicas adaptadas aos mercados africanos.',
+  },
+  sixPillars: [
+    {
+      code: '01',
+      slug: 'global-trade',
+      title: 'Comércio, sourcing e aprovisionamento',
+      desc: 'Pesquisa e qualificação de fornecedores, comparação de propostas e preparação de compras nos mercados locais e internacionais.',
+    },
+    {
+      code: '02',
+      slug: 'equipment',
+      title: 'Equipamentos, indústria e infraestruturas',
+      desc: 'Identificação de máquinas, ferramentas, materiais e soluções técnicas para empresas, oficinas, obras e projetos.',
+    },
+    {
+      code: '03',
+      slug: 'agriculture',
+      title: 'Agroindústria e cadeias de valor',
+      desc: 'Estruturação de oportunidades na produção agrícola, pecuária, transformação, embalagem e comercialização.',
+    },
+    {
+      code: '04',
+      slug: 'digital',
+      title: 'Consultoria, engenharia e soluções digitais',
+      desc: 'Análise de necessidades, estudos, enquadramento de projetos, apoio profissional e preparação de soluções digitais.',
+    },
+    {
+      code: '05',
+      slug: 'services',
+      title: 'Projetos territoriais e desenvolvimento económico',
+      desc: 'Apoio à estruturação de iniciativas locais, mobilização de competências e parcerias para projetos de impacto económico.',
+    },
+    {
+      code: '06',
+      slug: 'logistics',
+      title: 'Representação comercial e distribuição',
+      desc: 'Desenvolvimento de mandatos, canais comerciais, representação de marcas e coordenação de redes de distribuição.',
+    },
+  ],
+  availabilityFormula: 'Estudo e disponibilidade sob consulta — âmbito, condições e calendário confirmados após qualificação.',
+  method: {
+    eyebrow: 'O NOSSO MÉTODO',
+    title: 'Um processo claro, da necessidade à coordenação.',
+    steps: [
+      { num: '01', title: 'Compreender', text: 'Recolhemos a sua necessidade, restrições técnicas, orçamento indicativo e calendário.' },
+      { num: '02', title: 'Qualificar', text: 'Definimos as especificações e os critérios de seleção.' },
+      { num: '03', title: 'Pesquisar', text: 'Identificamos fornecedores, prestadores ou parceiros adequados.' },
+      { num: '04', title: 'Comparar', text: 'Organizamos a análise das propostas disponíveis e respetivas condições.' },
+      { num: '05', title: 'Coordenar', text: 'Após validação do mandato e condições, facilitamos os contactos e o acompanhamento.' },
+    ],
+    note: 'A disponibilidade, preços, prazos, garantias e execução de cada operação são confirmados por escrito antes do compromisso.',
+  },
+  sections: {
+    pillarsEyebrow: 'SEIS POLOS DE ATIVIDADE',
+    pillarsTitle: 'As nossas atividades e áreas de intervenção.',
+    pillarsLead:
+      'A HORIZONXPERT atua na interseção entre comércio, aprovisionamento e serviços multissetoriais. A execução depende do âmbito, dos recursos mobilizados e dos parceiros necessários.',
+    pillarsLink: 'Explorar atividades',
+    projectsEyebrow: 'PROJETOS E ECOSSISTEMAS',
+    projectsTitle: 'Iniciativas distintas, um quadro de desenvolvimento comum.',
+    projectsLead:
+      'Além das atividades comerciais e de serviços, a HORIZONXPERT estrutura projetos digitais, de aprovisionamento e cadeias de valor. Apenas projetos verificados são apresentados como operacionais.',
+    projectsLink: 'Ver portfólio de projetos',
+    requestDossier: 'Solicitar dossiê',
+    ecosystemsEyebrow: 'ECOSSISTEMAS',
+    ecosystemsTitle: 'Plataformas independentes ao serviço de necessidades complementares.',
+    ecosystemsLead:
+      'Cada plataforma mantém a sua própria identidade, âmbito funcional, regras de utilização e governação.',
+    ecosystemsLink: 'Descobrir ecossistemas',
+    partnersEyebrow: 'PARCERIAS',
+    partnersTitle: 'Procuramos parceiros capazes de transformar projetos em realizações.',
+    partnersLead:
+      'Desejamos dialogar com fornecedores, fabricantes, distribuidores, especialistas técnicos, consultoras, instituições de apoio, investidores e parceiros financeiros.',
+    partnersNote: 'Esta secção apresenta categorias de colaboração procuradas; não constitui uma lista de parceiros já contratados. Nenhum logótipo é publicado sem autorização.',
+    partnersBtn: 'Propor uma parceria',
+    investEyebrow: 'INVESTIDORES',
+    investTitle: 'Analisar projetos, compreender necessidades e construir modalidades adaptadas.',
+    investLead:
+      'A HORIZONXPERT prepara dossiês de projetos e hipóteses de mobilização de recursos em financiamento de projetos, equipamentos, cooperação industrial, capital ou programas de apoio, sujeitos a estudo e acordo formal.',
+    investBtn: 'Aceder ao espaço investidores',
+    finalTitle: 'Que necessidade ou oportunidade deseja estudar?',
+    finalText:
+      'Partilhe o seu projeto, necessidade de aprovisionamento ou proposta de parceria. Entraremos em contacto para qualificar o pedido e definir os próximos passos.',
+    finalBtn: 'Contactar a HORIZONXPERT',
+  },
+  partnerCategories: [
+    { title: 'Fornecedores e fabricantes', text: 'Apresentar catálogos, fichas técnicas, condições comerciais, garantias e opções de representação.' },
+    { title: 'Distribuidores e operadores comerciais', text: 'Desenvolver canais de distribuição, representação local e acordos comerciais bem definidos.' },
+    { title: 'Parceiros técnicos', text: 'Aportar competências qualificadas em instalação, manutenção, engenharia, logística ou transformação.' },
+    { title: 'Consultoras e especialistas', text: 'Contribuir para estudos de viabilidade, diagnósticos, planos de negócio, estudos de mercado e conformidade.' },
+    { title: 'Instituições e organismos de apoio', text: 'Dialogar sobre programas de apoio, capacitação, inovação e desenvolvimento económico.' },
+    { title: 'Investidores e parceiros financeiros', text: 'Analisar necessidades documentadas e modalidades de financiamento adaptadas a cada projeto, sujeitas a validação.' },
+  ],
+  footerHeadquarters: 'Sede e referências legais',
 };
 
 export function getV4Copy(locale: LocaleCode | string): V4UiCopy {
-  if (locale === 'fr') return FR;
-  if (locale === 'es') return ES;
-  if (locale === 'pt') return PT;
-  return EN;
+  return pick4(locale, { fr: FR, en: EN, es: ES, pt: PT });
 }

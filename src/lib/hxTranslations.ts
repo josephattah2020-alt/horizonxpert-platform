@@ -1,7 +1,7 @@
 import {copy} from './content';
 
 export type LocaleCode = 'fr' | 'en' | 'zh' | 'es' | 'pt' | 'hi' | 'ar' | 'ja' | 'ru' | 'he';
-export const supportedLocales: LocaleCode[] = ['fr','en','zh','es','pt','hi','ar','ja','ru','he'];
+export const supportedLocales: LocaleCode[] = ['fr','en','es','pt'];
 export const localeLabels: Record<LocaleCode,string> = {"fr": "Français", "en": "English", "zh": "中文", "es": "Español", "pt": "Português", "hi": "हिन्दी", "ar": "العربية", "ja": "日本語", "ru": "Русский", "he": "עברית"};
 export const localeFlags: Record<LocaleCode,string> = {"fr": "🇫🇷", "en": "🇬🇧", "zh": "🇨🇳", "es": "🇪🇸", "pt": "🇵🇹", "hi": "🇮🇳", "ar": "🇸🇦", "ja": "🇯🇵", "ru": "🇷🇺", "he": "🇮🇱"};
 
