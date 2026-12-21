@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 
-const HX_SPLASH_KEY = 'hx_splash_seen_v3';
+const HX_SPLASH_KEY = 'hx_splash_seen_v3_1';
 
 export const HorizonXpertSplash: React.FC = () => {
   const [phase, setPhase] = useState<'visible' | 'leaving' | 'done'>(() => {
@@ -20,8 +20,8 @@ export const HorizonXpertSplash: React.FC = () => {
     } catch {
       // ignore
     }
-    const leaveTimer = window.setTimeout(() => setPhase('leaving'), 1500);
-    const doneTimer = window.setTimeout(() => setPhase('done'), 1950);
+    const leaveTimer = window.setTimeout(() => setPhase('leaving'), 1550);
+    const doneTimer = window.setTimeout(() => setPhase('done'), 2000);
     return () => {
       window.clearTimeout(leaveTimer);
       window.clearTimeout(doneTimer);
@@ -41,48 +41,88 @@ export const HorizonXpertSplash: React.FC = () => {
       <div className="hx-splash-core">
         <div className="hx-splash-mark-wrap">
           <div className="hx-splash-ring" aria-hidden="true" />
-          <svg className="hx-splash-svg" width="96" height="96" viewBox="0 0 100 100" aria-hidden="true">
+          <svg className="hx-splash-svg" width="104" height="104" viewBox="0 0 100 100" aria-hidden="true">
             <defs>
-              <linearGradient id="hxSplashBlue" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#60a5fa" />
-                <stop offset="100%" stopColor="#1d4ed8" />
-              </linearGradient>
+              <radialGradient id="hxSplashBadgeBg" cx="50%" cy="32%" r="72%">
+                <stop offset="0%" stopColor="#123aa8" />
+                <stop offset="58%" stopColor="#071b5a" />
+                <stop offset="100%" stopColor="#040e2c" />
+              </radialGradient>
               <linearGradient id="hxSplashGold" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#fcd34d" />
-                <stop offset="100%" stopColor="#f59e0b" />
+                <stop offset="0%" stopColor="#fde68a" />
+                <stop offset="50%" stopColor="#f59e0b" />
+                <stop offset="100%" stopColor="#d97706" />
               </linearGradient>
+              <linearGradient id="hxSplashPrism" x1="50%" y1="0%" x2="50%" y2="100%">
+                <stop offset="0%" stopColor="#2563eb" />
+                <stop offset="100%" stopColor="#0f2f82" />
+              </linearGradient>
+              <radialGradient id="hxSplashSun" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stopColor="#fef3c7" />
+                <stop offset="55%" stopColor="#fbbf24" />
+                <stop offset="100%" stopColor="#d97706" />
+              </radialGradient>
             </defs>
-            {/* Arc d'horizon ascendant */}
+
+            {/* Badge unifié identique à l'icône d'application et à l'en-tête */}
+            <rect x="2" y="2" width="96" height="96" rx="22" fill="url(#hxSplashBadgeBg)" />
+            <rect
+              x="3.5"
+              y="3.5"
+              width="93"
+              height="93"
+              rx="20.5"
+              fill="none"
+              stroke="#f59e0b"
+              strokeOpacity="0.38"
+              strokeWidth="1.5"
+            />
+
+            {/* Arc d'horizon doré */}
             <path
               className="hx-splash-arc"
               d="M14 66 Q50 22 86 66"
               fill="none"
               stroke="url(#hxSplashGold)"
-              strokeWidth="5.5"
+              strokeWidth="5.8"
               strokeLinecap="round"
             />
-            {/* Prisme institutionnel HX */}
+
+            {/* Prisme architectural cobalt bordé de blanc + traverse bleu ciel */}
             <polygon
               className="hx-splash-prism"
-              points="50,24 72,62 28,62"
-              fill="none"
-              stroke="url(#hxSplashBlue)"
-              strokeWidth="4.5"
+              points="50,25 71,63 29,63"
+              fill="url(#hxSplashPrism)"
+              stroke="#ffffff"
+              strokeWidth="3.2"
               strokeLinejoin="round"
             />
+            <line
+              className="hx-splash-base"
+              x1="38.5"
+              y1="49"
+              x2="61.5"
+              y2="49"
+              stroke="#93c5fd"
+              strokeWidth="3"
+              strokeLinecap="round"
+            />
+
             {/* Ligne de base souveraine */}
             <line
               className="hx-splash-base"
-              x1="18"
-              y1="72"
-              x2="82"
-              y2="72"
-              stroke="rgba(255,255,255,0.85)"
-              strokeWidth="3.5"
+              x1="17"
+              y1="73"
+              x2="83"
+              y2="73"
+              stroke="rgba(255,255,255,0.92)"
+              strokeWidth="3.6"
               strokeLinecap="round"
             />
-            {/* Sommet doré */}
-            <circle className="hx-splash-apex" cx="50" cy="24" r="6.5" fill="url(#hxSplashGold)" />
+
+            {/* Sommet solaire doré */}
+            <circle className="hx-splash-apex" cx="50" cy="24" r="10.5" fill="#fbbf24" fillOpacity="0.22" />
+            <circle className="hx-splash-apex" cx="50" cy="24" r="6.2" fill="url(#hxSplashSun)" />
           </svg>
         </div>
 
