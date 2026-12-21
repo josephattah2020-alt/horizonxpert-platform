@@ -1,86 +1,252 @@
-import {useEffect,useState} from 'react';
-import {useLanguage} from '../lib/Language';
-import {supabase} from '../lib/supabase';
-import {fetchEquipmallPublicMetrics,VERIFIED_EQUIPMALL_BASELINE,type EquipmallPublicMetrics} from '../lib/equipmallLiveBridge';
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { useLanguage } from '../lib/Language';
+import {
+  fetchEquipmallPublicMetrics,
+  UNAVAILABLE_EQUIPMALL_METRICS,
+  type EquipmallPublicMetrics
+} from '../lib/equipmallLiveBridge';
 
-const OPTS=[
-  {k:'equipmall',fr:'Marketplace EQUIPMALL B2B & Logistique',en:'EQUIPMALL B2B Marketplace & Logistics'},
-  {k:'agro',fr:'Agro-Industrie & Chaînes de valeur',en:'Agribusiness & Value Chains'},
-  {k:'solar',fr:'Énergies Renouvelables & Équipements Pro',en:'Renewables & Pro Equipment'},
-  {k:'ai',fr:'Ingénierie Numérique & Outils IA',en:'Digital Engineering & AI Tools'}
+type PillarStatusItem = {
+  code: string;
+  nameFr: string;
+  nameEn: string;
+  scopeFr: string;
+  scopeEn: string;
+  statusFr: string;
+  statusEn: string;
+  tone: 'emerald' | 'navy' | 'gold';
+};
+
+/**
+ * V4 P0 (AUD-003 & AUD-004):
+ * - Removed all hardcoded deployment percentages (92%, 86%, 78%, 95%, 74%, 82%).
+ * - Removed unverified "100% Conformité OHADA" badge.
+ * - Removed hardcoded initial poll counts (14/9/11/12).
+ * Displays only verifiable institutional facts and official qualitative V4 statuses.
+ */
+const V4_STRATEGIC_PILLARS: PillarStatusItem[] = [
+  {
+    code: '01',
+    nameFr: 'Commerce & marchés',
+    nameEn: 'Trade & markets',
+    scopeFr: 'Négoce, sourcing, approvisionnement et mise en relation fournisseurs',
+    scopeEn: 'Trading, sourcing, procurement and supplier coordination',
+    statusFr: 'En structuration active',
+    statusEn: 'Active structuring',
+    tone: 'emerald'
+  },
+  {
+    code: '02',
+    nameFr: 'Industrie & infrastructures',
+    nameEn: 'Industry & infrastructure',
+    scopeFr: 'Équipements professionnels, machines, matériaux et BTP sur cahier des charges',
+    scopeEn: 'Professional equipment, machinery, materials and civil works on specification',
+    statusFr: 'En préparation · Sur étude',
+    statusEn: 'In preparation · Case by case',
+    tone: 'navy'
+  },
+  {
+    code: '03',
+    nameFr: 'Agro-industrie & économie verte',
+    nameEn: 'Agribusiness & green economy',
+    scopeFr: 'Chaînes de valeur agricoles, élevage, aquaculture et transformation locale',
+    scopeEn: 'Agricultural value chains, livestock, aquaculture and local processing',
+    statusFr: 'En étude · Recherche de partenaires',
+    statusEn: 'Under study · Seeking partners',
+    tone: 'gold'
+  },
+  {
+    code: '04',
+    nameFr: 'Ingénierie & innovation numérique',
+    nameEn: 'Engineering & digital innovation',
+    scopeFr: 'Conseil, cadrage fonctionnel et développement de plateformes numériques',
+    scopeEn: 'Advisory, functional scoping and digital platform development',
+    statusFr: 'En structuration',
+    statusEn: 'Structuring',
+    tone: 'navy'
+  },
+  {
+    code: '05',
+    nameFr: 'Développement territorial & projets',
+    nameEn: 'Territorial development & projects',
+    scopeFr: 'Montage de dossiers de projets, inclusion économique et initiatives locales',
+    scopeEn: 'Project dossier structuring, economic inclusion and local initiatives',
+    statusFr: 'En structuration',
+    statusEn: 'Structuring',
+    tone: 'navy'
+  },
+  {
+    code: '06',
+    nameFr: 'Distribution & représentation commerciale',
+    nameEn: 'Distribution & commercial representation',
+    scopeFr: 'Réseaux commerciaux, mandats de représentation et services de proximité',
+    scopeEn: 'Commercial networks, representation mandates and proximity services',
+    statusFr: 'En préparation · Sous mandat',
+    statusEn: 'In preparation · Under mandate',
+    tone: 'gold'
+  }
 ];
 
-export default function EcosystemAnalytics(){
-  const {locale}=useLanguage();const fr=locale==='fr';
-  const [votes,setVotes]=useState<Record<string,number>>({equipmall:14,agro:9,solar:11,ai:12});
-  const [voted,setVoted]=useState('');
-  const [eqm,setEqm]=useState<EquipmallPublicMetrics>(VERIFIED_EQUIPMALL_BASELINE);
-  useEffect(()=>{let ok=true;void fetchEquipmallPublicMetrics().then(d=>{if(ok)setEqm(d);});return()=>{ok=false;};},[]);
-  useEffect(()=>{
-    supabase?.from('hx_poll_votes').select('option_key').eq('poll_key','hx_priority_2026').then(({data})=>{
-      if(!data?.length)return;
-      const c:Record<string,number>={equipmall:0,agro:0,solar:0,ai:0};
-      data.forEach((r:any)=>{if(c[r.option_key]!==undefined)c[r.option_key]++;});
-      setVotes(c);
+export default function EcosystemAnalytics() {
+  const { locale } = useLanguage();
+  const fr = locale === 'fr';
+  const [eqm, setEqm] = useState<EquipmallPublicMetrics>(UNAVAILABLE_EQUIPMALL_METRICS);
+
+  useEffect(() => {
+    let active = true;
+    void fetchEquipmallPublicMetrics().then((data) => {
+      if (active) setEqm(data);
     });
-  },[]);
-  async function vote(k:string){
-    if(voted)return;
-    setVoted(k);
-    setVotes(v=>({...v,[k]:(v[k]||0)+1}));
-    await supabase?.from('hx_poll_votes').insert({poll_key:'hx_priority_2026',option_key:k});
-  }
-  const total=Math.max(1,Object.values(votes).reduce((a,b)=>a+b,0));
-  const bars=[
-    {l:fr?'Commerce & Négoce':'Trade',v:92,c:'#0f172a'},{l:fr?'Industrie & Équipements':'Industry',v:86,c:'#ea580c'},
-    {l:fr?'Agro-Industrie':'Agribusiness',v:78,c:'#16a34a'},{l:fr?'Ingénierie & IA':'Engineering & AI',v:95,c:'#2563eb'},
-    {l:fr?'Finance Territoriale':'Finance',v:74,c:'#7c3aed'},{l:fr?'Distribution':'Distribution',v:82,c:'#0891b2'}
-  ];
-  const nodes=[
-    {x:95,y:44,t:'EQUIPMALL B2B'},{x:305,y:44,t:fr?'6 SECTEURS':'6 SECTORS'},
-    {x:95,y:176,t:fr?'RÉGIE MÉDIA':'AD NETWORK'},{x:305,y:176,t:'CROWDFUNDING'}
-  ];
-  return(
-    <section className="section" style={{background:'#fff',borderTop:'1px solid rgba(15,23,42,.08)'}}>
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const badgeStyle = (tone: PillarStatusItem['tone']) => {
+    if (tone === 'emerald') return { background: '#ecfdf5', color: '#065f46', border: '1px solid #a7f3d0' };
+    if (tone === 'gold') return { background: '#fef3c7', color: '#92400e', border: '1px solid #fde68a' };
+    return { background: '#eff6ff', color: '#0e3154', border: '1px solid #bfdbfe' };
+  };
+
+  return (
+    <section
+      className="section hx-v4-governance-section"
+      style={{ background: '#F6F4EF', borderTop: '1px solid #DCE2E9' }}
+    >
       <div className="container">
-        <span className="eyebrow"><span className="orange-line"/>{fr?'ARCHITECTURE, DATA & SONDAGE':'ARCHITECTURE, DATA & POLL'}</span>
-        <h2 style={{marginTop:6,marginBottom:20}}>{fr?'Un écosystème unifié, piloté par la donnée et l’IA.':'A unified ecosystem driven by data and AI.'}</h2>
-        <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(160px,1fr))',gap:12,marginBottom:20}}>
-          {[
-            {v:`${eqm.activeOffers}+`,l:fr?'Offres actives EQUIPMALL':'EQUIPMALL live offers',s:fr?'Catalogue vérifié':'Verified catalog'},
-            {v:'06',l:fr?'Pôles stratégiques':'Strategic divisions',s:fr?'Togo · Mali · CEDEAO':'Togo · Mali · ECOWAS'},
-            {v:`${eqm.languages}`,l:fr?'Langues actives':'Active languages',s:fr?'Portée internationale':'Global reach'},
-            {v:'100%',l:fr?'Conformité OHADA':'OHADA compliance',s:'RCCM & NIF Togo'}
-          ].map(k=>(
-            <div key={k.l} style={{background:'#f8fafc',border:'1px solid rgba(15,23,42,.1)',borderRadius:14,padding:'14px 16px'}}>
-              <div style={{fontSize:24,fontWeight:800,color:'#ea580c',lineHeight:1.1}}>{k.v}</div>
-              <div style={{fontSize:13,fontWeight:700,color:'#0f172a',marginTop:4}}>{k.l}</div>
-              <div style={{fontSize:11.5,color:'#64748b',marginTop:2}}>{k.s}</div>
+        <span className="eyebrow">
+          <span className="orange-line" />
+          {fr ? 'GOUVERNANCE, MATURITÉ & TRANSPARENCE V4' : 'GOVERNANCE, MATURITY & V4 TRANSPARENCY'}
+        </span>
+        <h2 style={{ marginTop: 8, marginBottom: 10, color: '#071B3A' }}>
+          {fr
+            ? 'Un déploiement progressif, factuel et vérifiable.'
+            : 'A progressive, factual and verifiable rollout.'}
+        </h2>
+        <p style={{ maxWidth: 760, color: '#293647', marginBottom: 24, lineHeight: 1.6 }}>
+          {fr
+            ? 'Conformément à notre charte institutionnelle V4, chaque pôle et chaque plateforme affiche son stade réel d’avancement sans indicateur estimatif non documenté.'
+            : 'In line with our V4 institutional charter, each division and platform displays its real stage of maturity without undocumented estimated metrics.'}
+        </p>
+
+        {/* Repères institutionnels factuels (zéro chiffre inventé) */}
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
+            gap: 14,
+            marginBottom: 24
+          }}
+        >
+          <div style={{ background: '#ffffff', border: '1px solid #DCE2E9', borderRadius: 14, padding: '16px 18px' }}>
+            <div style={{ fontSize: 12, fontWeight: 700, color: '#087C68', textTransform: 'uppercase', letterSpacing: '.04em' }}>
+              {fr ? 'Identité juridique' : 'Legal status'}
             </div>
-          ))}
+            <div style={{ fontSize: 18, fontWeight: 800, color: '#071B3A', marginTop: 6 }}>
+              {fr ? 'Immatriculée au Togo' : 'Registered in Togo'}
+            </div>
+            <div style={{ fontSize: 12.5, color: '#667386', marginTop: 4 }}>
+              {fr ? 'RCCM & NIF vérifiables sur demande' : 'RCCM & Tax ID verifiable on request'}
+            </div>
+          </div>
+
+          <div style={{ background: '#ffffff', border: '1px solid #DCE2E9', borderRadius: 14, padding: '16px 18px' }}>
+            <div style={{ fontSize: 12, fontWeight: 700, color: '#0E3154', textTransform: 'uppercase', letterSpacing: '.04em' }}>
+              {fr ? 'Architecture métier' : 'Business architecture'}
+            </div>
+            <div style={{ fontSize: 18, fontWeight: 800, color: '#071B3A', marginTop: 6 }}>
+              {fr ? '6 pôles stratégiques' : '6 strategic divisions'}
+            </div>
+            <div style={{ fontSize: 12.5, color: '#667386', marginTop: 4 }}>
+              {fr ? 'Siège à Lomé · Ambition Afrique de l’Ouest' : 'HQ in Lomé · West Africa scope'}
+            </div>
+          </div>
+
+          <div style={{ background: '#ffffff', border: '1px solid #DCE2E9', borderRadius: 14, padding: '16px 18px' }}>
+            <div style={{ fontSize: 12, fontWeight: 700, color: '#C6A15B', textTransform: 'uppercase', letterSpacing: '.04em' }}>
+              {fr ? 'Écosystèmes portés' : 'Ecosystem platforms'}
+            </div>
+            <div style={{ fontSize: 18, fontWeight: 800, color: '#071B3A', marginTop: 6 }}>
+              EQUIPMALL · NENYO
+            </div>
+            <div style={{ fontSize: 12.5, color: '#667386', marginTop: 4 }}>
+              {eqm.availability === 'live' && eqm.activeOffers !== null
+                ? fr
+                  ? `EQUIPMALL live : ${eqm.activeOffers} offres (${eqm.verifiedAt})`
+                  : `EQUIPMALL live: ${eqm.activeOffers} offers (${eqm.verifiedAt})`
+                : fr
+                  ? 'Plateformes distinctes · Données live sur API'
+                  : 'Independent platforms · Live data via API'}
+            </div>
+          </div>
+
+          <div style={{ background: '#071B3A', border: '1px solid #0E3154', borderRadius: 14, padding: '16px 18px', color: '#ffffff' }}>
+            <div style={{ fontSize: 12, fontWeight: 700, color: '#C6A15B', textTransform: 'uppercase', letterSpacing: '.04em' }}>
+              {fr ? 'Espace Investisseurs' : 'Investor Relations'}
+            </div>
+            <div style={{ fontSize: 18, fontWeight: 800, color: '#ffffff', marginTop: 6 }}>
+              {fr ? 'Data Room sur demande' : 'Data Room on request'}
+            </div>
+            <div style={{ fontSize: 12.5, color: '#cbd5e1', marginTop: 4 }}>
+              <Link to="/invest" style={{ color: '#F6F4EF', textDecoration: 'underline', fontWeight: 600 }}>
+                {fr ? 'Accéder aux dossiers structurés →' : 'Access structured dossiers →'}
+              </Link>
+            </div>
+          </div>
         </div>
-        <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(280px,1fr))',gap:18}}>
-          <div style={{background:'#0f172a',color:'#fff',borderRadius:18,padding:18}}>
-            <div style={{fontSize:12,fontWeight:800,color:'#fb923c',marginBottom:8}}>{fr?'SYNCHRONISATION DU PORTAIL CENTRAL':'CENTRAL PORTAL SYNC'}</div>
-            <svg viewBox="0 0 400 220" style={{width:'100%',height:'auto'}}>
-              {nodes.map((n,i)=><line key={i} x1="200" y1="110" x2={n.x} y2={n.y} stroke="#475569" strokeWidth="2" strokeDasharray="5 4"/>)}
-              <circle cx="200" cy="110" r="44" fill="#ea580c"/><text x="200" y="106" textAnchor="middle" fill="#fff" fontSize="11" fontWeight="800">HORIZONXPERT</text><text x="200" y="121" textAnchor="middle" fill="#ffedd5" fontSize="9">CORE · IA · API</text>
-              {nodes.map((n,i)=><g key={i}><rect x={n.x-68} y={n.y-18} width="136" height="36" rx="10" fill="#1e293b" stroke="#334155"/><text x={n.x} y={n.y+4} textAnchor="middle" fill="#f8fafc" fontSize="10" fontWeight="700">{n.t}</text></g>)}
-            </svg>
+
+        {/* Matrice transparente des 6 pôles stratégiques (statuts qualitatifs V4) */}
+        <div
+          style={{
+            background: '#ffffff',
+            border: '1px solid #DCE2E9',
+            borderRadius: 18,
+            padding: '20px 22px'
+          }}
+        >
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10, marginBottom: 16 }}>
+            <strong style={{ fontSize: 15, color: '#071B3A' }}>
+              {fr ? 'État de maturité officiel des 6 pôles stratégiques' : 'Official maturity stage of the 6 strategic divisions'}
+            </strong>
+            <span style={{ fontSize: 12, color: '#667386' }}>
+              {fr ? 'Référentiel V4 — statuts qualitatifs vérifiés' : 'V4 register — verified qualitative statuses'}
+            </span>
           </div>
-          <div style={{background:'#f8fafc',border:'1px solid rgba(15,23,42,.1)',borderRadius:18,padding:18,display:'grid',gap:10}}>
-            <div style={{fontSize:12,fontWeight:800,color:'#0f172a'}}>{fr?'INDICE DE DÉPLOIEMENT (%)':'DEPLOYMENT INDEX (%)'}</div>
-            {bars.map(b=><div key={b.l} style={{display:'grid',gap:4}}><div style={{display:'flex',justifyContent:'space-between',fontSize:13,fontWeight:700,color:'#334155'}}><span>{b.l}</span><span>{b.v}%</span></div><div style={{height:8,background:'#e2e8f0',borderRadius:999,overflow:'hidden'}}><div style={{width:`${b.v}%`,height:'100%',background:b.c,borderRadius:999}}/></div></div>)}
-          </div>
-          <div style={{background:'#f8fafc',border:'1px solid rgba(15,23,42,.1)',borderRadius:18,padding:18,display:'grid',gap:10}}>
-            <div style={{fontSize:12,fontWeight:800,color:'#ea580c'}}>{fr?'SONDAGE EN DIRECT · PRIORITÉ 2026':'LIVE POLL · 2026 PRIORITY'}</div>
-            <strong style={{fontSize:15,color:'#0f172a'}}>{fr?'Quel axe souhaitez-vous voir accélérer en priorité ?':'Which initiative should accelerate first?'}</strong>
-            {OPTS.map(o=>{const p=Math.round(((votes[o.k]||0)/total)*100);return(
-              <button key={o.k} type="button" onClick={()=>vote(o.k)} style={{textAlign:'left',background:voted===o.k?'#fff7ed':'#fff',border:`1.5px solid ${voted===o.k?'#ea580c':'#cbd5e1'}`,borderRadius:12,padding:'9px 12px',cursor:'pointer',display:'grid',gap:5}}>
-                <div style={{display:'flex',justifyContent:'space-between',fontSize:13,fontWeight:700,color:'#0f172a'}}><span>{fr?o.fr:o.en}</span><span>{p}%</span></div>
-                <div style={{height:6,background:'#e2e8f0',borderRadius:999,overflow:'hidden'}}><div style={{width:`${p}%`,height:'100%',background:'#ea580c'}}/></div>
-              </button>
-            );})}
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 12 }}>
+            {V4_STRATEGIC_PILLARS.map((p) => (
+              <div
+                key={p.code}
+                style={{
+                  border: '1px solid #DCE2E9',
+                  borderRadius: 12,
+                  padding: '14px 16px',
+                  background: '#fafaf8',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: 6
+                }}
+              >
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+                  <span style={{ fontSize: 12, fontWeight: 800, color: '#C6A15B' }}>PÔLE {p.code}</span>
+                  <span
+                    style={{
+                      fontSize: 11,
+                      fontWeight: 700,
+                      padding: '3px 9px',
+                      borderRadius: 999,
+                      ...badgeStyle(p.tone)
+                    }}
+                  >
+                    {fr ? p.statusFr : p.statusEn}
+                  </span>
+                </div>
+                <strong style={{ fontSize: 14.5, color: '#071B3A' }}>{fr ? p.nameFr : p.nameEn}</strong>
+                <span style={{ fontSize: 12.5, color: '#475569', lineHeight: 1.45 }}>
+                  {fr ? p.scopeFr : p.scopeEn}
+                </span>
+              </div>
+            ))}
           </div>
         </div>
       </div>

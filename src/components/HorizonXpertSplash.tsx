@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 
-const HX_SPLASH_KEY = 'hx_splash_seen_v3_2';
+const HX_SPLASH_KEY = 'hx_splash_seen_v4_0';
 
 export const HorizonXpertSplash: React.FC = () => {
   const [phase, setPhase] = useState<'visible' | 'leaving' | 'done'>(() => {
@@ -42,7 +42,7 @@ export const HorizonXpertSplash: React.FC = () => {
         <div className="hx-splash-mark-wrap">
           <div className="hx-splash-ring" aria-hidden="true" />
           <img
-            src="/horizonxpert-globe-mark.png?v=3.2.0"
+            src="/horizonxpert-globe-mark.png?v=4.0.0"
             alt="HorizonXpert"
             className="hx-splash-globe-img"
             width="136"

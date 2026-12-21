@@ -45,10 +45,10 @@ export default function InvestmentPage(){
         <div className="container">
           <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(175px,1fr))',gap:14,marginBottom:32}}>
             {[
-              {v:`${eqm.activeOffers}+`,l:fr?'Offres actives EQUIPMALL':'Live EQUIPMALL offers',s:fr?'Marketplace en production':'Live marketplace'},
+              {v:eqm.availability==='live'&&eqm.activeOffers!==null?`${eqm.activeOffers}`:(fr?'En déploiement':'In rollout'),l:fr?'Écosystème EQUIPMALL':'EQUIPMALL ecosystem',s:eqm.availability==='live'&&eqm.verifiedAt?`API live (${eqm.verifiedAt})`:(fr?'Plateforme distincte':'Independent platform')},
               {v:'4 Flux',l:fr?'Modèle de revenus':'Revenue streams',s:fr?'Vente directe · EARN · Sourcing · Pub':'Direct · EARN · Sourcing · Ads'},
               {v:eqm.pilotCountries.join(' & '),l:fr?'Ancrage opérationnel':'Operational footprint',s:fr?'Expansion CEDEAO / UEMOA':'ECOWAS / WAEMU expansion'},
-              {v:'OHADA',l:fr?'Conformité juridique':'Legal compliance',s:'RCCM TG-LFW-01-2025-A10-00914'}
+              {v:'Togo',l:fr?'Entreprise immatriculée':'Registered entity',s:'RCCM TG-LFW-01-2025-A10-00914'}
             ].map(kpi=>(
               <div key={kpi.l} style={{background:'#071b5a',color:'#fff',borderRadius:16,padding:'18px 20px'}}>
                 <div style={{fontSize:22,fontWeight:800,color:'#fb923c'}}>{kpi.v}</div>
