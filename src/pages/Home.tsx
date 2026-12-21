@@ -15,6 +15,9 @@ import {
 } from 'lucide-react';
 import { useLanguage } from '../lib/Language';
 import { divisions, imageUrl } from '../lib/content';
+import { getV4Copy } from '../lib/v4I18n';
+import PublicSearchForm from '../components/PublicSearchForm';
+import HxHorizontalRail from '../components/HxHorizontalRail';
 import EcosystemCards from '../components/EcosystemCards';
 import EcosystemAnalytics from '../components/EcosystemAnalytics';
 import { PublicAnnouncements } from '../components/PublicContentStreams';
@@ -25,11 +28,11 @@ const icons = [ShoppingCart, Factory, Sprout, Lightbulb, Building2, Truck];
 export function DivisionCards() {
   const { t } = useLanguage();
   return (
-    <div className="division-grid">
+    <HxHorizontalRail itemCount={divisions.length} cardMinWidth={275}>
       {divisions.map((division, index) => {
         const Icon = icons[index];
         return (
-          <Link to={'/divisions/' + division.slug} className="division-card" key={division.slug}>
+          <Link to={'/divisions/' + division.slug} className="division-card" key={division.slug} style={{ height: '100%' }}>
             <div className="division-image">
               <img src={imageUrl(division.image, 640)} alt="" loading="lazy" />
               <span className="division-number">0{index + 1}</span>
@@ -49,130 +52,109 @@ export function DivisionCards() {
           </Link>
         );
       })}
-    </div>
+    </HxHorizontalRail>
   );
 }
 
 export default function Home() {
   const { locale } = useLanguage();
   const fr = locale === 'fr';
-  const featuredProjects = V4_BASELINE_PROJECTS.slice(0, 3);
+  const copy = getV4Copy(locale);
 
   return (
     <>
-      {/* 1. HERO INSTITUTIONNEL V4 — Compréhension en moins de 10 secondes */}
+      {/* 1. HERO INSTITUTIONNEL V4.2 — Bleu Royal Lumineux + Barre de recherche principale visible */}
       <section className="hx-v4-hero">
         <img
           className="hx-v4-hero-bg"
           src={imageUrl('photo-1494412519320-aa613dfb7738', 2000)}
-          alt={fr ? 'Logistique portuaire et échanges commerciaux internationaux' : 'Maritime port logistics and international trade'}
+          alt=""
           fetchPriority="high"
         />
         <div className="container hx-v4-hero-inner">
           <div>
             <div className="hx-v4-hero-eyebrow">
               <span className="hx-gold-line" />
-              HORIZONXPERT · {fr ? 'COMMERCE, SERVICES & PROJETS MULTISECTORIELS' : 'MULTISECTOR COMMERCE, SERVICES & PROJECTS'}
+              {copy.heroEyebrow}
             </div>
-            <h1>
-              {fr
-                ? 'Relier les marchés. Structurer les opportunités. Accélérer la croissance.'
-                : 'Connecting markets. Structuring opportunities. Accelerating growth.'}
-            </h1>
-            <p className="hx-v4-hero-lead">
-              {fr
-                ? 'Entreprise togolaise de commerce et de services multisectoriels, HORIZONXPERT développe des activités commerciales, des solutions d’approvisionnement et des projets entrepreneuriaux à vocation régionale et internationale.'
-                : 'A Togolese multisector commerce and services company, HORIZONXPERT develops trading operations, procurement solutions and entrepreneurial ventures with regional and international reach.'}
-            </p>
+            <h1>{copy.heroTitle}</h1>
+            <p className="hx-v4-hero-lead">{copy.heroLead}</p>
+
+            {/* Barre de recherche principale visible directement dans le Hero */}
+            <div className="hx-v4-hero-search">
+              <PublicSearchForm variant="hero" />
+            </div>
+
             <div className="hx-v4-domain-pills">
               <span className="hx-v4-domain-pill">
-                <ShoppingCart size={14} /> {fr ? 'Commerce & distribution' : 'Trade & distribution'}
+                <ShoppingCart size={14} /> {copy.heroPills[0]}
               </span>
               <span className="hx-v4-domain-pill">
-                <Factory size={14} /> {fr ? 'Équipements & industrie' : 'Equipment & industry'}
+                <Factory size={14} /> {copy.heroPills[1]}
               </span>
               <span className="hx-v4-domain-pill">
-                <Sprout size={14} /> {fr ? 'Agro-industrie' : 'Agro-industry'}
+                <Sprout size={14} /> {copy.heroPills[2]}
               </span>
             </div>
+
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
               <Link className="button button-champagne" to="/invest">
-                <FolderLock size={16} /> {fr ? 'Accéder à l’espace investisseurs' : 'Open investor portal'}
+                <FolderLock size={16} /> {copy.heroCtaInvest}
                 <ArrowUpRight size={16} />
               </Link>
               <Link
                 className="button"
                 to="/projects"
-                style={{ background: 'rgba(255,255,255,0.08)', borderColor: 'rgba(255,255,255,0.28)' }}
+                style={{ background: 'rgba(255,255,255,0.12)', borderColor: 'rgba(255,255,255,0.34)' }}
               >
-                {fr ? 'Explorer nos projets' : 'Explore our projects'}
+                {copy.heroCtaProjects}
                 <ArrowUpRight size={16} />
               </Link>
             </div>
+
             <div className="hx-v4-hero-meta">
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                <MapPin size={14} color="#C6A15B" />
-                <strong>{fr ? 'Lomé, Togo' : 'Lomé, Togo'}</strong> ·{' '}
-                {fr ? 'Rayonnement régional et international' : 'Regional and international reach'}
+                <MapPin size={14} color="#F8C46C" />
+                <strong>Lomé, Togo</strong> · {copy.heroRegion}
               </span>
-              <span>RCCM TG-LFW-01-2025-A10-00914</span>
+              <span>RCCM TG-LFW-01-2025-A10-00914 · NIF 1002020014</span>
             </div>
           </div>
 
-          <aside className="hx-v4-tracks-card" aria-label={fr ? 'Trois parcours prioritaires' : 'Three priority tracks'}>
-            <p className="hx-v4-tracks-title">{fr ? 'TROIS PARCOURS PRIORITAIRES' : 'THREE PRIORITY TRACKS'}</p>
+          <aside className="hx-v4-tracks-card" aria-label={copy.tracksTitle}>
+            <p className="hx-v4-tracks-title">{copy.tracksTitle}</p>
             <div className="hx-v4-track-list">
-              <Link to="/divisions" className="hx-v4-track-link">
-                <div>
-                  <strong>{fr ? 'Découvrir l’entreprise et ses activités' : 'Discover the company and its activities'}</strong>
-                  <span>{fr ? '6 pôles stratégiques, offres et périmètres d’intervention' : '6 strategic pillars, services and operating scope'}</span>
-                </div>
-                <ArrowUpRight size={18} color="#C6A15B" />
-              </Link>
-              <Link to="/partners" className="hx-v4-track-link">
-                <div>
-                  <strong>{fr ? 'Explorer les opportunités de partenariat' : 'Explore partnership opportunities'}</strong>
-                  <span>{fr ? 'Fournisseurs, industriels, partenaires techniques et institutions' : 'Suppliers, industry, technical partners and institutions'}</span>
-                </div>
-                <ArrowUpRight size={18} color="#C6A15B" />
-              </Link>
-              <Link to="/invest" className="hx-v4-track-link">
-                <div>
-                  <strong>{fr ? 'Accéder à l’espace investisseurs' : 'Access the investor portal'}</strong>
-                  <span>{fr ? '5 instruments de financement et Data Room sous contrôle' : '5 financing instruments and controlled Data Room'}</span>
-                </div>
-                <ArrowUpRight size={18} color="#C6A15B" />
-              </Link>
+              {copy.tracks.map((tr) => (
+                <Link key={tr.to} to={tr.to} className="hx-v4-track-link">
+                  <div>
+                    <strong>{tr.title}</strong>
+                    <span>{tr.sub}</span>
+                  </div>
+                  <ArrowUpRight size={18} color="#F8C46C" />
+                </Link>
+              ))}
             </div>
           </aside>
         </div>
       </section>
 
-      {/* 2. REPÈRES INSTITUTIONNELS FACTUELS (V4 assaini — zéro chiffre inventé) */}
+      {/* 2. REPÈRES INSTITUTIONNELS & MATRICE DES 6 PÔLES (rail horizontal signalé) */}
       <EcosystemAnalytics />
 
-      {/* 3. NOS SIX PÔLES STRATÉGIQUES RÉCONCILIÉS */}
+      {/* 3. NOS SIX PÔLES STRATÉGIQUES (rail horizontal signalé) */}
       <section className="section divisions" id="divisions">
         <div className="container">
           <div className="section-heading">
             <div>
               <span className="eyebrow">
                 <span className="hx-gold-line" />
-                {fr ? 'NOS SIX PÔLES STRATÉGIQUES' : 'OUR SIX STRATEGIC PILLARS'}
+                {copy.sections.pillarsEyebrow}
               </span>
-              <h2>
-                {fr
-                  ? 'Une architecture multisectorielle cohérente et lisible.'
-                  : 'A coherent, structured multisector architecture.'}
-              </h2>
-              <p>
-                {fr
-                  ? 'Chaque pôle regroupe nos métiers, nos solutions d’approvisionnement et nos projets en préparation selon une gouvernance progressive.'
-                  : 'Each pillar organizes our commercial capabilities, procurement solutions and projects under phased governance.'}
-              </p>
+              <h2>{copy.sections.pillarsTitle}</h2>
+              <p>{copy.sections.pillarsLead}</p>
             </div>
             <Link className="underlined-link" to="/solutions">
-              {fr ? 'Voir nos offres et services' : 'View services and offerings'}
+              {copy.sections.pillarsLink}
               <ArrowUpRight size={17} />
             </Link>
           </div>
@@ -180,54 +162,46 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 4. PORTEFEUILLE DE PROJETS — RÉFÉRENTIEL 9 STATUTS */}
+      {/* 4. PORTEFEUILLE DE PROJETS — Rail horizontal signalé */}
       <section className="section hx-v4-ivory">
         <div className="container">
           <div className="section-heading">
             <div>
               <span className="eyebrow">
                 <span className="hx-gold-line" />
-                {fr ? 'PORTEFEUILLE PROJETS' : 'PROJECT PORTFOLIO'}
+                {copy.sections.projectsEyebrow}
               </span>
-              <h2>
-                {fr
-                  ? 'Des projets documentés, classés selon leur maturité réelle.'
-                  : 'Documented projects, classified by real maturity stage.'}
-              </h2>
-              <p>
-                {fr
-                  ? 'Notre référentiel à 9 statuts permet aux investisseurs et partenaires de distinguer clairement les plateformes en déploiement des dossiers à l’étude.'
-                  : 'Our 9-stage framework enables investors and partners to clearly distinguish active rollouts from projects under study.'}
-              </p>
+              <h2>{copy.sections.projectsTitle}</h2>
+              <p>{copy.sections.projectsLead}</p>
             </div>
             <Link className="underlined-link" to="/projects">
-              {fr ? 'Voir tout le portefeuille' : 'View full portfolio'}
+              {copy.sections.projectsLink}
               <ArrowUpRight size={17} />
             </Link>
           </div>
 
-          <div className="hx-v4-grid">
-            {featuredProjects.map((project) => (
+          <HxHorizontalRail itemCount={V4_BASELINE_PROJECTS.length} cardMinWidth={290}>
+            {V4_BASELINE_PROJECTS.map((project) => (
               <article className="hx-v4-card" key={project.slug}>
                 <div className="hx-v4-card-meta">
                   <span className={`hx-v4-badge hx-v4-badge--${project.status}`}>
                     {getStatusLabel(project.status, fr)}
                   </span>
-                  <span style={{ fontSize: 12, color: '#667386' }}>{project.geography}</span>
+                  <span style={{ fontSize: 12, color: '#5B6E8C' }}>{project.geography}</span>
                 </div>
-                <small style={{ fontSize: 11.5, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#C6A15B' }}>
+                <small style={{ fontSize: 11.5, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#C87B16' }}>
                   {fr ? project.pillarFr : project.pillarEn}
                 </small>
                 <h3>{fr ? project.titleFr : project.titleEn}</h3>
                 <p>{fr ? project.summaryFr : project.summaryEn}</p>
                 <div className="hx-v4-card-footer">
                   <Link to={`/invest?project=${encodeURIComponent(project.slug)}`}>
-                    {fr ? 'Demander le dossier' : 'Request dossier'} <ArrowUpRight size={14} />
+                    {copy.sections.requestDossier} <ArrowUpRight size={14} />
                   </Link>
                 </div>
               </article>
             ))}
-          </div>
+          </HxHorizontalRail>
         </div>
       </section>
 
@@ -238,21 +212,13 @@ export default function Home() {
             <div>
               <span className="eyebrow">
                 <span className="hx-gold-line" />
-                {fr ? 'NOS ÉCOSYSTÈMES NUMÉRIQUES' : 'OUR DIGITAL ECOSYSTEMS'}
+                {copy.sections.ecosystemsEyebrow}
               </span>
-              <h2>
-                {fr
-                  ? 'Des plateformes autonomes portées par une vision commune.'
-                  : 'Autonomous platforms guided by a shared vision.'}
-              </h2>
-              <p>
-                {fr
-                  ? 'EQUIPMALL et NENYO disposent de leurs périmètres propres tout en s’inscrivant dans la stratégie de développement multisectoriel de HORIZONXPERT.'
-                  : 'EQUIPMALL and NENYO maintain autonomous scopes within HORIZONXPERT’s broader multisector development strategy.'}
-              </p>
+              <h2>{copy.sections.ecosystemsTitle}</h2>
+              <p>{copy.sections.ecosystemsLead}</p>
             </div>
             <Link className="hx-ecosystem-preview-link" to="/ecosystems">
-              {fr ? 'Explorer nos écosystèmes' : 'Explore ecosystems'}
+              {copy.sections.ecosystemsLink}
               <ArrowUpRight size={16} />
             </Link>
           </div>
@@ -260,116 +226,76 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 6. MOBILISATION INVESTISSEURS — 5 INSTRUMENTS DISTINCTS */}
+      {/* 6. MOBILISATION INVESTISSEURS — 5 INSTRUMENTS EN RAIL HORIZONTAL SIGNALÉ */}
       <section className="section hx-v4-ivory">
         <div className="container">
           <div className="section-heading">
             <div>
               <span className="eyebrow">
                 <span className="hx-gold-line" />
-                {fr ? 'INVESTISSEURS & FINANCEMENT' : 'INVESTORS & FINANCING'}
+                {copy.sections.investEyebrow}
               </span>
-              <h2>
-                {fr
-                  ? 'Cinq instruments clairs pour participer à notre croissance.'
-                  : 'Five clear instruments to participate in our growth.'}
-              </h2>
+              <h2>{copy.sections.investTitle}</h2>
             </div>
             <Link className="button" to="/invest">
-              {fr ? 'Ouvrir l’espace investisseurs' : 'Open investor portal'}
+              {copy.sections.investBtn}
               <ArrowUpRight size={16} />
             </Link>
           </div>
-          <div className="hx-v4-instrument-grid">
+          <HxHorizontalRail itemCount={V4_INVESTOR_INSTRUMENTS.length} cardMinWidth={260}>
             {V4_INVESTOR_INSTRUMENTS.map((inst) => (
-              <Link
-                key={inst.code}
-                to="/invest"
-                className="hx-v4-instrument-card"
-                style={{ textDecoration: 'none' }}
-              >
-                <strong style={{ fontSize: 15.5, color: '#071B3A' }}>{fr ? inst.titleFr : inst.titleEn}</strong>
-                <p style={{ margin: 0, fontSize: 13.5, color: '#293647', lineHeight: 1.5 }}>
+              <Link key={inst.code} to="/invest" className="hx-v4-instrument-card" style={{ textDecoration: 'none' }}>
+                <strong style={{ fontSize: 15.5, color: '#00205B' }}>{fr ? inst.titleFr : inst.titleEn}</strong>
+                <p style={{ margin: 0, fontSize: 13.5, color: '#334766', lineHeight: 1.5 }}>
                   {fr ? inst.summaryFr : inst.summaryEn}
                 </p>
-                <span style={{ marginTop: 'auto', fontSize: 12, fontWeight: 700, color: '#087C68' }}>
+                <span style={{ marginTop: 'auto', fontSize: 12, fontWeight: 700, color: '#0B7A5C' }}>
                   {fr ? inst.horizonFr : inst.horizonEn} →
                 </span>
               </Link>
             ))}
-          </div>
+          </HxHorizontalRail>
         </div>
       </section>
 
-      {/* 7. PARTENARIATS À MOBILISER */}
+      {/* 7. PARTENARIATS À MOBILISER — Rail horizontal signalé */}
       <section className="hx-partnership-section">
         <div className="container">
           <div className="section-heading">
             <div>
               <span className="eyebrow">
                 <span className="hx-gold-line" />
-                {fr ? 'PARTENARIATS À MOBILISER' : 'PARTNERSHIPS TO MOBILIZE'}
+                {copy.sections.partnersEyebrow}
               </span>
-              <h2>
-                {fr
-                  ? 'Collaborer avec des acteurs techniques, industriels et institutionnels.'
-                  : 'Collaborating with technical, industrial and institutional actors.'}
-              </h2>
-              <p>
-                {fr
-                  ? 'HORIZONXPERT engage des échanges structurés avec des partenaires capables d’apporter capacité d’approvisionnement, ingénierie, distribution ou cofinancement.'
-                  : 'HORIZONXPERT engages structured discussions with partners bringing procurement capacity, engineering, distribution or co-financing.'}
-              </p>
+              <h2>{copy.sections.partnersTitle}</h2>
+              <p>{copy.sections.partnersLead}</p>
             </div>
           </div>
-          <div className="hx-partnership-grid">
-            {[
-              {
-                icon: HandCoins,
-                title: fr ? 'Investisseurs & financeurs' : 'Investors & funders',
-                text: fr
-                  ? 'Étudier les dossiers documentés, les besoins par projet et les modalités d’intervention.'
-                  : 'Review documented dossiers, project needs and financing structures.',
-              },
-              {
-                icon: Handshake,
-                title: fr ? 'Partenaires techniques' : 'Technical partners',
-                text: fr
-                  ? 'Contribuer aux études de faisabilité, à l’ingénierie et à l’assistance spécialisée.'
-                  : 'Contribute feasibility studies, engineering and specialist assistance.',
-              },
-              {
-                icon: Factory,
-                title: fr ? 'Fournisseurs & industriels' : 'Suppliers & industry',
-                text: fr
-                  ? 'Structurer des lignes d’approvisionnement, d’équipements, d’installation et de maintenance.'
-                  : 'Structure supply lines, equipment delivery, installation and maintenance.',
-              },
-              {
-                icon: UsersRound,
-                title: fr ? 'Institutions & coopération' : 'Institutions & cooperation',
-                text: fr
-                  ? 'Identifier les programmes d’appui économique, vert et territorial en Afrique de l’Ouest.'
-                  : 'Identify economic, green and territorial support programmes in West Africa.',
-              },
-            ].map(({ icon: Icon, title, text }) => (
-              <article key={title}>
-                <span className="hx-partnership-icon">
-                  <Icon size={22} />
+          <HxHorizontalRail itemCount={copy.partnerCards.length} cardMinWidth={255}>
+            {[HandCoins, Handshake, Factory, UsersRound].map((Icon, index) => (
+              <article key={copy.partnerCards[index].title} className="hx-v4-card">
+                <span
+                  style={{
+                    width: 42,
+                    height: 42,
+                    borderRadius: 12,
+                    background: '#EBF2FF',
+                    color: '#003D99',
+                    display: 'grid',
+                    placeItems: 'center',
+                  }}
+                >
+                  <Icon size={21} />
                 </span>
-                <h3>{title}</h3>
-                <p>{text}</p>
+                <h3>{copy.partnerCards[index].title}</h3>
+                <p>{copy.partnerCards[index].text}</p>
               </article>
             ))}
-          </div>
-          <div className="hx-partnership-cta">
-            <p>
-              {fr
-                ? 'Cette rubrique présente les catégories de partenariats recherchées et non une liste d’accords déjà signés.'
-                : 'This section presents partnership categories sought, not a list of signed agreements.'}
-            </p>
+          </HxHorizontalRail>
+          <div className="hx-partnership-cta" style={{ marginTop: 22 }}>
+            <p>{copy.sections.partnersNote}</p>
             <Link className="button" to="/partners">
-              {fr ? 'Explorer l’espace partenaires' : 'Explore partner space'}
+              {copy.sections.partnersBtn}
               <ArrowUpRight size={17} />
             </Link>
           </div>
@@ -384,22 +310,14 @@ export default function Home() {
           <div>
             <span className="eyebrow">
               <span className="hx-gold-line" />
-              {fr ? 'GOUVERNANCE & VISION' : 'GOVERNANCE & VISION'}
+              {copy.sections.visionEyebrow}
             </span>
-            <h2>
-              {fr
-                ? 'Bâtir une entreprise africaine crédible, structurée et orientée résultats.'
-                : 'Building a credible, structured, results-driven African enterprise.'}
-            </h2>
+            <h2>{copy.sections.visionTitle}</h2>
           </div>
           <div>
-            <p>
-              {fr
-                ? 'Immatriculée à Lomé en 2025, HORIZONXPERT s’appuie sur une approche progressive, la transparence sur le niveau de maturité de chaque initiative et la mobilisation de partenaires solides.'
-                : 'Registered in Lomé in 2025, HORIZONXPERT relies on phased execution, full transparency on project maturity and disciplined partnerships.'}
-            </p>
+            <p>{copy.sections.visionLead}</p>
             <Link to="/about" className="underlined-link">
-              {fr ? 'Découvrir le groupe HORIZONXPERT' : 'Discover the HORIZONXPERT group'}
+              {copy.sections.visionLink}
               <ArrowUpRight size={17} />
             </Link>
           </div>

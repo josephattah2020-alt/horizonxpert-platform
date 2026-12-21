@@ -174,14 +174,14 @@ export default function InvestmentPage() {
               <div
                 key={kpi.l}
                 style={{
-                  background: '#071B3A',
+                  background: '#002D7A',
                   color: '#FFFFFF',
                   borderRadius: 16,
                   padding: '20px 22px',
                   border: '1px solid rgba(198,161,91,0.32)',
                 }}
               >
-                <div style={{ fontSize: 22, fontWeight: 800, color: '#C6A15B' }}>{kpi.v}</div>
+                <div style={{ fontSize: 22, fontWeight: 800, color: '#D98218' }}>{kpi.v}</div>
                 <div style={{ fontSize: 14, fontWeight: 700, marginTop: 4 }}>{kpi.l}</div>
                 <div style={{ fontSize: 12, color: 'rgba(246,244,239,0.74)', marginTop: 3 }}>{kpi.s}</div>
               </div>
@@ -216,16 +216,16 @@ export default function InvestmentPage() {
                   className={`hx-v4-instrument-card ${active ? 'is-selected' : ''}`}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
-                    <span style={{ display: 'inline-flex', padding: 8, borderRadius: 10, background: '#071B3A', color: '#C6A15B' }}>
+                    <span style={{ display: 'inline-flex', padding: 8, borderRadius: 10, background: '#002D7A', color: '#D98218' }}>
                       <Icon size={18} />
                     </span>
-                    {active && <CheckCircle2 size={18} color="#087C68" />}
+                    {active && <CheckCircle2 size={18} color="#0B7A5C" />}
                   </div>
-                  <strong style={{ fontSize: 16, color: '#071B3A' }}>{fr ? inst.titleFr : inst.titleEn}</strong>
+                  <strong style={{ fontSize: 16, color: '#002D7A' }}>{fr ? inst.titleFr : inst.titleEn}</strong>
                   <p style={{ margin: 0, fontSize: 13.5, color: '#293647', lineHeight: 1.55 }}>
                     {fr ? inst.summaryFr : inst.summaryEn}
                   </p>
-                  <span style={{ marginTop: 'auto', fontSize: 12, fontWeight: 700, color: '#087C68' }}>
+                  <span style={{ marginTop: 'auto', fontSize: 12, fontWeight: 700, color: '#0B7A5C' }}>
                     {fr ? inst.horizonFr : inst.horizonEn}
                   </span>
                 </button>
@@ -289,7 +289,7 @@ export default function InvestmentPage() {
 
           {/* Structured Data Room & Investor Request Form */}
           <div id="dataroom-request" className="hx-v4-form-panel" style={{ marginBottom: 40 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10, color: '#C6A15B', fontSize: 12, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 10 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, color: '#D98218', fontSize: 12, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 10 }}>
               <ShieldCheck size={16} /> {fr ? 'PROCÉDURE DE QUALIFICATION & ACCÈS DATA ROOM' : 'QUALIFICATION & DATA ROOM ACCESS REQUEST'}
             </div>
             <h3>{fr ? 'Initier un échange investisseur ou demander la Data Room' : 'Initiate an investor discussion or request Data Room access'}</h3>
@@ -364,7 +364,7 @@ export default function InvestmentPage() {
             </form>
 
             {submitState === 'saved' && (
-              <div style={{ marginTop: 18, padding: '14px 16px', borderRadius: 12, background: 'rgba(8,124,104,0.22)', border: '1px solid #087C68', color: '#E6F4F1', fontSize: 14 }}>
+              <div style={{ marginTop: 18, padding: '14px 16px', borderRadius: 12, background: 'rgba(8,124,104,0.22)', border: '1px solid #0B7A5C', color: '#E6F4F1', fontSize: 14 }}>
                 {fr
                   ? 'Votre demande d’accès Data Room a bien été enregistrée. La direction de HORIZONXPERT vous répondra sous 48 h ouvrées.'
                   : 'Your Data Room access request has been recorded. HORIZONXPERT leadership will respond within 48 business hours.'}
@@ -372,11 +372,11 @@ export default function InvestmentPage() {
             )}
 
             {submitState === 'fallback' && (
-              <div style={{ marginTop: 18, padding: '14px 16px', borderRadius: 12, background: 'rgba(198,161,91,0.16)', border: '1px solid #C6A15B', color: '#F6F4EF', fontSize: 14 }}>
+              <div style={{ marginTop: 18, padding: '14px 16px', borderRadius: 12, background: 'rgba(198,161,91,0.16)', border: '1px solid #D98218', color: '#F4F7FB', fontSize: 14 }}>
                 {fr ? 'Transmission directe recommandée : ' : 'Direct transmission recommended: '}
                 <a
                   href={`mailto:${HORIZONXPERT_CONTACT.email}?subject=${encodeURIComponent('Demande Data Room HORIZONXPERT — ' + organization)}&body=${encodeURIComponent(message)}`}
-                  style={{ color: '#C6A15B', fontWeight: 700, textDecoration: 'underline' }}
+                  style={{ color: '#D98218', fontWeight: 700, textDecoration: 'underline' }}
                 >
                   {HORIZONXPERT_CONTACT.email}
                 </a>
@@ -385,7 +385,7 @@ export default function InvestmentPage() {
           </div>
 
           {/* Dedicated Crowdfunding separation card */}
-          <div className="hx-v4-card" style={{ background: '#F6F4EF', flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between' }}>
+          <div className="hx-v4-card" style={{ background: '#F4F7FB', flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between' }}>
             <div style={{ maxWidth: 680 }}>
               <span className="hx-v4-badge hx-v4-badge--structuring" style={{ marginBottom: 8 }}>
                 <Rocket size={12} /> {fr ? 'CANAL DÉDIÉ · CROWDFUNDING' : 'DEDICATED CHANNEL · CROWDFUNDING'}

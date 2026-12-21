@@ -114,7 +114,7 @@ export default function NewsPage() {
             </span>
             <h2 style={{ margin: '6px 0 8px' }}>{fr ? 'Besoin d’un dossier officiel ou d’une note de presse ?' : 'Need an official dossier or press note?'}</h2>
             <p style={{ margin: 0, color: '#667386' }}>
-              <ShieldCheck size={14} style={{ verticalAlign: 'middle', marginRight: 6, color: '#087C68' }} />
+              <ShieldCheck size={14} style={{ verticalAlign: 'middle', marginRight: 6, color: '#0B7A5C' }} />
               {fr ? 'Nos documents officiels sont transmis sur demande qualifiée via la Data Room.' : 'Official documents are shared upon qualified request through the Data Room.'}
             </p>
           </div>

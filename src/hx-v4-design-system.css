@@ -1,67 +1,72 @@
 /* ==========================================================================
-   HORIZONXPERT V4 — AFRICAN INSTITUTIONAL LUXURY DESIGN SYSTEM
-   Palette officielle du Cahier des charges directeur V4 :
-   - HX Navy 950      : #071B3A
-   - HX Navy 800      : #0E3154
-   - HX Emerald 700   : #087C68
-   - HX Champagne 500 : #C6A15B
-   - HX Ivory 50      : #F6F4EF
-   - HX Slate 800     : #293647
-   - HX Grey 500      : #667386
-   - HX Border        : #DCE2E9
+   HORIZONXPERT V4.2 — UNIFIED INSTITUTIONAL ROYAL BLUE & GOLD DESIGN SYSTEM
+   Harmonisé avec le logo officiel HorizonXpert (Bleu Royal lumineux + Or Ambre)
+   Zéro couleur mélangée, zéro arc-en-ciel pastel, rails horizontaux signalés.
    ========================================================================== */
 
 :root {
-  --hx-navy-950: #071B3A;
-  --hx-navy-800: #0E3154;
-  --hx-emerald-700: #087C68;
-  --hx-emerald-100: #E6F4F1;
-  --hx-champagne-500: #C6A15B;
-  --hx-champagne-100: #F8F3E8;
-  --hx-ivory-50: #F6F4EF;
-  --hx-slate-800: #293647;
-  --hx-grey-500: #667386;
-  --hx-border: #DCE2E9;
+  --hx-royal-950: #00205B;
+  --hx-royal-900: #002D7A;
+  --hx-royal-800: #003D99;
+  --hx-royal-700: #0052CC;
+  --hx-royal-100: #EBF2FF;
+  --hx-emerald-700: #0B7A5C;
+  --hx-emerald-100: #E6F6F1;
+  --hx-gold-600: #C87B16;
+  --hx-gold-500: #E59524;
+  --hx-gold-100: #FEF5E7;
+  --hx-surface: #F4F7FB;
+  --hx-slate-900: #102342;
+  --hx-slate-700: #334766;
+  --hx-grey-500: #5B6E8C;
+  --hx-border: #D9E2F0;
   --hx-white: #FFFFFF;
 
-  /* Override V3 tokens cleanly */
-  --navy: var(--hx-navy-950);
-  --blue: var(--hx-navy-800);
-  --accent: var(--hx-champagne-500);
-  --ink: var(--hx-slate-800);
+  /* Unifie tous les tokens V3/V4 sur une seule charte */
+  --navy: var(--hx-royal-900);
+  --blue: var(--hx-royal-800);
+  --accent: var(--hx-gold-500);
+  --ink: var(--hx-slate-900);
   --muted: var(--hx-grey-500);
   --line: var(--hx-border);
-  --surface: var(--hx-ivory-50);
+  --surface: var(--hx-surface);
 }
 
 body {
-  color: var(--hx-slate-800);
+  color: var(--hx-slate-900);
   background-color: var(--hx-white);
   -webkit-font-smoothing: antialiased;
 }
 
-/* Utility top bar */
+/* Barre utilitaire */
 .utility {
-  background: var(--hx-navy-950) !important;
-  border-bottom: 1px solid rgba(198, 161, 91, 0.22);
-  color: rgba(246, 244, 239, 0.88);
+  background: var(--hx-royal-950) !important;
+  border-bottom: 1px solid rgba(229, 149, 36, 0.28);
+  color: rgba(255, 255, 255, 0.9);
   font-size: 12.5px;
 }
 
 .utility a {
-  color: var(--hx-champagne-500) !important;
+  color: #F8C46C !important;
   font-weight: 600;
 }
 
-/* Header & 7-entry Institutional Navigation */
+/* En-tête & Navigation 7 entrées */
 .header {
-  background: rgba(255, 255, 255, 0.97) !important;
+  background: rgba(255, 255, 255, 0.98) !important;
   border-bottom: 1px solid var(--hx-border) !important;
   backdrop-filter: blur(12px);
 }
 
-.header-inner {
-  gap: 16px;
+.hx-language-picker {
+  border-color: var(--hx-border) !important;
+  background: var(--hx-surface) !important;
+  color: var(--hx-royal-900) !important;
+}
+
+.hx-language-picker:hover,
+.hx-language-picker:focus-within {
+  border-color: var(--hx-royal-700) !important;
 }
 
 .nav {
@@ -69,17 +74,16 @@ body {
 }
 
 .nav a {
-  color: var(--hx-slate-800) !important;
+  color: var(--hx-slate-700) !important;
   font-weight: 600;
   font-size: 13.5px;
-  letter-spacing: -0.01em;
-  position: relative;
   white-space: nowrap;
+  position: relative;
 }
 
 .nav a:hover,
 .nav a.active {
-  color: var(--hx-navy-950) !important;
+  color: var(--hx-royal-800) !important;
 }
 
 .nav a.active::after {
@@ -88,69 +92,81 @@ body {
   left: 0;
   right: 0;
   bottom: -6px;
-  height: 2px;
-  background: var(--hx-champagne-500);
+  height: 2.5px;
+  background: var(--hx-gold-500);
   border-radius: 2px;
 }
 
-/* Buttons */
+/* Boutons unifiés */
 .button {
-  background: var(--hx-navy-950) !important;
+  background: var(--hx-royal-800) !important;
   color: var(--hx-white) !important;
-  border: 1px solid var(--hx-navy-950) !important;
+  border: 1px solid var(--hx-royal-800) !important;
   border-radius: 10px !important;
   font-weight: 600;
-  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
 }
 
 .button:hover {
-  background: var(--hx-navy-800) !important;
-  border-color: var(--hx-champagne-500) !important;
+  background: var(--hx-royal-700) !important;
+  border-color: var(--hx-royal-700) !important;
   transform: translateY(-1px);
 }
 
 .button-champagne {
-  background: var(--hx-champagne-500) !important;
-  color: var(--hx-navy-950) !important;
-  border: 1px solid var(--hx-champagne-500) !important;
+  background: var(--hx-gold-500) !important;
+  color: var(--hx-royal-950) !important;
+  border: 1px solid var(--hx-gold-500) !important;
+  font-weight: 700;
 }
 
 .button-champagne:hover {
-  background: #b58f48 !important;
-  border-color: #b58f48 !important;
+  background: var(--hx-gold-600) !important;
+  border-color: var(--hx-gold-600) !important;
   color: var(--hx-white) !important;
 }
 
 .button-ghost {
-  background: transparent !important;
-  color: var(--hx-navy-950) !important;
+  background: var(--hx-white) !important;
+  color: var(--hx-royal-900) !important;
   border: 1px solid var(--hx-border) !important;
 }
 
 .button-ghost:hover {
-  border-color: var(--hx-navy-950) !important;
-  background: var(--hx-ivory-50) !important;
+  border-color: var(--hx-royal-700) !important;
+  background: var(--hx-royal-100) !important;
 }
 
-/* Champagne eyebrow line */
 .orange-line,
 .hx-gold-line {
   display: inline-block;
   width: 28px;
-  height: 2px;
-  background: var(--hx-champagne-500) !important;
+  height: 2.5px;
+  background: var(--hx-gold-500) !important;
   vertical-align: middle;
   margin-right: 10px;
+  border-radius: 2px;
 }
 
-/* V4 Institutional Hero */
+.text-link,
+.underlined-link {
+  color: var(--hx-royal-800) !important;
+  border-color: var(--hx-royal-800) !important;
+}
+
+.text-link svg,
+.underlined-link svg {
+  color: var(--hx-gold-600) !important;
+}
+
+/* HERO INSTITUTIONNEL — Bleu Royal Lumineux HorizonXpert */
 .hx-v4-hero {
   position: relative;
-  background: linear-gradient(135deg, var(--hx-navy-950) 0%, var(--hx-navy-800) 62%, #092445 100%);
+  background: linear-gradient(135deg, #00205B 0%, #003A94 52%, #0052CC 100%);
   color: var(--hx-white);
   overflow: hidden;
-  padding: 76px 0 64px;
-  border-bottom: 3px solid var(--hx-champagne-500);
+  padding: 64px 0 56px;
+  border-bottom: 3px solid var(--hx-gold-500);
 }
 
 .hx-v4-hero-bg {
@@ -159,7 +175,7 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.16;
+  opacity: 0.14;
   pointer-events: none;
 }
 
@@ -168,7 +184,7 @@ body {
   z-index: 2;
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
-  gap: 40px;
+  gap: 36px;
   align-items: center;
 }
 
@@ -178,34 +194,46 @@ body {
   gap: 8px;
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.13em;
   text-transform: uppercase;
-  color: var(--hx-champagne-500);
-  margin-bottom: 18px;
+  color: #F8C46C;
+  margin-bottom: 16px;
 }
 
 .hx-v4-hero h1 {
-  font-size: clamp(2rem, 4.1vw, 3.35rem);
-  line-height: 1.1;
+  font-size: clamp(1.95rem, 4vw, 3.2rem);
+  line-height: 1.12;
   font-weight: 800;
   letter-spacing: -0.025em;
   color: var(--hx-white);
-  margin: 0 0 20px;
+  margin: 0 0 18px;
 }
 
 .hx-v4-hero-lead {
-  font-size: clamp(1rem, 1.35vw, 1.15rem);
+  font-size: clamp(0.98rem, 1.3vw, 1.12rem);
   line-height: 1.65;
-  color: rgba(246, 244, 239, 0.88);
+  color: rgba(255, 255, 255, 0.9);
   max-width: 640px;
-  margin: 0 0 24px;
+  margin: 0 0 22px;
+}
+
+.hx-v4-hero-search {
+  margin-bottom: 22px;
+  max-width: 620px;
+}
+
+.hx-v4-hero-search .public-search-form {
+  background: rgba(255, 255, 255, 0.98) !important;
+  border: 2px solid rgba(248, 196, 108, 0.6) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 14px 32px rgba(0, 20, 60, 0.25);
 }
 
 .hx-v4-domain-pills {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 28px;
+  gap: 9px;
+  margin-bottom: 24px;
 }
 
 .hx-v4-domain-pill {
@@ -214,9 +242,9 @@ body {
   gap: 7px;
   padding: 7px 14px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(198, 161, 91, 0.42);
-  color: var(--hx-ivory-50);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(248, 196, 108, 0.45);
+  color: var(--hx-white);
   font-size: 13px;
   font-weight: 600;
 }
@@ -227,24 +255,24 @@ body {
   align-items: center;
   gap: 14px;
   font-size: 12.5px;
-  color: rgba(246, 244, 239, 0.72);
-  margin-top: 24px;
-  padding-top: 18px;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.8);
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
 }
 
 .hx-v4-hero-meta strong {
-  color: var(--hx-champagne-500);
+  color: #F8C46C;
 }
 
-/* Hero Right Panel — 3 Priority Tracks */
+/* Panneau 3 parcours prioritaires */
 .hx-v4-tracks-card {
-  background: rgba(7, 27, 58, 0.72);
-  border: 1px solid rgba(198, 161, 91, 0.35);
+  background: rgba(0, 32, 91, 0.65);
+  border: 1px solid rgba(248, 196, 108, 0.4);
   border-radius: 18px;
-  padding: 26px;
-  backdrop-filter: blur(12px);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+  padding: 24px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 20px 50px rgba(0, 18, 56, 0.28);
 }
 
 .hx-v4-tracks-title {
@@ -252,39 +280,39 @@ body {
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--hx-champagne-500);
-  margin: 0 0 16px;
+  color: #F8C46C;
+  margin: 0 0 14px;
 }
 
 .hx-v4-track-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 11px;
 }
 
 .hx-v4-track-link {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
-  padding: 16px 18px;
+  gap: 12px;
+  padding: 15px 16px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   color: var(--hx-white);
   text-decoration: none;
   transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
 }
 
 .hx-v4-track-link:hover {
-  background: rgba(198, 161, 91, 0.14);
-  border-color: var(--hx-champagne-500);
+  background: rgba(229, 149, 36, 0.18);
+  border-color: #F8C46C;
   transform: translateX(3px);
 }
 
 .hx-v4-track-link strong {
   display: block;
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 700;
   color: var(--hx-white);
 }
@@ -292,18 +320,18 @@ body {
 .hx-v4-track-link span {
   display: block;
   font-size: 12.5px;
-  color: rgba(246, 244, 239, 0.72);
+  color: rgba(255, 255, 255, 0.8);
   margin-top: 2px;
 }
 
-/* Ivory Band */
+/* Bandes alternées propres */
 .hx-v4-ivory {
-  background: var(--hx-ivory-50);
+  background: var(--hx-surface);
   border-top: 1px solid var(--hx-border);
   border-bottom: 1px solid var(--hx-border);
 }
 
-/* Status Badges (9-stage official V4 dictionary) */
+/* Badges de statut harmonisés (4 teintes institutionnelles sobres — zéro arc-en-ciel) */
 .hx-v4-badge {
   display: inline-flex;
   align-items: center;
@@ -312,26 +340,151 @@ body {
   border-radius: 999px;
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.01em;
   border: 1px solid transparent;
+  white-space: nowrap;
 }
 
-.hx-v4-badge--concept { background: #F1F5F9; color: #475569; border-color: #CBD5E1; }
-.hx-v4-badge--study { background: #EFF6FF; color: #1D4ED8; border-color: #BFDBFE; }
-.hx-v4-badge--structuring { background: var(--hx-champagne-100); color: #8A6928; border-color: rgba(198, 161, 91, 0.45); }
-.hx-v4-badge--partner_search { background: #FEF3C7; color: #92400E; border-color: #FDE68A; }
-.hx-v4-badge--funding_search { background: #FDF2F8; color: #9D174D; border-color: #FBCFE8; }
-.hx-v4-badge--ready { background: #ECFEFF; color: #0E7490; border-color: #A5F3FC; }
-.hx-v4-badge--execution { background: #EEF2FF; color: #3730A3; border-color: #C7D2FE; }
-.hx-v4-badge--operational { background: var(--hx-emerald-100); color: var(--hx-emerald-700); border-color: rgba(8, 124, 104, 0.35); }
-.hx-v4-badge--suspended { background: #FEF2F2; color: #991B1B; border-color: #FECACA; }
+.hx-v4-badge--concept,
+.hx-v4-badge--suspended {
+  background: #F1F5F9;
+  color: #475569;
+  border-color: #CBD5E1;
+}
 
-/* V4 Project Cards & Filters */
+.hx-v4-badge--study,
+.hx-v4-badge--ready,
+.hx-v4-badge--execution {
+  background: var(--hx-royal-100);
+  color: var(--hx-royal-800);
+  border-color: #BDD3FF;
+}
+
+.hx-v4-badge--structuring,
+.hx-v4-badge--partner_search,
+.hx-v4-badge--funding_search {
+  background: var(--hx-gold-100);
+  color: #9A5B0C;
+  border-color: #F5D08A;
+}
+
+.hx-v4-badge--operational {
+  background: var(--hx-emerald-100);
+  color: var(--hx-emerald-700);
+  border-color: #A7E0CE;
+}
+
+/* ==========================================================================
+   RAILS HORIZONTAUX AVEC SIGNALEMENT CLAIR (Glisser ↔ + Flèches + Compteur)
+   ========================================================================== */
+.hx-rail-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hx-rail-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.hx-rail-swipe-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--hx-royal-100);
+  border: 1px solid #BDD3FF;
+  color: var(--hx-royal-900);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.hx-rail-swipe-pill strong {
+  color: var(--hx-gold-600);
+  font-weight: 800;
+}
+
+.hx-rail-arrows {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hx-rail-arrow-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid var(--hx-border);
+  background: var(--hx-white);
+  color: var(--hx-royal-900);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.hx-rail-arrow-btn:hover:not(:disabled) {
+  background: var(--hx-royal-800);
+  border-color: var(--hx-royal-800);
+  color: var(--hx-white);
+}
+
+.hx-rail-arrow-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.hx-rail-viewport {
+  position: relative;
+}
+
+.hx-rail-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(var(--hx-rail-card-w, 285px), 84%);
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: 4px;
+  padding: 4px 28px 12px 2px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #BDD3FF transparent;
+}
+
+.hx-rail-track > * {
+  scroll-snap-align: start;
+}
+
+@media (min-width: 760px) {
+  .hx-rail-track {
+    grid-auto-columns: minmax(var(--hx-rail-card-w, 300px), 340px);
+  }
+}
+
+.hx-rail-fade-right {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 12px;
+  width: 44px;
+  pointer-events: none;
+  background: linear-gradient(to right, rgba(255, 255, 255, 0), rgba(244, 247, 251, 0.92));
+}
+
+/* Filtres horizontaux compacts sur mobile */
 .hx-v4-filters {
   display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 24px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 8px;
+  padding-bottom: 6px;
+  margin-bottom: 20px;
+  -webkit-overflow-scrolling: touch;
 }
 
 .hx-v4-filter-btn {
@@ -339,57 +492,59 @@ body {
   border-radius: 999px;
   border: 1px solid var(--hx-border);
   background: var(--hx-white);
-  color: var(--hx-slate-800);
+  color: var(--hx-slate-900);
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
+  white-space: nowrap;
   transition: all 0.15s ease;
 }
 
 .hx-v4-filter-btn:hover {
-  border-color: var(--hx-navy-950);
+  border-color: var(--hx-royal-700);
 }
 
 .hx-v4-filter-btn.is-active {
-  background: var(--hx-navy-950);
+  background: var(--hx-royal-800);
   color: var(--hx-white);
-  border-color: var(--hx-navy-950);
+  border-color: var(--hx-royal-800);
 }
 
+/* Cartes V4 */
 .hx-v4-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 18px;
 }
 
 .hx-v4-card {
   background: var(--hx-white);
   border: 1px solid var(--hx-border);
   border-radius: 16px;
-  padding: 24px;
+  padding: 22px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 11px;
   transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
 }
 
 .hx-v4-card:hover {
-  border-color: var(--hx-champagne-500);
-  box-shadow: 0 14px 32px rgba(7, 27, 58, 0.08);
+  border-color: var(--hx-royal-700);
+  box-shadow: 0 12px 28px rgba(0, 45, 122, 0.08);
   transform: translateY(-2px);
 }
 
 .hx-v4-card h3 {
   margin: 0;
-  font-size: 18px;
-  color: var(--hx-navy-950);
+  font-size: 17.5px;
+  color: var(--hx-royal-950);
   line-height: 1.3;
 }
 
 .hx-v4-card p {
   margin: 0;
   font-size: 14px;
-  line-height: 1.6;
+  line-height: 1.58;
   color: var(--hx-grey-500);
 }
 
@@ -403,29 +558,25 @@ body {
 
 .hx-v4-card-footer {
   margin-top: auto;
-  padding-top: 14px;
+  padding-top: 12px;
   border-top: 1px solid var(--hx-border);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .hx-v4-card-footer a {
-  color: var(--hx-navy-950);
+  color: var(--hx-royal-800);
   text-decoration: none;
   display: inline-flex;
   align-items: center;
   gap: 5px;
 }
 
-.hx-v4-card-footer a:hover {
-  color: var(--hx-emerald-700);
-}
-
-/* 5-Instrument Investor Strip */
+/* Instruments Investisseurs */
 .hx-v4-instrument-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -447,22 +598,21 @@ body {
 
 .hx-v4-instrument-card:hover,
 .hx-v4-instrument-card.is-selected {
-  border-color: var(--hx-champagne-500);
-  background: var(--hx-champagne-100);
-  box-shadow: 0 10px 24px rgba(7, 27, 58, 0.08);
+  border-color: var(--hx-royal-700);
+  background: var(--hx-royal-100);
 }
 
 .hx-v4-instrument-card.is-selected {
-  outline: 2px solid var(--hx-navy-950);
+  outline: 2px solid var(--hx-royal-800);
 }
 
-/* Controlled Data Room & Forms */
+/* Formulaire Data Room */
 .hx-v4-form-panel {
-  background: var(--hx-navy-950);
+  background: linear-gradient(135deg, #00205B, #003D99);
   color: var(--hx-white);
   border-radius: 20px;
-  padding: 32px;
-  border: 1px solid rgba(198, 161, 91, 0.35);
+  padding: 28px;
+  border: 1px solid rgba(248, 196, 108, 0.4);
 }
 
 .hx-v4-form-panel h3 {
@@ -471,8 +621,8 @@ body {
 }
 
 .hx-v4-form-panel p {
-  color: rgba(246, 244, 239, 0.8);
-  margin: 0 0 22px;
+  color: rgba(255, 255, 255, 0.85);
+  margin: 0 0 20px;
   font-size: 14px;
 }
 
@@ -488,7 +638,7 @@ body {
   gap: 6px;
   font-size: 13px;
   font-weight: 600;
-  color: var(--hx-ivory-50);
+  color: var(--hx-white);
 }
 
 .hx-v4-form-grid input,
@@ -497,14 +647,14 @@ body {
   width: 100%;
   padding: 11px 14px;
   border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.1);
   color: var(--hx-white);
   font-size: 14px;
 }
 
 .hx-v4-form-grid select option {
-  color: var(--hx-navy-950);
+  color: var(--hx-royal-950);
   background: var(--hx-white);
 }
 
@@ -512,23 +662,29 @@ body {
   grid-column: 1 / -1;
 }
 
-/* Institutional Contact Strip & Dark Navy Footer */
+/* Barre mobile du bas unifiée en Bleu Royal (fini l'orange V3) */
+.hx-bottom-dock a.is-active,
+.hx-bottom-dock a.is-active svg {
+  color: var(--hx-royal-800) !important;
+}
+
+/* Bandeau contact & Footer Bleu Royal Institutionnel */
 .contact-strip {
-  background: linear-gradient(135deg, var(--hx-navy-950), var(--hx-navy-800)) !important;
-  border-top: 2px solid var(--hx-champagne-500);
+  background: linear-gradient(135deg, #00205B, #003D99) !important;
+  border-top: 3px solid var(--hx-gold-500);
 }
 
 footer {
-  background: var(--hx-navy-950) !important;
-  color: rgba(246, 244, 239, 0.84) !important;
+  background: var(--hx-royal-950) !important;
+  color: rgba(255, 255, 255, 0.88) !important;
 }
 
 footer a {
-  color: rgba(246, 244, 239, 0.86) !important;
+  color: rgba(255, 255, 255, 0.9) !important;
 }
 
 footer a:hover {
-  color: var(--hx-champagne-500) !important;
+  color: #F8C46C !important;
 }
 
 .hx-v4-footer-logo {
@@ -537,13 +693,13 @@ footer a:hover {
   border-radius: 10px;
   display: block;
   margin-bottom: 12px;
-  border: 1px solid rgba(198, 161, 91, 0.35);
+  border: 1px solid rgba(248, 196, 108, 0.4);
 }
 
 @media (max-width: 960px) {
   .hx-v4-hero-inner {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 24px;
   }
   .hx-v4-form-grid {
     grid-template-columns: 1fr;

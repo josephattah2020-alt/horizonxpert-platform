@@ -222,7 +222,7 @@ export default function AdminV4GovernancePanel({ locale }: { locale: string }) {
               gap: 10,
               padding: 16,
               borderRadius: 12,
-              background: '#F6F4EF',
+              background: '#F4F7FB',
               border: '1px solid #DCE2E9',
             }}
           >
@@ -278,7 +278,7 @@ export default function AdminV4GovernancePanel({ locale }: { locale: string }) {
                 }}
               >
                 <div style={{ flex: '1 1 280px' }}>
-                  <strong style={{ color: '#071B3A' }}>{p.title_fr}</strong>
+                  <strong style={{ color: '#002D7A' }}>{p.title_fr}</strong>
                   <div style={{ fontSize: 12.5, color: '#667386', marginTop: 2 }}>
                     {p.pillar_fr} · {p.geography} · <code>{p.slug}</code>
                   </div>
@@ -327,7 +327,7 @@ export default function AdminV4GovernancePanel({ locale }: { locale: string }) {
               >
                 <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: 10 }}>
                   <div>
-                    <strong style={{ color: '#071B3A' }}>
+                    <strong style={{ color: '#002D7A' }}>
                       {r.full_name} — {r.organization}
                     </strong>
                     <div style={{ fontSize: 12.5, color: '#667386' }}>
@@ -356,7 +356,7 @@ export default function AdminV4GovernancePanel({ locale }: { locale: string }) {
                     </select>
                   </div>
                 </div>
-                <div style={{ fontSize: 12.5, fontWeight: 700, color: '#087C68' }}>
+                <div style={{ fontSize: 12.5, fontWeight: 700, color: '#0B7A5C' }}>
                   {instrumentLabel(r.financing_instrument)}
                   {r.project_slug ? ` · Projet : ${r.project_slug}` : ''}
                 </div>
@@ -389,7 +389,7 @@ export default function AdminV4GovernancePanel({ locale }: { locale: string }) {
               >
                 <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: 10 }}>
                   <div>
-                    <strong style={{ color: '#071B3A' }}>{c.topic}</strong>
+                    <strong style={{ color: '#002D7A' }}>{c.topic}</strong>
                     <div style={{ fontSize: 12.5, color: '#667386' }}>
                       {c.full_name} · {c.email}
                     </div>

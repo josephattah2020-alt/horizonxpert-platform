@@ -67,11 +67,11 @@ export default function ProjectsPage() {
 
       <section className="section hx-v4-ivory" style={{ padding: '32px 0' }}>
         <div className="container">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12, fontSize: 12, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#071B3A' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12, fontSize: 12, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#002D7A' }}>
             <Compass size={15} />
             {fr ? 'Référentiel officiel des 9 statuts de maturité' : 'Official 9-stage maturity framework'}
           </div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+          <div style={{ display: 'flex', flexWrap: 'nowrap', overflowX: 'auto', gap: 8, paddingBottom: 6, WebkitOverflowScrolling: 'touch' }}>
             {V4_PROJECT_STATUSES.map((st) => (
               <button
                 key={st.code}
@@ -80,7 +80,7 @@ export default function ProjectsPage() {
                 className={`hx-v4-badge hx-v4-badge--${st.code}`}
                 style={{
                   cursor: 'pointer',
-                  outline: selectedStatus === st.code ? '2px solid #071B3A' : 'none',
+                  outline: selectedStatus === st.code ? '2px solid #002D7A' : 'none',
                 }}
               >
                 <span>{st.order}.</span> {fr ? st.labelFr : st.labelEn}
@@ -158,12 +158,12 @@ export default function ProjectsPage() {
                       <MapPin size={12} /> {project.geography}
                     </span>
                   </div>
-                  <small style={{ fontSize: 11.5, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#C6A15B' }}>
+                  <small style={{ fontSize: 11.5, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#D98218' }}>
                     {fr ? project.pillarFr : project.pillarEn}
                   </small>
                   <h3>{fr ? project.titleFr : project.titleEn}</h3>
                   <p>{fr ? project.summaryFr : project.summaryEn}</p>
-                  <div style={{ background: '#F6F4EF', borderRadius: 10, padding: '10px 12px', fontSize: 12.5, color: '#293647' }}>
+                  <div style={{ background: '#F4F7FB', borderRadius: 10, padding: '10px 12px', fontSize: 12.5, color: '#293647' }}>
                     <strong>{fr ? 'Ressources recherchées : ' : 'Resources sought: '}</strong>
                     {fr ? project.needFr : project.needEn}
                   </div>
@@ -172,7 +172,7 @@ export default function ProjectsPage() {
                       {fr ? 'Demander le dossier' : 'Request dossier'} <ArrowUpRight size={14} />
                     </Link>
                     {project.externalUrl && (
-                      <a href={project.externalUrl} target="_blank" rel="noopener noreferrer" style={{ color: '#087C68' }}>
+                      <a href={project.externalUrl} target="_blank" rel="noopener noreferrer" style={{ color: '#0B7A5C' }}>
                         {fr ? 'Accéder' : 'Open'} <ArrowUpRight size={14} />
                       </a>
                     )}

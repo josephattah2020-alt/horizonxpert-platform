@@ -7,6 +7,7 @@ import { useLanguage } from '../lib/Language';
 import { HORIZONXPERT_CONTACT } from '../lib/contact';
 import { supportedLocales, localeLabels, localeFlags, type LocaleCode } from '../lib/hxTranslations';
 import { getPublicSearchCopy } from '../lib/publicSearch';
+import { getV4Copy } from '../lib/v4I18n';
 import PublicSearchForm from './PublicSearchForm';
 import '../hx-languages.css';
 import '../public-search.css';
@@ -33,17 +34,17 @@ export default function Layout() {
   const [searchOpen, setSearchOpen] = useState(false);
   const location = useLocation();
   const fr = locale === 'fr';
+  const copy = getV4Copy(locale);
   const searchCopy = getPublicSearchCopy(locale);
 
-  // Architecture de navigation V4 : 7 entrées institutionnelles prioritaires
   const navItems = [
-    { url: '/about', label: fr ? 'Le groupe' : 'The Group' },
-    { url: '/divisions', label: fr ? 'Nos activités' : 'Activities' },
-    { url: '/projects', label: fr ? 'Nos projets' : 'Projects' },
-    { url: '/ecosystems', label: fr ? 'Nos écosystèmes' : 'Ecosystems' },
-    { url: '/invest', label: fr ? 'Investisseurs' : 'Investors' },
-    { url: '/partners', label: fr ? 'Partenaires' : 'Partners' },
-    { url: '/news', label: fr ? 'Actualités' : 'News' },
+    { url: '/about', label: copy.nav.group },
+    { url: '/divisions', label: copy.nav.activities },
+    { url: '/projects', label: copy.nav.projects },
+    { url: '/ecosystems', label: copy.nav.ecosystems },
+    { url: '/invest', label: copy.nav.investors },
+    { url: '/partners', label: copy.nav.partners },
+    { url: '/news', label: copy.nav.news },
   ];
 
   useEffect(() => {
@@ -62,11 +63,7 @@ export default function Layout() {
       </a>
       <div className="utility">
         <div className="container">
-          <span>
-            {fr
-              ? 'Lomé, Togo · Entreprise immatriculée (RCCM & NIF) · Rayonnement régional et international'
-              : 'Lomé, Togo · Registered company (RCCM & NIF) · Regional & international reach'}
-          </span>
+          <span>{copy.utility}</span>
           <Link to="/account">
             <UserRound size={13} />
             {t.account}
@@ -111,7 +108,7 @@ export default function Layout() {
               </select>
             </div>
             <Link className="button button-small" to="/contact">
-              {fr ? 'Entrer en relation' : 'Get in touch'}
+              {copy.nav.contactCta}
               <ArrowUpRight size={15} />
             </Link>
             <button
@@ -139,15 +136,11 @@ export default function Layout() {
         <div className="container">
           <div>
             <span className="eyebrow">HORIZONXPERT · LOMÉ, TOGO</span>
-            <h2>
-              {fr
-                ? 'Échangeons sur un projet, un approvisionnement ou un partenariat.'
-                : 'Let us discuss a project, procurement need or partnership.'}
-            </h2>
+            <h2>{copy.footerCtaTitle}</h2>
             <p>{t.ctaText}</p>
           </div>
           <Link to="/contact" className="button button-champagne">
-            {fr ? 'Entrer en relation' : 'Get in touch'}
+            {copy.nav.contactCta}
             <ArrowUpRight size={18} />
           </Link>
         </div>
@@ -169,24 +162,24 @@ export default function Layout() {
             <FooterExtras />
           </div>
           <div className="footer-links">
-            <Link to="/about">{fr ? 'Le groupe' : 'The Group'}</Link>
-            <Link to="/divisions">{fr ? 'Nos activités' : 'Activities'}</Link>
-            <Link to="/projects">{fr ? 'Nos projets' : 'Projects'}</Link>
-            <Link to="/ecosystems">{fr ? 'Nos écosystèmes' : 'Ecosystems'}</Link>
-            <Link to="/invest">{fr ? 'Investisseurs & Data Room' : 'Investors & Data Room'}</Link>
-            <Link to="/partners">{fr ? 'Partenaires' : 'Partners'}</Link>
-            <Link to="/news">{fr ? 'Actualités' : 'News'}</Link>
+            <Link to="/about">{copy.nav.group}</Link>
+            <Link to="/divisions">{copy.nav.activities}</Link>
+            <Link to="/projects">{copy.nav.projects}</Link>
+            <Link to="/ecosystems">{copy.nav.ecosystems}</Link>
+            <Link to="/invest">{copy.nav.investors}</Link>
+            <Link to="/partners">{copy.nav.partners}</Link>
+            <Link to="/news">{copy.nav.news}</Link>
             <Link to="/solutions">{fr ? 'Offres & services' : 'Services & solutions'}</Link>
             <Link to="/crowdfunding">Crowdfunding</Link>
             <Link to="/requests">{fr ? 'Mes demandes' : 'My requests'}</Link>
             <Link to="/ads">{fr ? 'Régie publicitaire' : 'Advertising'}</Link>
             <Link to="/contact">
-              {fr ? 'Entrer en relation' : 'Contact'}
+              {copy.nav.contactCta}
               <ArrowRight size={13} />
             </Link>
           </div>
           <div className="footer-contact">
-            <strong>{fr ? 'Siège & coordonnées officielles' : 'Headquarters & official details'}</strong>
+            <strong>{copy.footerHeadquarters}</strong>
             <a href={HORIZONXPERT_CONTACT.mapUrl} target="_blank" rel="noreferrer">
               {HORIZONXPERT_CONTACT.address} · RCCM: {HORIZONXPERT_CONTACT.rccm} · NIF: {HORIZONXPERT_CONTACT.nif}
             </a>
