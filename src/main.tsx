@@ -5,7 +5,9 @@ import {LanguageProvider,useLanguage} from './lib/Language';
 import type {MetaPage} from './lib/hxTranslations';
 import './styles.css';
 import './hx-horizontal-rails.css';
+import './hx-v3-overhaul.css';
 import Layout from './components/Layout';
+import HorizonXpertSplash from './components/HorizonXpertSplash';
 import Home from './pages/Home';
 import {ContentPage,DivisionsPage,DivisionPage,Contact,Workspace,NotFound} from './pages/Pages';
 const SearchPage=lazy(()=>import('./pages/Search'));
@@ -80,6 +82,7 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <LanguageProvider>
       <BrowserRouter>
+        <HorizonXpertSplash/>
         <Metadata/>
         <Routes>
           {/* The private administration has its own application shell. It must not inherit

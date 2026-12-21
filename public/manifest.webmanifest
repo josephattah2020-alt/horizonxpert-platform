@@ -4,7 +4,14 @@
   "description": "Portail groupe multisectoriel, IA, EQUIPMALL, Régie Média & Crowdfunding.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0b1736",
-  "theme_color": "#0b1736",
-  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+  "background_color": "#071b5a",
+  "theme_color": "#071b5a",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
 }

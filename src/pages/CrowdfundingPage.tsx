@@ -102,7 +102,7 @@ export default function CrowdfundingPage(){
 
   const active=useMemo(()=>campaigns.find(c=>c.id===selectedId)||campaigns[0]||CAMPAIGNS[0],[campaigns,selectedId]);
   const pct=Math.min(100,Math.round((active.raisedXof/active.goalXof)*100));
-  const origin=typeof window!=='undefined'?window.location.origin:'https://horizonxpert-portal.phattah6.workers.dev';
+  const origin=typeof window!=='undefined'?window.location.origin:'https://horizonxpert.netlify.app';
   const shareUrl=`${origin}/crowdfunding?project=${active.id}&utm_source=${channel}&utm_campaign=equipmall_crowd`;
   const shareText=fr?`Découvrez et soutenez le projet ${active.titleFr} sur HorizonXpert : ${shareUrl}`:`Support ${active.titleEn} on HorizonXpert: ${shareUrl}`;
 

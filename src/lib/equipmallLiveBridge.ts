@@ -18,7 +18,7 @@ export const VERIFIED_EQUIPMALL_BASELINE: EquipmallPublicMetrics = {
   pilotCountries: ['Togo', 'Mali'],
   earnActive: true,
   escrowActive: true,
-  portalUrl: 'https://equipmall-superapp.phattah6.workers.dev/',
+  portalUrl: 'https://equipmall-horizonxpert.netlify.app/',
   source: 'verified-baseline',
   updatedAt: '2026-12-18'
 };

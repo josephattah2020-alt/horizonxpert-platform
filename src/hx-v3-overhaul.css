@@ -1,0 +1,267 @@
+/* ==========================================================================
+   HORIZONXPERT V3.0.0 — REFONTE SOUVERAINE CORPORATE (ROYAL NAVY / COBALT / GOLD)
+   + RAILS HORIZONTAUX SCROLL-SNAP & SPLASH SCREEN ANIMÉ GPU
+   ========================================================================== */
+
+:root {
+  --hx-navy: #071b5a;
+  --hx-navy-deep: #041033;
+  --hx-cobalt: #1d4ed8;
+  --hx-gold: #f59e0b;
+  --hx-gold-soft: #fef3c7;
+  --hx-surface: #ffffff;
+  --hx-surface-alt: #f8fafc;
+  --hx-border: #e2e8f0;
+  --hx-ink: #0f172a;
+  --hx-muted: #475569;
+  --hx-radius: 16px;
+  --hx-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Typographie & respiration générale */
+body {
+  font-family: 'DM Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  color: var(--hx-ink);
+  background: var(--hx-surface-alt);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Manrope', 'DM Sans', system-ui, sans-serif;
+  letter-spacing: -0.025em;
+}
+
+/* Header translucide exécutif */
+header {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(7, 27, 90, 0.08);
+}
+
+/* Cartes raffinées & ombres sobres */
+.hx-card,
+.ecosystem-card,
+.service-card,
+.division-card {
+  border-radius: var(--hx-radius) !important;
+  border: 1px solid var(--hx-border) !important;
+  background: var(--hx-surface) !important;
+  box-shadow: 0 2px 10px rgba(7, 27, 90, 0.05) !important;
+  transition: transform 0.18s var(--hx-ease), box-shadow 0.18s var(--hx-ease), border-color 0.18s var(--hx-ease) !important;
+}
+
+.hx-card:hover,
+.ecosystem-card:hover,
+.service-card:hover,
+.division-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(29, 78, 216, 0.35) !important;
+  box-shadow: 0 10px 24px rgba(7, 27, 90, 0.09) !important;
+}
+
+/* Rails horizontaux fluides scroll-snap sur mobile */
+.hx-horizontal-rail,
+.hx-rail,
+.ecosystem-grid-rail {
+  scroll-snap-type: x mandatory !important;
+  -webkit-overflow-scrolling: touch !important;
+  scrollbar-width: none !important;
+}
+
+.hx-horizontal-rail::-webkit-scrollbar,
+.hx-rail::-webkit-scrollbar,
+.ecosystem-grid-rail::-webkit-scrollbar {
+  display: none !important;
+}
+
+.hx-horizontal-rail > *,
+.hx-rail > *,
+.ecosystem-grid-rail > * {
+  scroll-snap-align: start !important;
+}
+
+/* Optimisation de rendu légère */
+footer,
+.hx-below-fold {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 240px;
+}
+
+/* ==========================================================================
+   SPLASH SCREEN ANIMÉ HORIZONXPERT (GPU-ONLY, 0 LIBRAIRIE EXTERNE)
+   ========================================================================== */
+
+.hx-splash-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 42%, #0c2a7f 0%, #071b5a 52%, #041033 100%);
+  color: #ffffff;
+  overflow: hidden;
+  cursor: pointer;
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 0.42s var(--hx-ease), transform 0.42s var(--hx-ease);
+}
+
+.hx-splash-overlay.is-leaving {
+  opacity: 0;
+  transform: scale(1.03);
+  pointer-events: none;
+}
+
+.hx-splash-ambient {
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.22) 0%, rgba(29, 78, 216, 0.16) 44%, rgba(7, 27, 90, 0) 72%);
+  animation: hxSplashBloom 1.5s var(--hx-ease) forwards;
+}
+
+.hx-splash-core {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+}
+
+.hx-splash-mark-wrap {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hx-splash-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(252, 211, 77, 0.45);
+  opacity: 0;
+  animation: hxSplashRing 1.3s var(--hx-ease) 0.15s forwards;
+}
+
+.hx-splash-svg {
+  overflow: visible;
+  filter: drop-shadow(0 10px 26px rgba(29, 78, 216, 0.42));
+}
+
+.hx-splash-arc {
+  stroke-dasharray: 120;
+  stroke-dashoffset: 120;
+  animation: hxSplashDraw 0.8s var(--hx-ease) 0.08s forwards;
+}
+
+.hx-splash-prism {
+  stroke-dasharray: 160;
+  stroke-dashoffset: 160;
+  animation: hxSplashDraw 0.78s var(--hx-ease) 0.22s forwards;
+}
+
+.hx-splash-base {
+  stroke-dasharray: 70;
+  stroke-dashoffset: 70;
+  animation: hxSplashDraw 0.5s var(--hx-ease) 0.36s forwards;
+}
+
+.hx-splash-apex {
+  transform-origin: 50px 24px;
+  opacity: 0;
+  animation: hxSplashPop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 0.42s forwards;
+}
+
+.hx-splash-wordmark {
+  margin-top: 14px;
+  font-family: 'Manrope', 'DM Sans', sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  opacity: 0;
+  transform: translateY(12px);
+  animation: hxSplashUp 0.6s var(--hx-ease) 0.5s forwards;
+}
+
+.hx-splash-wordmark .hx-gold {
+  color: #fbbf24;
+}
+
+.hx-splash-tagline {
+  margin-top: 10px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #cbd5e1;
+  letter-spacing: 0.02em;
+  opacity: 0;
+  transform: translateY(8px);
+  animation: hxSplashUp 0.55s var(--hx-ease) 0.64s forwards;
+}
+
+.hx-splash-loader {
+  margin-top: 18px;
+  width: 132px;
+  height: 3px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+  opacity: 0;
+  animation: hxSplashUp 0.35s ease 0.68s forwards;
+}
+
+.hx-splash-loader-bar {
+  height: 100%;
+  width: 0%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #3b82f6 0%, #fbbf24 100%);
+  animation: hxSplashLoad 0.9s var(--hx-ease) 0.68s forwards;
+}
+
+.hx-splash-location {
+  margin-top: 14px;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #93c5fd;
+  opacity: 0;
+  animation: hxSplashUp 0.45s ease 0.8s forwards;
+}
+
+@keyframes hxSplashDraw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes hxSplashPop {
+  0% { opacity: 0; transform: scale(0.2); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes hxSplashBloom {
+  0% { transform: scale(0.45); opacity: 0; }
+  60% { opacity: 1; }
+  100% { transform: scale(1.22); opacity: 0.92; }
+}
+
+@keyframes hxSplashRing {
+  0% { transform: scale(0.58); opacity: 0; }
+  45% { opacity: 0.72; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+
+@keyframes hxSplashUp {
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes hxSplashLoad {
+  0% { width: 0%; }
+  100% { width: 100%; }
+}
