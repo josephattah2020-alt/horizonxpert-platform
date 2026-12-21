@@ -594,11 +594,11 @@ export default function AdminControlCenter() {
         <div className="hx-admin-sidebar-brand">
           <span className="hx-admin-sidebar-brand-identity">
             <img
-              src="/horizonxpert-logo.webp?v=3.1.0"
+              src="/horizonxpert-logo.webp?v=3.2.0"
               alt="HORIZONXPERT — Solutions Multisectorielles"
               className="hx-admin-sidebar-brand-logo"
-              width="230"
-              height="50"
+              width="210"
+              height="70"
               decoding="async"
             />
             <small className="hx-admin-sidebar-brand-caption">ENTERPRISE OS</small>
@@ -651,7 +651,7 @@ export default function AdminControlCenter() {
         <header className="hx-admin-main-header">
           <div className="hx-admin-header-left">
             <button type="button" className="hx-admin-mobile-menu" onClick={()=>setMobileNavOpen(true)} aria-label={fr?'Ouvrir le menu':'Open menu'} aria-expanded={mobileNavOpen} aria-controls="hx-admin-sidebar"><Menu size={21}/></button>
-            <img className="hx-admin-header-brand-icon" src="/horizonxpert-app-icon.png?v=3.1.0" alt="" width="28" height="28"/>
+            <img className="hx-admin-header-brand-icon" src="/horizonxpert-app-icon.png?v=3.2.0" alt="" width="28" height="28"/>
             <div className="hx-admin-header-context"><span>HORIZONXPERT / {t.centralAdministration}</span><h1>{activeTitle[tab]}</h1></div>
           </div>
           <div className="hx-admin-header-actions">

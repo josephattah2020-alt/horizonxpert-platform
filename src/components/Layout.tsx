@@ -16,11 +16,11 @@ export function Brand() {
   return (
     <Link to="/" className="brand" aria-label={t.brandAlt}>
       <img
-        src="/horizonxpert-logo.webp?v=3.1.0"
+        src="/horizonxpert-logo.webp?v=3.2.0"
         alt="HORIZONXPERT — Solutions Multisectorielles"
         className="brand-full-logo"
-        width="600"
-        height="130"
+        width="1440"
+        height="480"
         decoding="async"
       />
     </Link>
