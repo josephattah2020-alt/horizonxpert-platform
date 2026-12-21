@@ -9,46 +9,48 @@ export default function NewsPage() {
 
   const institutionalUpdates = [
     {
-      date: '2026',
-      categoryFr: 'Gouvernance & Portail',
-      categoryEn: 'Governance & Portal',
-      titleFr: 'Déploiement du portail institutionnel HORIZONXPERT V4',
-      titleEn: 'Rollout of the HORIZONXPERT V4 Institutional Portal',
-      summaryFr:
-        'Refonte complète de l’architecture éditoriale, intégration du référentiel projets à 9 statuts, structuration des 5 instruments investisseurs et mise en place de la Data Room à accès contrôlé.',
-      summaryEn:
-        'Full overhaul of the editorial architecture, 9-stage project framework, 5 investor instruments and controlled-access Data Room.',
-      ctaUrl: '/invest',
-      ctaLabelFr: 'Découvrir l’espace investisseurs',
-      ctaLabelEn: 'Explore investor portal',
-    },
-    {
-      date: '2026',
-      categoryFr: 'Écosystèmes Numériques',
-      categoryEn: 'Digital Ecosystems',
-      titleFr: 'Structuration autonome des plateformes EQUIPMALL et NENYO',
-      titleEn: 'Autonomous structuring of EQUIPMALL and NENYO platforms',
-      summaryFr:
-        'Chaque plateforme du portefeuille dispose de son périmètre technique, de son domaine dédié et de sa gouvernance opérationnelle propre, sous la coordination stratégique de HORIZONXPERT.',
-      summaryEn:
-        'Each portfolio platform operates with its own technical scope, dedicated domain and operational governance under HORIZONXPERT strategic coordination.',
-      ctaUrl: '/ecosystems',
-      ctaLabelFr: 'Explorer nos écosystèmes',
-      ctaLabelEn: 'Explore ecosystems',
-    },
-    {
       date: '2025',
-      categoryFr: 'Immatriculation Officielle',
-      categoryEn: 'Official Registration',
+      categoryFr: 'Immatriculation officielle',
+      categoryEn: 'Official registration',
       titleFr: 'Enregistrement officiel de HORIZONXPERT au Togo',
       titleEn: 'Official registration of HORIZONXPERT in Togo',
       summaryFr:
-        'Immatriculation au Registre du Commerce et du Crédit Mobilier (RCCM TG-LFW-01-2025-A10-00914, NIF 1002020014) à Lomé, posant le socle juridique de nos activités multisectorielles.',
+        'HORIZONXPERT est enregistrée au Togo depuis 2025 (RCCM TG-LFW-01-2025-A10-00914, NIF 1002020014, siège à Lomé), établissant le socle juridique de ses activités commerciales, de sourcing et de structuration de projets.',
       summaryEn:
-        'Registered with the Trade and Personal Property Credit Register in Lomé (RCCM TG-LFW-01-2025-A10-00914, NIF 1002020014), establishing the legal foundation of our multisector activities.',
+        'HORIZONXPERT has been registered in Togo since 2025 (RCCM TG-LFW-01-2025-A10-00914, NIF 1002020014, based in Lomé), establishing the legal foundation for its commercial, sourcing and project structuring activities.',
       ctaUrl: '/about',
-      ctaLabelFr: 'Consulter le profil du groupe',
-      ctaLabelEn: 'View group profile',
+      ctaLabelFr: 'Consulter le profil de l’entreprise',
+      ctaLabelEn: 'View company profile',
+    },
+    {
+      dateFr: 'En cours',
+      dateEn: 'Ongoing',
+      categoryFr: 'Portefeuille & Écosystèmes',
+      categoryEn: 'Portfolio & Ecosystems',
+      titleFr: 'Présentation structurée des pôles d’activité et projets numériques',
+      titleEn: 'Structured presentation of business divisions and digital projects',
+      summaryFr:
+        'Le portail présente les six pôles d’activité de HORIZONXPERT ainsi que l’avancement transparent de ses initiatives numériques dédiées (EQUIPMALL en développement et NENYO en structuration), distinguées selon leur niveau réel de maturité.',
+      summaryEn:
+        'The portal presents HORIZONXPERT’s six business pillars alongside transparent progress updates on its dedicated digital initiatives (EQUIPMALL in development and NENYO under structuring), classified by real maturity stage.',
+      ctaUrl: '/projects',
+      ctaLabelFr: 'Explorer le portefeuille projets',
+      ctaLabelEn: 'Explore project portfolio',
+    },
+    {
+      dateFr: 'Ouvert',
+      dateEn: 'Open',
+      categoryFr: 'Partenariats & Fournisseurs',
+      categoryEn: 'Partnerships & Suppliers',
+      titleFr: 'Ouverture des échanges avec partenaires techniques, fournisseurs et investisseurs',
+      titleEn: 'Open dialogue with technical partners, suppliers and investors',
+      summaryFr:
+        'HORIZONXPERT reçoit les demandes de devis professionnels, les propositions de partenariats fournisseurs ou techniques ainsi que les demandes d’accès qualifié à la documentation investisseurs.',
+      summaryEn:
+        'HORIZONXPERT welcomes professional quotation requests, supplier and technical partnership proposals, as well as qualified requests for investor documentation access.',
+      ctaUrl: '/partners',
+      ctaLabelFr: 'Découvrir nos partenariats',
+      ctaLabelEn: 'Explore partnerships',
     },
   ];
 
@@ -58,13 +60,13 @@ export default function NewsPage() {
         <div className="container">
           <div className="hx-v4-hero-eyebrow">
             <span className="hx-gold-line" />
-            HORIZONXPERT · {fr ? 'ACTUALITÉS, PUBLICATIONS & RAPPORTS' : 'NEWS, PUBLICATIONS & REPORTS'}
+            HORIZONXPERT · {fr ? 'ACTUALITÉS & PUBLICATIONS' : 'NEWS & PUBLICATIONS'}
           </div>
-          <h1>{fr ? 'Annonces officielles et jalons du groupe.' : 'Official announcements and group milestones.'}</h1>
+          <h1>{fr ? 'Repères vérifiés et communications officielles.' : 'Verified milestones and official updates.'}</h1>
           <p className="hx-v4-hero-lead" style={{ marginBottom: 0 }}>
             {fr
-              ? 'Suivez l’avancement vérifié de nos pôles d’activité, de nos projets structurés et de nos écosystèmes numériques.'
-              : 'Follow verified progress across our business divisions, structured projects and digital ecosystems.'}
+              ? 'Suivez les repères vérifiés de HORIZONXPERT, l’évolution de nos pôles d’activité et nos annonces officielles.'
+              : 'Follow HORIZONXPERT’s verified milestones, business division updates and official announcements.'}
           </p>
         </div>
       </section>
@@ -75,10 +77,29 @@ export default function NewsPage() {
             <div>
               <span className="eyebrow">
                 <span className="hx-gold-line" />
-                {fr ? 'COMMUNICATIONS INSTITUTIONNELLES' : 'INSTITUTIONAL COMMUNICATIONS'}
+                {fr ? 'REPÈRES INSTITUTIONNELS' : 'INSTITUTIONAL MILESTONES'}
               </span>
-              <h2>{fr ? 'Repères et publications récentes.' : 'Recent milestones and publications.'}</h2>
+              <h2>{fr ? 'Informations vérifiées et jalons en cours.' : 'Verified information and ongoing milestones.'}</h2>
             </div>
+          </div>
+
+          <div
+            style={{
+              background: '#F7F5EF',
+              border: '1px solid #E4E8ED',
+              borderLeft: '4px solid #C8943E',
+              borderRadius: 12,
+              padding: '14px 18px',
+              marginBottom: 24,
+              fontSize: 13.5,
+              color: '#34445A',
+              lineHeight: 1.55,
+            }}
+          >
+            <strong style={{ color: '#071B3A' }}>{fr ? 'Règle éditoriale : ' : 'Editorial rule: '}</strong>
+            {fr
+              ? 'Aucune actualité n’est publiée avec une date approximative ou une réalisation non vérifiée. Seuls les jalons juridiques établis, les orientations actives et les publications confirmées par HORIZONXPERT figurent sur cette page.'
+              : 'No news item is published with an approximate date or unverified claim. Only established legal milestones, active directions and confirmed HORIZONXPERT publications appear on this page.'}
           </div>
 
           <div className="hx-v4-grid">
@@ -88,7 +109,9 @@ export default function NewsPage() {
                   <span className="hx-v4-badge hx-v4-badge--structuring">
                     <Newspaper size={12} /> {fr ? item.categoryFr : item.categoryEn}
                   </span>
-                  <span style={{ fontSize: 12.5, fontWeight: 700, color: '#667386' }}>{item.date}</span>
+                  <span style={{ fontSize: 12.5, fontWeight: 700, color: '#34445A' }}>
+                    {item.date ?? (fr ? item.dateFr : item.dateEn)}
+                  </span>
                 </div>
                 <h3>{fr ? item.titleFr : item.titleEn}</h3>
                 <p>{fr ? item.summaryFr : item.summaryEn}</p>
@@ -112,14 +135,14 @@ export default function NewsPage() {
               <FileText size={14} style={{ verticalAlign: 'middle', marginRight: 6 }} />
               {fr ? 'DOCUMENTATION & PRESSE' : 'DOCUMENTATION & PRESS'}
             </span>
-            <h2 style={{ margin: '6px 0 8px' }}>{fr ? 'Besoin d’un dossier officiel ou d’une note de presse ?' : 'Need an official dossier or press note?'}</h2>
-            <p style={{ margin: 0, color: '#667386' }}>
-              <ShieldCheck size={14} style={{ verticalAlign: 'middle', marginRight: 6, color: '#0B7A5C' }} />
-              {fr ? 'Nos documents officiels sont transmis sur demande qualifiée via la Data Room.' : 'Official documents are shared upon qualified request through the Data Room.'}
+            <h2 style={{ margin: '6px 0 8px' }}>{fr ? 'Besoin d’un dossier de présentation ou d’une précision officielle ?' : 'Need a presentation dossier or official clarification?'}</h2>
+            <p style={{ margin: 0, color: '#34445A' }}>
+              <ShieldCheck size={14} style={{ verticalAlign: 'middle', marginRight: 6, color: '#087A5B' }} />
+              {fr ? 'Les documents de présentation détaillés sont transmis sur demande qualifiée.' : 'Detailed presentation documents are shared upon qualified request.'}
             </p>
           </div>
           <Link to="/invest" className="button">
-            {fr ? 'Accéder à la Data Room' : 'Access Data Room'} <ArrowUpRight size={16} />
+            {fr ? 'Demander un accès documentaire' : 'Request document access'} <ArrowUpRight size={16} />
           </Link>
         </div>
       </section>

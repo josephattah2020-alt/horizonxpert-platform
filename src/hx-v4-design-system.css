@@ -1,57 +1,57 @@
 /* ==========================================================================
-   HORIZONXPERT V4.2 — UNIFIED INSTITUTIONAL ROYAL BLUE & GOLD DESIGN SYSTEM
-   Harmonisé avec le logo officiel HorizonXpert (Bleu Royal lumineux + Or Ambre)
-   Zéro couleur mélangée, zéro arc-en-ciel pastel, rails horizontaux signalés.
+   HORIZONXPERT V4.3 — CHARTE INSTITUTIONNELLE UNIQUE (Audit V4.2.0 Page 3)
+   Dosage : 65-75 % surfaces claires | 20-25 % bleu nuit/ardoise | 5-10 % émeraude & or
+   - Bleu nuit    : #071B3A (confiance, institution, structure)
+   - Vert émeraude: #087A5B (croissance, solutions, statuts positifs)
+   - Or champagne : #C8943E (distinction, filets, détails premium)
+   - Blanc cassé  : #F7F5EF (respiration, chaleur, élégance)
+   - Ardoise      : #34445A (lecture et hiérarchie)
+   - Gris clair   : #E4E8ED (bordures, lignes, séparations)
    ========================================================================== */
 
 :root {
-  --hx-royal-950: #00205B;
-  --hx-royal-900: #002D7A;
-  --hx-royal-800: #003D99;
-  --hx-royal-700: #0052CC;
-  --hx-royal-100: #EBF2FF;
-  --hx-emerald-700: #0B7A5C;
-  --hx-emerald-100: #E6F6F1;
-  --hx-gold-600: #C87B16;
-  --hx-gold-500: #E59524;
-  --hx-gold-100: #FEF5E7;
-  --hx-surface: #F4F7FB;
-  --hx-slate-900: #102342;
-  --hx-slate-700: #334766;
-  --hx-grey-500: #5B6E8C;
-  --hx-border: #D9E2F0;
+  --hx-navy: #071B3A;
+  --hx-navy-soft: #102B54;
+  --hx-emerald: #087A5B;
+  --hx-emerald-soft: #E6F4F0;
+  --hx-gold: #C8943E;
+  --hx-gold-soft: #F9F3E6;
+  --hx-ivory: #F7F5EF;
+  --hx-slate: #34445A;
+  --hx-muted: #5C6B80;
+  --hx-border: #E4E8ED;
   --hx-white: #FFFFFF;
 
-  /* Unifie tous les tokens V3/V4 sur une seule charte */
-  --navy: var(--hx-royal-900);
-  --blue: var(--hx-royal-800);
-  --accent: var(--hx-gold-500);
-  --ink: var(--hx-slate-900);
-  --muted: var(--hx-grey-500);
+  /* Unification stricte des variables historiques styles.css */
+  --navy: var(--hx-navy);
+  --blue: var(--hx-navy-soft);
+  --accent: var(--hx-emerald);
+  --ink: var(--hx-slate);
+  --muted: var(--hx-muted);
   --line: var(--hx-border);
-  --surface: var(--hx-surface);
+  --surface: var(--hx-ivory);
 }
 
 body {
-  color: var(--hx-slate-900);
+  color: var(--hx-slate);
   background-color: var(--hx-white);
   -webkit-font-smoothing: antialiased;
 }
 
-/* Barre utilitaire */
+/* Barre utilitaire sobre */
 .utility {
-  background: var(--hx-royal-950) !important;
-  border-bottom: 1px solid rgba(229, 149, 36, 0.28);
-  color: rgba(255, 255, 255, 0.9);
+  background: var(--hx-navy) !important;
+  border-bottom: 1px solid rgba(200, 148, 62, 0.28);
+  color: rgba(247, 245, 239, 0.88);
   font-size: 12.5px;
 }
 
 .utility a {
-  color: #F8C46C !important;
+  color: #E3BC73 !important;
   font-weight: 600;
 }
 
-/* En-tête & Navigation 7 entrées */
+/* En-tête & Navigation principale */
 .header {
   background: rgba(255, 255, 255, 0.98) !important;
   border-bottom: 1px solid var(--hx-border) !important;
@@ -60,21 +60,21 @@ body {
 
 .hx-language-picker {
   border-color: var(--hx-border) !important;
-  background: var(--hx-surface) !important;
-  color: var(--hx-royal-900) !important;
+  background: var(--hx-ivory) !important;
+  color: var(--hx-navy) !important;
 }
 
 .hx-language-picker:hover,
 .hx-language-picker:focus-within {
-  border-color: var(--hx-royal-700) !important;
+  border-color: var(--hx-navy) !important;
 }
 
 .nav {
-  gap: 18px !important;
+  gap: 16px !important;
 }
 
 .nav a {
-  color: var(--hx-slate-700) !important;
+  color: var(--hx-slate) !important;
   font-weight: 600;
   font-size: 13.5px;
   white-space: nowrap;
@@ -83,7 +83,7 @@ body {
 
 .nav a:hover,
 .nav a.active {
-  color: var(--hx-royal-800) !important;
+  color: var(--hx-navy) !important;
 }
 
 .nav a.active::after {
@@ -92,81 +92,87 @@ body {
   left: 0;
   right: 0;
   bottom: -6px;
-  height: 2.5px;
-  background: var(--hx-gold-500);
+  height: 2px;
+  background: var(--hx-emerald);
   border-radius: 2px;
 }
 
-/* Boutons unifiés */
+/* Boutons unifiés : Bleu nuit primaire, Or champagne ponctuel */
 .button {
-  background: var(--hx-royal-800) !important;
+  background: var(--hx-navy) !important;
   color: var(--hx-white) !important;
-  border: 1px solid var(--hx-royal-800) !important;
+  border: 1px solid var(--hx-navy) !important;
   border-radius: 10px !important;
   font-weight: 600;
   transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
 }
 
 .button:hover {
-  background: var(--hx-royal-700) !important;
-  border-color: var(--hx-royal-700) !important;
+  background: var(--hx-navy-soft) !important;
+  border-color: var(--hx-gold) !important;
   transform: translateY(-1px);
 }
 
 .button-champagne {
-  background: var(--hx-gold-500) !important;
-  color: var(--hx-royal-950) !important;
-  border: 1px solid var(--hx-gold-500) !important;
+  background: var(--hx-gold) !important;
+  color: var(--hx-navy) !important;
+  border: 1px solid var(--hx-gold) !important;
   font-weight: 700;
 }
 
 .button-champagne:hover {
-  background: var(--hx-gold-600) !important;
-  border-color: var(--hx-gold-600) !important;
+  background: #b58230 !important;
+  border-color: #b58230 !important;
   color: var(--hx-white) !important;
+}
+
+.button-emerald {
+  background: var(--hx-emerald) !important;
+  color: var(--hx-white) !important;
+  border: 1px solid var(--hx-emerald) !important;
+}
+
+.button-emerald:hover {
+  background: #066349 !important;
+  border-color: #066349 !important;
 }
 
 .button-ghost {
   background: var(--hx-white) !important;
-  color: var(--hx-royal-900) !important;
+  color: var(--hx-navy) !important;
   border: 1px solid var(--hx-border) !important;
 }
 
 .button-ghost:hover {
-  border-color: var(--hx-royal-700) !important;
-  background: var(--hx-royal-100) !important;
+  border-color: var(--hx-navy) !important;
+  background: var(--hx-ivory) !important;
 }
 
 .orange-line,
 .hx-gold-line {
   display: inline-block;
-  width: 28px;
-  height: 2.5px;
-  background: var(--hx-gold-500) !important;
+  width: 26px;
+  height: 2px;
+  background: var(--hx-gold) !important;
   vertical-align: middle;
   margin-right: 10px;
-  border-radius: 2px;
 }
 
 .text-link,
 .underlined-link {
-  color: var(--hx-royal-800) !important;
-  border-color: var(--hx-royal-800) !important;
+  color: var(--hx-emerald) !important;
+  border-color: var(--hx-emerald) !important;
+  font-weight: 600;
 }
 
-.text-link svg,
-.underlined-link svg {
-  color: var(--hx-gold-600) !important;
-}
-
-/* HERO INSTITUTIONNEL — Bleu Royal Lumineux HorizonXpert */
+/* HERO INSTITUTIONNEL — Bleu nuit sobre + respirations */
 .hx-v4-hero {
   position: relative;
-  background: linear-gradient(135deg, #00205B 0%, #003A94 52%, #0052CC 100%);
+  background: linear-gradient(135deg, #071B3A 0%, #0F294D 100%);
   color: var(--hx-white);
   overflow: hidden;
   padding: 64px 0 56px;
-  border-bottom: 3px solid var(--hx-gold-500);
+  border-bottom: 3px solid var(--hx-gold);
 }
 
 .hx-v4-hero-bg {
@@ -196,23 +202,23 @@ body {
   font-weight: 700;
   letter-spacing: 0.13em;
   text-transform: uppercase;
-  color: #F8C46C;
+  color: #E3BC73;
   margin-bottom: 16px;
 }
 
 .hx-v4-hero h1 {
-  font-size: clamp(1.95rem, 4vw, 3.2rem);
-  line-height: 1.12;
+  font-size: clamp(1.9rem, 3.8vw, 3.05rem);
+  line-height: 1.14;
   font-weight: 800;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
   color: var(--hx-white);
-  margin: 0 0 18px;
+  margin: 0 0 16px;
 }
 
 .hx-v4-hero-lead {
-  font-size: clamp(0.98rem, 1.3vw, 1.12rem);
+  font-size: clamp(0.98rem, 1.25vw, 1.1rem);
   line-height: 1.65;
-  color: rgba(255, 255, 255, 0.9);
+  color: rgba(247, 245, 239, 0.9);
   max-width: 640px;
   margin: 0 0 22px;
 }
@@ -223,30 +229,10 @@ body {
 }
 
 .hx-v4-hero-search .public-search-form {
-  background: rgba(255, 255, 255, 0.98) !important;
-  border: 2px solid rgba(248, 196, 108, 0.6) !important;
-  border-radius: 14px !important;
-  box-shadow: 0 14px 32px rgba(0, 20, 60, 0.25);
-}
-
-.hx-v4-domain-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
-  margin-bottom: 24px;
-}
-
-.hx-v4-domain-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 7px 14px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(248, 196, 108, 0.45);
-  color: var(--hx-white);
-  font-size: 13px;
-  font-weight: 600;
+  background: var(--hx-white) !important;
+  border: 1.5px solid rgba(200, 148, 62, 0.55) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 12px 28px rgba(7, 27, 58, 0.25);
 }
 
 .hx-v4-hero-meta {
@@ -255,24 +241,23 @@ body {
   align-items: center;
   gap: 14px;
   font-size: 12.5px;
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(247, 245, 239, 0.78);
   margin-top: 22px;
   padding-top: 16px;
-  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
 }
 
 .hx-v4-hero-meta strong {
-  color: #F8C46C;
+  color: #E3BC73;
 }
 
-/* Panneau 3 parcours prioritaires */
+/* Panneau 3 parcours prioritaires (droit du Hero) */
 .hx-v4-tracks-card {
-  background: rgba(0, 32, 91, 0.65);
-  border: 1px solid rgba(248, 196, 108, 0.4);
-  border-radius: 18px;
+  background: rgba(7, 27, 58, 0.78);
+  border: 1px solid rgba(200, 148, 62, 0.36);
+  border-radius: 16px;
   padding: 24px;
-  backdrop-filter: blur(10px);
-  box-shadow: 0 20px 50px rgba(0, 18, 56, 0.28);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.22);
 }
 
 .hx-v4-tracks-title {
@@ -280,14 +265,14 @@ body {
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #F8C46C;
+  color: #E3BC73;
   margin: 0 0 14px;
 }
 
 .hx-v4-track-list {
   display: flex;
   flex-direction: column;
-  gap: 11px;
+  gap: 10px;
 }
 
 .hx-v4-track-link {
@@ -295,18 +280,18 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 15px 16px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   color: var(--hx-white);
   text-decoration: none;
-  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
 }
 
 .hx-v4-track-link:hover {
-  background: rgba(229, 149, 36, 0.18);
-  border-color: #F8C46C;
+  background: rgba(8, 122, 91, 0.22);
+  border-color: var(--hx-gold);
   transform: translateX(3px);
 }
 
@@ -320,18 +305,18 @@ body {
 .hx-v4-track-link span {
   display: block;
   font-size: 12.5px;
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(247, 245, 239, 0.78);
   margin-top: 2px;
 }
 
-/* Bandes alternées propres */
+/* Bandes Blanc Cassé (65-75% surfaces claires) */
 .hx-v4-ivory {
-  background: var(--hx-surface);
+  background: var(--hx-ivory);
   border-top: 1px solid var(--hx-border);
   border-bottom: 1px solid var(--hx-border);
 }
 
-/* Badges de statut harmonisés (4 teintes institutionnelles sobres — zéro arc-en-ciel) */
+/* Badges de statut sémantiques (Page 4 : gris / bleu / ambre / vert émeraude) */
 .hx-v4-badge {
   display: inline-flex;
   align-items: center;
@@ -345,37 +330,35 @@ body {
 }
 
 .hx-v4-badge--concept,
-.hx-v4-badge--suspended {
-  background: #F1F5F9;
-  color: #475569;
-  border-color: #CBD5E1;
-}
-
 .hx-v4-badge--study,
-.hx-v4-badge--ready,
-.hx-v4-badge--execution {
-  background: var(--hx-royal-100);
-  color: var(--hx-royal-800);
-  border-color: #BDD3FF;
+.hx-v4-badge--suspended {
+  background: #F1F4F8;
+  color: #475569;
+  border-color: #D6DDE6;
 }
 
 .hx-v4-badge--structuring,
+.hx-v4-badge--ready,
+.hx-v4-badge--execution {
+  background: #EDF2F8;
+  color: #071B3A;
+  border-color: #C7D4E5;
+}
+
 .hx-v4-badge--partner_search,
 .hx-v4-badge--funding_search {
-  background: var(--hx-gold-100);
-  color: #9A5B0C;
-  border-color: #F5D08A;
+  background: var(--hx-gold-soft);
+  color: #8C6118;
+  border-color: rgba(200, 148, 62, 0.45);
 }
 
 .hx-v4-badge--operational {
-  background: var(--hx-emerald-100);
-  color: var(--hx-emerald-700);
-  border-color: #A7E0CE;
+  background: var(--hx-emerald-soft);
+  color: var(--hx-emerald);
+  border-color: rgba(8, 122, 91, 0.35);
 }
 
-/* ==========================================================================
-   RAILS HORIZONTAUX AVEC SIGNALEMENT CLAIR (Glisser ↔ + Flèches + Compteur)
-   ========================================================================== */
+/* Rails horizontaux signalés (Mobile + tablettes, avec flèches & compteur) */
 .hx-rail-shell {
   display: flex;
   flex-direction: column;
@@ -395,15 +378,15 @@ body {
   gap: 8px;
   padding: 6px 12px;
   border-radius: 999px;
-  background: var(--hx-royal-100);
-  border: 1px solid #BDD3FF;
-  color: var(--hx-royal-900);
+  background: var(--hx-white);
+  border: 1px solid var(--hx-border);
+  color: var(--hx-navy);
   font-size: 12px;
   font-weight: 600;
 }
 
 .hx-rail-swipe-pill strong {
-  color: var(--hx-gold-600);
+  color: var(--hx-emerald);
   font-weight: 800;
 }
 
@@ -414,12 +397,12 @@ body {
 }
 
 .hx-rail-arrow-btn {
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   border-radius: 999px;
   border: 1px solid var(--hx-border);
   background: var(--hx-white);
-  color: var(--hx-royal-900);
+  color: var(--hx-navy);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -428,8 +411,8 @@ body {
 }
 
 .hx-rail-arrow-btn:hover:not(:disabled) {
-  background: var(--hx-royal-800);
-  border-color: var(--hx-royal-800);
+  background: var(--hx-navy);
+  border-color: var(--hx-navy);
   color: var(--hx-white);
 }
 
@@ -453,7 +436,7 @@ body {
   padding: 4px 28px 12px 2px;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
-  scrollbar-color: #BDD3FF transparent;
+  scrollbar-color: var(--hx-border) transparent;
 }
 
 .hx-rail-track > * {
@@ -471,12 +454,12 @@ body {
   top: 0;
   right: 0;
   bottom: 12px;
-  width: 44px;
+  width: 40px;
   pointer-events: none;
-  background: linear-gradient(to right, rgba(255, 255, 255, 0), rgba(244, 247, 251, 0.92));
+  background: linear-gradient(to right, rgba(247, 245, 239, 0), rgba(247, 245, 239, 0.92));
 }
 
-/* Filtres horizontaux compacts sur mobile */
+/* Filtres horizontaux */
 .hx-v4-filters {
   display: flex;
   flex-wrap: nowrap;
@@ -492,7 +475,7 @@ body {
   border-radius: 999px;
   border: 1px solid var(--hx-border);
   background: var(--hx-white);
-  color: var(--hx-slate-900);
+  color: var(--hx-slate);
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
@@ -501,16 +484,16 @@ body {
 }
 
 .hx-v4-filter-btn:hover {
-  border-color: var(--hx-royal-700);
+  border-color: var(--hx-navy);
 }
 
 .hx-v4-filter-btn.is-active {
-  background: var(--hx-royal-800);
+  background: var(--hx-navy);
   color: var(--hx-white);
-  border-color: var(--hx-royal-800);
+  border-color: var(--hx-navy);
 }
 
-/* Cartes V4 */
+/* Cartes sobres & respirantes */
 .hx-v4-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
@@ -520,32 +503,32 @@ body {
 .hx-v4-card {
   background: var(--hx-white);
   border: 1px solid var(--hx-border);
-  border-radius: 16px;
+  border-radius: 14px;
   padding: 22px;
   display: flex;
   flex-direction: column;
-  gap: 11px;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+  gap: 10px;
+  box-shadow: 0 2px 10px rgba(7, 27, 58, 0.03);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .hx-v4-card:hover {
-  border-color: var(--hx-royal-700);
-  box-shadow: 0 12px 28px rgba(0, 45, 122, 0.08);
-  transform: translateY(-2px);
+  border-color: var(--hx-gold);
+  box-shadow: 0 10px 24px rgba(7, 27, 58, 0.07);
 }
 
 .hx-v4-card h3 {
   margin: 0;
-  font-size: 17.5px;
-  color: var(--hx-royal-950);
-  line-height: 1.3;
+  font-size: 17px;
+  color: var(--hx-navy);
+  line-height: 1.32;
 }
 
 .hx-v4-card p {
   margin: 0;
   font-size: 14px;
-  line-height: 1.58;
-  color: var(--hx-grey-500);
+  line-height: 1.6;
+  color: var(--hx-slate);
 }
 
 .hx-v4-card-meta {
@@ -569,11 +552,30 @@ body {
 }
 
 .hx-v4-card-footer a {
-  color: var(--hx-royal-800);
+  color: var(--hx-emerald);
   text-decoration: none;
   display: inline-flex;
   align-items: center;
   gap: 5px;
+}
+
+/* Méthode en 5 étapes */
+.hx-v4-method-step {
+  background: var(--hx-white);
+  border: 1px solid var(--hx-border);
+  border-top: 3px solid var(--hx-emerald);
+  border-radius: 14px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hx-v4-method-num {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--hx-gold);
 }
 
 /* Instruments Investisseurs */
@@ -598,21 +600,21 @@ body {
 
 .hx-v4-instrument-card:hover,
 .hx-v4-instrument-card.is-selected {
-  border-color: var(--hx-royal-700);
-  background: var(--hx-royal-100);
+  border-color: var(--hx-emerald);
+  background: var(--hx-ivory);
 }
 
 .hx-v4-instrument-card.is-selected {
-  outline: 2px solid var(--hx-royal-800);
+  outline: 2px solid var(--hx-navy);
 }
 
 /* Formulaire Data Room */
 .hx-v4-form-panel {
-  background: linear-gradient(135deg, #00205B, #003D99);
+  background: var(--hx-navy);
   color: var(--hx-white);
-  border-radius: 20px;
+  border-radius: 16px;
   padding: 28px;
-  border: 1px solid rgba(248, 196, 108, 0.4);
+  border: 1px solid rgba(200, 148, 62, 0.4);
 }
 
 .hx-v4-form-panel h3 {
@@ -621,7 +623,7 @@ body {
 }
 
 .hx-v4-form-panel p {
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(247, 245, 239, 0.85);
   margin: 0 0 20px;
   font-size: 14px;
 }
@@ -638,7 +640,7 @@ body {
   gap: 6px;
   font-size: 13px;
   font-weight: 600;
-  color: var(--hx-white);
+  color: var(--hx-ivory);
 }
 
 .hx-v4-form-grid input,
@@ -647,14 +649,14 @@ body {
   width: 100%;
   padding: 11px 14px;
   border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
   color: var(--hx-white);
   font-size: 14px;
 }
 
 .hx-v4-form-grid select option {
-  color: var(--hx-royal-950);
+  color: var(--hx-navy);
   background: var(--hx-white);
 }
 
@@ -662,29 +664,29 @@ body {
   grid-column: 1 / -1;
 }
 
-/* Barre mobile du bas unifiée en Bleu Royal (fini l'orange V3) */
+/* Barre mobile du bas unifiée (Bleu nuit / Émeraude — zéro orange) */
 .hx-bottom-dock a.is-active,
 .hx-bottom-dock a.is-active svg {
-  color: var(--hx-royal-800) !important;
+  color: var(--hx-emerald) !important;
 }
 
-/* Bandeau contact & Footer Bleu Royal Institutionnel */
+/* Bandeau contact & Footer Bleu nuit */
 .contact-strip {
-  background: linear-gradient(135deg, #00205B, #003D99) !important;
-  border-top: 3px solid var(--hx-gold-500);
+  background: var(--hx-navy) !important;
+  border-top: 3px solid var(--hx-gold);
 }
 
 footer {
-  background: var(--hx-royal-950) !important;
-  color: rgba(255, 255, 255, 0.88) !important;
+  background: var(--hx-navy) !important;
+  color: rgba(247, 245, 239, 0.88) !important;
 }
 
 footer a {
-  color: rgba(255, 255, 255, 0.9) !important;
+  color: rgba(247, 245, 239, 0.9) !important;
 }
 
 footer a:hover {
-  color: #F8C46C !important;
+  color: #E3BC73 !important;
 }
 
 .hx-v4-footer-logo {
@@ -693,7 +695,7 @@ footer a:hover {
   border-radius: 10px;
   display: block;
   margin-bottom: 12px;
-  border: 1px solid rgba(248, 196, 108, 0.4);
+  border: 1px solid rgba(200, 148, 62, 0.4);
 }
 
 @media (max-width: 960px) {

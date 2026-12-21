@@ -2,7 +2,7 @@ import FooterExtras from './FooterExtras';
 import PortalAppChrome from './PortalAppChrome';
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
-import { ArrowUpRight, ChevronDown, Globe2, Menu, X, UserRound, ArrowRight, Search } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, Globe2, Menu, X, UserRound, ArrowRight, Search, ShieldCheck } from 'lucide-react';
 import { useLanguage } from '../lib/Language';
 import { HORIZONXPERT_CONTACT } from '../lib/contact';
 import { supportedLocales, localeLabels, localeFlags, type LocaleCode } from '../lib/hxTranslations';
@@ -38,12 +38,12 @@ export default function Layout() {
   const searchCopy = getPublicSearchCopy(locale);
 
   const navItems = [
-    { url: '/about', label: copy.nav.group },
+    { url: '/about', label: copy.nav.company },
     { url: '/divisions', label: copy.nav.activities },
     { url: '/projects', label: copy.nav.projects },
     { url: '/ecosystems', label: copy.nav.ecosystems },
-    { url: '/invest', label: copy.nav.investors },
     { url: '/partners', label: copy.nav.partners },
+    { url: '/invest', label: copy.nav.investors },
     { url: '/news', label: copy.nav.news },
   ];
 
@@ -64,11 +64,16 @@ export default function Layout() {
       <div className="utility">
         <div className="container">
           <span>{copy.utility}</span>
-          <Link to="/account">
-            <UserRound size={13} />
-            {t.account}
-            <ArrowUpRight size={12} />
-          </Link>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 16 }}>
+            <Link to="/account">
+              <UserRound size={13} />
+              {fr ? 'Mon espace / Compte' : t.account}
+            </Link>
+            <Link to="/admin">
+              <ShieldCheck size={13} />
+              {fr ? 'Administration' : 'Admin'}
+            </Link>
+          </div>
         </div>
       </div>
       <header className="header">
@@ -136,11 +141,11 @@ export default function Layout() {
         <div className="container">
           <div>
             <span className="eyebrow">HORIZONXPERT · LOMÉ, TOGO</span>
-            <h2>{copy.footerCtaTitle}</h2>
-            <p>{t.ctaText}</p>
+            <h2>{copy.sections.finalTitle}</h2>
+            <p>{copy.sections.finalText}</p>
           </div>
           <Link to="/contact" className="button button-champagne">
-            {copy.nav.contactCta}
+            {copy.sections.finalBtn}
             <ArrowUpRight size={18} />
           </Link>
         </div>
@@ -158,21 +163,20 @@ export default function Layout() {
                 loading="lazy"
               />
             </Link>
-            <p>{t.footer}</p>
+            <p>{copy.heroSignature}</p>
             <FooterExtras />
           </div>
           <div className="footer-links">
-            <Link to="/about">{copy.nav.group}</Link>
+            <Link to="/about">{copy.nav.company}</Link>
             <Link to="/divisions">{copy.nav.activities}</Link>
             <Link to="/projects">{copy.nav.projects}</Link>
             <Link to="/ecosystems">{copy.nav.ecosystems}</Link>
-            <Link to="/invest">{copy.nav.investors}</Link>
             <Link to="/partners">{copy.nav.partners}</Link>
+            <Link to="/invest">{copy.nav.investors}</Link>
             <Link to="/news">{copy.nav.news}</Link>
             <Link to="/solutions">{fr ? 'Offres & services' : 'Services & solutions'}</Link>
-            <Link to="/crowdfunding">Crowdfunding</Link>
-            <Link to="/requests">{fr ? 'Mes demandes' : 'My requests'}</Link>
-            <Link to="/ads">{fr ? 'Régie publicitaire' : 'Advertising'}</Link>
+            <Link to="/account">{fr ? 'Créer un compte / Mon espace' : 'Account / Sign up'}</Link>
+            <Link to="/admin">{fr ? 'Espace Administration' : 'Administration'}</Link>
             <Link to="/contact">
               {copy.nav.contactCta}
               <ArrowRight size={13} />
@@ -204,7 +208,8 @@ export default function Layout() {
             <Link to="/mentions-legales">{fr ? 'Mentions légales' : 'Legal notice'}</Link>
             <Link to="/confidentialite">{fr ? 'Confidentialité' : 'Privacy'}</Link>
             <Link to="/cgu">{fr ? 'CGU' : 'Terms'}</Link>
-            <Link to="/account">{t.account}</Link>
+            <Link to="/account">{fr ? 'Mon espace' : t.account}</Link>
+            <Link to="/admin">{fr ? 'Admin' : 'Admin'}</Link>
             <span>{locale.toUpperCase()}</span>
           </div>
         </div>

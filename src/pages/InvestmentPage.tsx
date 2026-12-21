@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useState, type FormEvent } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
   ArrowUpRight,
@@ -11,17 +11,11 @@ import {
   HandCoins,
   Handshake,
   Landmark,
-  Rocket,
   ShieldCheck,
   Wrench,
 } from 'lucide-react';
 import { useLanguage } from '../lib/Language';
 import { HORIZONXPERT_CONTACT } from '../lib/contact';
-import {
-  fetchEquipmallPublicMetrics,
-  VERIFIED_EQUIPMALL_BASELINE,
-  type EquipmallPublicMetrics,
-} from '../lib/equipmallLiveBridge';
 import {
   V4_DATAROOM_DOCUMENTS,
   V4_INVESTOR_INSTRUMENTS,
@@ -43,32 +37,23 @@ export default function InvestmentPage() {
   const [searchParams] = useSearchParams();
   const initialProject = searchParams.get('project') || '';
 
-  const [eqm, setEqm] = useState<EquipmallPublicMetrics>(VERIFIED_EQUIPMALL_BASELINE);
-  const [selectedInstrument, setSelectedInstrument] = useState<V4FinancingInstrument>('equity');
+  const [selectedInstrument, setSelectedInstrument] = useState<V4FinancingInstrument>('project_finance');
   const [selectedDocs, setSelectedDocs] = useState<string[]>(['note-institutionnelle-horizonxpert']);
   const [fullName, setFullName] = useState('');
   const [organization, setOrganization] = useState('');
+  const [roleTitle, setRoleTitle] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [country, setCountry] = useState('');
+  const [consent, setConsent] = useState(false);
   const [message, setMessage] = useState(() =>
     initialProject
       ? fr
-        ? `Demande de dossier investisseur concernant le projet : ${initialProject}`
-        : `Investor dossier request regarding project: ${initialProject}`
+        ? `Demande d’échange investisseur concernant le projet : ${initialProject}`
+        : `Investor enquiry regarding project: ${initialProject}`
       : ''
   );
   const [submitState, setSubmitState] = useState<'idle' | 'sending' | 'saved' | 'fallback'>('idle');
-
-  useEffect(() => {
-    let active = true;
-    void fetchEquipmallPublicMetrics().then((d) => {
-      if (active) setEqm(d);
-    });
-    return () => {
-      active = false;
-    };
-  }, []);
 
   function toggleDoc(slug: string) {
     setSelectedDocs((prev) =>
@@ -78,10 +63,11 @@ export default function InvestmentPage() {
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (!consent) return;
     setSubmitState('sending');
     const result = await submitInvestorOrDataRoomRequest({
       fullName,
-      organization,
+      organization: roleTitle ? `${organization} (${roleTitle})` : organization,
       email,
       phone,
       country,
@@ -94,10 +80,12 @@ export default function InvestmentPage() {
       setSubmitState('saved');
       setFullName('');
       setOrganization('');
+      setRoleTitle('');
       setEmail('');
       setPhone('');
       setCountry('');
       setMessage('');
+      setConsent(false);
     } else {
       setSubmitState('fallback');
     }
@@ -105,27 +93,28 @@ export default function InvestmentPage() {
 
   return (
     <div className="hx-invest">
-      <section className="hx-v4-hero" style={{ padding: '60px 0 52px' }}>
+      {/* Section 12 du document d'audit V4.2.0 */}
+      <section className="hx-v4-hero" style={{ padding: '56px 0 48px' }}>
         <div className="container">
           <div className="hx-v4-hero-eyebrow">
             <span className="hx-gold-line" />
-            HORIZONXPERT · {fr ? 'ESPACE INVESTISSEURS & DATA ROOM CONTRÔLÉE' : 'INVESTOR PORTAL & CONTROLLED DATA ROOM'}
+            {fr ? 'INVESTISSEURS, FINANCEURS & PARTENAIRES DE DÉVELOPPEMENT' : 'INVESTORS, FUNDERS & DEVELOPMENT PARTNERS'}
           </div>
           <h1 style={{ maxWidth: 840 }}>
             {fr
-              ? 'Mobiliser des capitaux et des partenariats sur des dossiers documentés.'
-              : 'Mobilizing capital and partnerships around documented dossiers.'}
+              ? 'Étudier des opportunités de croissance sur la base de dossiers transparents.'
+              : 'Exploring growth opportunities based on transparent dossiers.'}
           </h1>
           <p className="hx-v4-hero-lead">
             {fr
-              ? 'Entreprise immatriculée au Togo (RCCM TG-LFW-01-2025-A10-00914 · NIF 1002020014), HORIZONXPERT distingue cinq instruments de participation et met à disposition une Data Room à accès contrôlé.'
-              : 'Registered in Togo (RCCM TG-LFW-01-2025-A10-00914 · NIF 1002020014), HORIZONXPERT structures five distinct financing instruments and provides a controlled-access Data Room.'}
+              ? 'HORIZONXPERT structure progressivement ses activités et son portefeuille de projets au Togo et sur d’autres marchés africains. Les besoins, risques, hypothèses et conditions de chaque opération sont examinés séparément.'
+              : 'HORIZONXPERT progressively structures its operations and project portfolio in Togo and across African markets. Needs, risks, assumptions and terms for each operation are assessed separately.'}
           </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
             <a href="#dataroom-request" className="button button-champagne">
-              <FolderLock size={17} /> {fr ? 'Demander l’accès Data Room' : 'Request Data Room access'}
+              <FolderLock size={17} /> {fr ? 'Demander un échange investisseur' : 'Request an investor discussion'}
             </a>
-            <Link to="/projects" className="button" style={{ background: 'rgba(255,255,255,0.08)', borderColor: 'rgba(255,255,255,0.28)' }}>
+            <Link to="/projects" className="button" style={{ background: 'rgba(255,255,255,0.1)', borderColor: 'rgba(255,255,255,0.3)' }}>
               {fr ? 'Consulter le portefeuille projets' : 'View project portfolio'} <ArrowUpRight size={16} />
             </Link>
             <button type="button" onClick={() => window.print()} className="button" style={{ background: 'transparent', borderColor: 'rgba(255,255,255,0.22)' }}>
@@ -137,74 +126,17 @@ export default function InvestmentPage() {
 
       <section className="section">
         <div className="container">
-          {/* Factual institutional strip (zero invented metrics) */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(200px,1fr))', gap: 14, marginBottom: 42 }}>
-            {[
-              {
-                v: 'Togo · 2025',
-                l: fr ? 'Immatriculation officielle' : 'Official registration',
-                s: 'RCCM TG-LFW-01-2025-A10-00914',
-              },
-              {
-                v: fr ? '5 Instruments' : '5 Instruments',
-                l: fr ? 'Canaux de mobilisation' : 'Financing tracks',
-                s: fr ? 'Capital · Projet · Équipement · Industriel · Subvention' : 'Equity · Project · Equipment · Industrial · Grant',
-              },
-              {
-                v:
-                  eqm.availability === 'live' && eqm.activeOffers !== null
-                    ? `${eqm.activeOffers}`
-                    : fr
-                    ? 'En déploiement'
-                    : 'In rollout',
-                l: fr ? 'Écosystème EQUIPMALL' : 'EQUIPMALL ecosystem',
-                s:
-                  eqm.availability === 'live' && eqm.verifiedAt
-                    ? `API live (${eqm.verifiedAt})`
-                    : fr
-                    ? 'Plateforme autonome dédiée'
-                    : 'Dedicated autonomous platform',
-              },
-              {
-                v: fr ? 'Sous NDA' : 'Under NDA',
-                l: fr ? 'Data Room contrôlée' : 'Controlled Data Room',
-                s: fr ? 'Validation préalable des accès' : 'Pre-verified access control',
-              },
-            ].map((kpi) => (
-              <div
-                key={kpi.l}
-                style={{
-                  background: '#002D7A',
-                  color: '#FFFFFF',
-                  borderRadius: 16,
-                  padding: '20px 22px',
-                  border: '1px solid rgba(198,161,91,0.32)',
-                }}
-              >
-                <div style={{ fontSize: 22, fontWeight: 800, color: '#D98218' }}>{kpi.v}</div>
-                <div style={{ fontSize: 14, fontWeight: 700, marginTop: 4 }}>{kpi.l}</div>
-                <div style={{ fontSize: 12, color: 'rgba(246,244,239,0.74)', marginTop: 3 }}>{kpi.s}</div>
-              </div>
-            ))}
-          </div>
-
-          {/* 5 Official V4 Financing Instruments */}
           <div className="section-heading">
             <div>
               <span className="eyebrow">
                 <span className="hx-gold-line" />
-                {fr ? 'CINQ INSTRUMENTS DE PARTICIPATION' : 'FIVE PARTICIPATION INSTRUMENTS'}
+                {fr ? 'MODALITÉS POUVANT ÊTRE ÉTUDIÉES' : 'MODALITIES AVAILABLE FOR DISCUSSION'}
               </span>
-              <h2>{fr ? 'Sélectionnez le cadre adapté à votre mandat.' : 'Select the framework aligned with your mandate.'}</h2>
-              <p>
-                {fr
-                  ? 'Cliquez sur un instrument pour pré-remplir votre demande de mise en relation et d’accès Data Room.'
-                  : 'Click an instrument to pre-select it in your investor and Data Room access request.'}
-              </p>
+              <h2>{fr ? 'Cinq pistes de structuration à étudier au cas par cas.' : 'Five structuring options reviewed case by case.'}</h2>
             </div>
           </div>
 
-          <div className="hx-v4-instrument-grid" style={{ marginBottom: 48 }}>
+          <div className="hx-v4-instrument-grid" style={{ marginBottom: 20 }}>
             {V4_INVESTOR_INSTRUMENTS.map((inst) => {
               const Icon = instrumentIcons[inst.code];
               const active = selectedInstrument === inst.code;
@@ -216,54 +148,63 @@ export default function InvestmentPage() {
                   className={`hx-v4-instrument-card ${active ? 'is-selected' : ''}`}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
-                    <span style={{ display: 'inline-flex', padding: 8, borderRadius: 10, background: '#002D7A', color: '#D98218' }}>
+                    <span style={{ display: 'inline-flex', padding: 8, borderRadius: 10, background: '#071B3A', color: '#E3BC73' }}>
                       <Icon size={18} />
                     </span>
-                    {active && <CheckCircle2 size={18} color="#0B7A5C" />}
+                    {active && <CheckCircle2 size={18} color="#087A5B" />}
                   </div>
-                  <strong style={{ fontSize: 16, color: '#002D7A' }}>{fr ? inst.titleFr : inst.titleEn}</strong>
-                  <p style={{ margin: 0, fontSize: 13.5, color: '#293647', lineHeight: 1.55 }}>
+                  <strong style={{ fontSize: 16, color: '#071B3A' }}>{fr ? inst.titleFr : inst.titleEn}</strong>
+                  <p style={{ margin: 0, fontSize: 13.5, color: '#34445A', lineHeight: 1.55 }}>
                     {fr ? inst.summaryFr : inst.summaryEn}
                   </p>
-                  <span style={{ marginTop: 'auto', fontSize: 12, fontWeight: 700, color: '#0B7A5C' }}>
-                    {fr ? inst.horizonFr : inst.horizonEn}
-                  </span>
                 </button>
               );
             })}
           </div>
 
-          {/* Controlled Data Room */}
+          {/* Avertissement réglementaire obligatoire (Page 11) */}
+          <div className="hx-v4-card" style={{ background: '#F7F5EF', borderLeft: '4px solid #C8943E', marginBottom: 42 }}>
+            <p style={{ margin: 0, fontSize: 13.5, color: '#34445A' }}>
+              <strong>{fr ? 'Avertissement : ' : 'Notice: '}</strong>
+              {fr
+                ? 'Ces catégories décrivent des pistes de structuration. Elles ne constituent ni une offre publique de titres, ni une promesse de rendement, ni une garantie de financement. Toute opération est soumise à l’étude, aux vérifications, aux autorisations et aux contrats applicables.'
+                : 'These categories describe potential structuring frameworks. They do not constitute a public securities offering, a promise of returns or a financing guarantee. Any transaction is subject to due diligence, approvals and formal contracts.'}
+            </p>
+          </div>
+
+          {/* Data Room (Page 11) */}
           <div className="section-heading">
             <div>
               <span className="eyebrow">
                 <span className="hx-gold-line" />
-                {fr ? 'DATA ROOM CONTRÔLÉE' : 'CONTROLLED DATA ROOM'}
+                DATA ROOM
               </span>
-              <h2>{fr ? 'Dossiers disponibles sur demande qualifiée.' : 'Dossiers available upon qualified request.'}</h2>
+              <h2>{fr ? 'Des documents communiqués dans un cadre maîtrisé.' : 'Documents shared within a controlled framework.'}</h2>
+              <p>
+                {fr
+                  ? 'Les documents institutionnels, éléments de projet, hypothèses financières et pièces complémentaires peuvent être communiqués après qualification de la demande et, lorsque cela est nécessaire, signature d’un engagement de confidentialité. L’accès est accordé selon le principe du besoin d’en connaître.'
+                  : 'Institutional documents, project briefs and financial assumptions may be shared after request qualification and, where required, execution of a confidentiality agreement on a need-to-know basis.'}
+              </p>
             </div>
           </div>
 
-          <div className="hx-v4-grid" style={{ marginBottom: 48 }}>
+          <div className="hx-v4-grid" style={{ marginBottom: 42 }}>
             {V4_DATAROOM_DOCUMENTS.map((doc) => {
               const checked = selectedDocs.includes(doc.slug);
               const isNda = doc.accessLevel === 'nda_required';
               return (
                 <article className="hx-v4-card" key={doc.slug}>
                   <div className="hx-v4-card-meta">
-                    <span className={`hx-v4-badge ${isNda ? 'hx-v4-badge--funding_search' : 'hx-v4-badge--operational'}`}>
+                    <span className={`hx-v4-badge ${isNda ? 'hx-v4-badge--partner_search' : 'hx-v4-badge--operational'}`}>
                       {isNda ? <FileLock2 size={12} /> : <FileText size={12} />}
                       {isNda
                         ? fr
-                          ? 'Accès contrôlé · Sous NDA'
-                          : 'Controlled · Under NDA'
+                          ? 'Sous engagement de confidentialité'
+                          : 'Under confidentiality agreement'
                         : fr
-                        ? 'Disponible sur demande'
-                        : 'Available on request'}
+                        ? 'Sur demande qualifiée'
+                        : 'Upon qualified request'}
                     </span>
-                    <small style={{ fontSize: 11.5, color: '#667386', fontWeight: 600 }}>
-                      {fr ? doc.categoryFr : doc.categoryEn}
-                    </small>
                   </div>
                   <h3>{fr ? doc.titleFr : doc.titleEn}</h3>
                   <p>{fr ? doc.descFr : doc.descEn}</p>
@@ -275,8 +216,8 @@ export default function InvestmentPage() {
                     >
                       {checked
                         ? fr
-                          ? 'Sélectionné pour ma demande ✓'
-                          : 'Selected for request ✓'
+                          ? 'Sélectionné ✓'
+                          : 'Selected ✓'
                         : fr
                         ? 'Ajouter à ma demande'
                         : 'Add to request'}
@@ -287,16 +228,16 @@ export default function InvestmentPage() {
             })}
           </div>
 
-          {/* Structured Data Room & Investor Request Form */}
-          <div id="dataroom-request" className="hx-v4-form-panel" style={{ marginBottom: 40 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10, color: '#D98218', fontSize: 12, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 10 }}>
-              <ShieldCheck size={16} /> {fr ? 'PROCÉDURE DE QUALIFICATION & ACCÈS DATA ROOM' : 'QUALIFICATION & DATA ROOM ACCESS REQUEST'}
+          {/* Formulaire exact Page 11 */}
+          <div id="dataroom-request" className="hx-v4-form-panel">
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, color: '#E3BC73', fontSize: 12, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 10 }}>
+              <ShieldCheck size={16} /> {fr ? 'DEMANDE D’ÉCHANGE INVESTISSEUR & DATA ROOM' : 'INVESTOR & DATA ROOM REQUEST'}
             </div>
-            <h3>{fr ? 'Initier un échange investisseur ou demander la Data Room' : 'Initiate an investor discussion or request Data Room access'}</h3>
+            <h3>{fr ? 'Demander un échange investisseur' : 'Request an investor discussion'}</h3>
             <p>
               {fr
-                ? 'Chaque demande est vérifiée par la direction de HORIZONXPERT avant transmission des dossiers confidentiels ou signature du protocole NDA.'
-                : 'Each request is reviewed by HORIZONXPERT leadership prior to sharing confidential dossiers or executing an NDA.'}
+                ? 'Chaque demande est examinée par HORIZONXPERT avant toute transmission de documents confidentiels.'
+                : 'Every request is reviewed by HORIZONXPERT prior to sharing confidential documents.'}
             </p>
 
             <form className="hx-v4-form-grid" onSubmit={handleSubmit}>
@@ -305,23 +246,27 @@ export default function InvestmentPage() {
                 <input required value={fullName} onChange={(e) => setFullName(e.target.value)} maxLength={140} />
               </label>
               <label>
-                {fr ? 'Organisation / Fonds / Institution *' : 'Organization / Fund / Institution *'}
+                {fr ? 'Organisation *' : 'Organization *'}
                 <input required value={organization} onChange={(e) => setOrganization(e.target.value)} maxLength={160} />
               </label>
               <label>
-                {fr ? 'Email professionnel *' : 'Work email *'}
-                <input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} maxLength={200} />
+                {fr ? 'Fonction' : 'Role / Title'}
+                <input value={roleTitle} onChange={(e) => setRoleTitle(e.target.value)} maxLength={120} />
               </label>
               <label>
-                {fr ? 'Téléphone / WhatsApp' : 'Phone / WhatsApp'}
-                <input value={phone} onChange={(e) => setPhone(e.target.value)} maxLength={60} />
-              </label>
-              <label>
-                {fr ? 'Pays / Juridiction' : 'Country / Jurisdiction'}
+                {fr ? 'Pays' : 'Country'}
                 <input value={country} onChange={(e) => setCountry(e.target.value)} maxLength={100} />
               </label>
               <label>
-                {fr ? 'Instrument privilégié *' : 'Preferred instrument *'}
+                {fr ? 'Adresse e-mail professionnelle *' : 'Work email *'}
+                <input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} maxLength={200} />
+              </label>
+              <label>
+                {fr ? 'Téléphone (facultatif)' : 'Phone (optional)'}
+                <input value={phone} onChange={(e) => setPhone(e.target.value)} maxLength={60} />
+              </label>
+              <label className="is-full">
+                {fr ? 'Type de collaboration envisagé *' : 'Envisaged collaboration type *'}
                 <select
                   value={selectedInstrument}
                   onChange={(e) => setSelectedInstrument(e.target.value as V4FinancingInstrument)}
@@ -334,72 +279,44 @@ export default function InvestmentPage() {
                 </select>
               </label>
               <label className="is-full">
-                {fr ? 'Précisions sur votre mandat, ticket envisagé ou projet ciblé *' : 'Details on your mandate, target ticket or project *'}
-                <textarea
-                  required
-                  rows={4}
-                  minLength={15}
-                  maxLength={3000}
-                  value={message}
-                  onChange={(e) => setMessage(e.target.value)}
-                />
+                {fr ? 'Message & projet concerné *' : 'Message & target project *'}
+                <textarea required rows={4} minLength={15} maxLength={3000} value={message} onChange={(e) => setMessage(e.target.value)} />
+              </label>
+              <label className="is-full" style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 10, fontWeight: 400 }}>
+                <input type="checkbox" required checked={consent} onChange={(e) => setConsent(e.target.checked)} style={{ width: 'auto', marginTop: 3 }} />
+                <span>
+                  {fr
+                    ? 'Je consens au traitement de mes données par HORIZONXPERT dans le cadre exclusif de l’examen de ma demande.'
+                    : 'I consent to HORIZONXPERT processing my data solely to review this enquiry.'}
+                </span>
               </label>
               <div className="is-full" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 14 }}>
-                <span style={{ fontSize: 12.5, color: 'rgba(246,244,239,0.75)' }}>
-                  {fr
-                    ? `${selectedDocs.length} document(s) sélectionné(s) dans la Data Room.`
-                    : `${selectedDocs.length} Data Room document(s) selected.`}
+                <span style={{ fontSize: 12.5, color: 'rgba(247,245,239,0.78)' }}>
+                  {fr ? `${selectedDocs.length} document(s) souhaité(s).` : `${selectedDocs.length} document(s) requested.`}
                 </span>
                 <button type="submit" className="button button-champagne" disabled={submitState === 'sending'}>
-                  {submitState === 'sending'
-                    ? fr
-                      ? 'Enregistrement…'
-                      : 'Submitting…'
-                    : fr
-                    ? 'Transmettre ma demande qualifiée'
-                    : 'Submit qualified request'}
+                  {submitState === 'sending' ? (fr ? 'Enregistrement…' : 'Submitting…') : fr ? 'Demander un échange investisseur' : 'Submit request'}
                   <ArrowUpRight size={16} />
                 </button>
               </div>
             </form>
 
             {submitState === 'saved' && (
-              <div style={{ marginTop: 18, padding: '14px 16px', borderRadius: 12, background: 'rgba(8,124,104,0.22)', border: '1px solid #0B7A5C', color: '#E6F4F1', fontSize: 14 }}>
+              <div style={{ marginTop: 18, padding: '14px 16px', borderRadius: 12, background: 'rgba(8,122,91,0.22)', border: '1px solid #087A5B', color: '#E6F4F0', fontSize: 14 }}>
                 {fr
-                  ? 'Votre demande d’accès Data Room a bien été enregistrée. La direction de HORIZONXPERT vous répondra sous 48 h ouvrées.'
-                  : 'Your Data Room access request has been recorded. HORIZONXPERT leadership will respond within 48 business hours.'}
+                  ? 'Votre demande a bien été enregistrée. Elle sera examinée par HORIZONXPERT. Cet accusé de réception ne vaut ni acceptation d’un financement, ni engagement de partenariat, ni ouverture automatique de la Data Room.'
+                  : 'Your request has been recorded and will be reviewed by HORIZONXPERT. This acknowledgement does not constitute financing approval, a partnership commitment or automatic Data Room access.'}
               </div>
             )}
 
             {submitState === 'fallback' && (
-              <div style={{ marginTop: 18, padding: '14px 16px', borderRadius: 12, background: 'rgba(198,161,91,0.16)', border: '1px solid #D98218', color: '#F4F7FB', fontSize: 14 }}>
-                {fr ? 'Transmission directe recommandée : ' : 'Direct transmission recommended: '}
-                <a
-                  href={`mailto:${HORIZONXPERT_CONTACT.email}?subject=${encodeURIComponent('Demande Data Room HORIZONXPERT — ' + organization)}&body=${encodeURIComponent(message)}`}
-                  style={{ color: '#D98218', fontWeight: 700, textDecoration: 'underline' }}
-                >
+              <div style={{ marginTop: 18, padding: '14px 16px', borderRadius: 12, background: 'rgba(200,148,62,0.18)', border: '1px solid #C8943E', color: '#F7F5EF', fontSize: 14 }}>
+                {fr ? 'Transmission directe par e-mail : ' : 'Direct email transmission: '}
+                <a href={`mailto:${HORIZONXPERT_CONTACT.email}`} style={{ color: '#E3BC73', fontWeight: 700, textDecoration: 'underline' }}>
                   {HORIZONXPERT_CONTACT.email}
                 </a>
               </div>
             )}
-          </div>
-
-          {/* Dedicated Crowdfunding separation card */}
-          <div className="hx-v4-card" style={{ background: '#F4F7FB', flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between' }}>
-            <div style={{ maxWidth: 680 }}>
-              <span className="hx-v4-badge hx-v4-badge--structuring" style={{ marginBottom: 8 }}>
-                <Rocket size={12} /> {fr ? 'CANAL DÉDIÉ · CROWDFUNDING' : 'DEDICATED CHANNEL · CROWDFUNDING'}
-              </span>
-              <h3>{fr ? 'Soutien communautaire & campagnes participatives' : 'Community backing & participatory campaigns'}</h3>
-              <p>
-                {fr
-                  ? 'Distinct de l’espace investisseurs institutionnels, l’espace Crowdfunding permet de soutenir par paliers ou précommandes des campagnes ciblées de nos écosystèmes.'
-                  : 'Separate from institutional equity and project finance, the Crowdfunding space supports targeted ecosystem campaigns through tiered backing or pre-orders.'}
-              </p>
-            </div>
-            <Link to="/crowdfunding" className="button">
-              {fr ? 'Ouvrir l’espace Crowdfunding' : 'Open Crowdfunding'} <ArrowUpRight size={16} />
-            </Link>
           </div>
         </div>
       </section>

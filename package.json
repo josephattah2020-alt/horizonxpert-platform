@@ -1,15 +1,14 @@
 {
   "name": "horizonxpert-platform",
   "private": true,
-  "version": "4.2.0",
+  "version": "4.3.0",
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "test:integrations": "npm run test:static",
-    "test:static": "node scripts/test-hx-integration-v2-4-6.mjs && node scripts/test-hx-google-oauth-v2-4-7.mjs && node scripts/test-hx-integration-v2-4-9.mjs && node scripts/test-hx-rbac-ui-v2-4-10.mjs && node scripts/test-hx-public-search-v2-4-12.mjs && node scripts/test-hx-live-rbac-alignment-v2-4-13.mjs && node scripts/test-hx-project-territories-v2-4-14.mjs && node scripts/test-hx-module-cms-v2-4-16.mjs && node scripts/test-hx-editorial-refresh-v2-4-17.mjs && node scripts/test-hx-public-experience-v2-4-19.mjs && node scripts/test-hx-launch-workflows.mjs",
-    "deploy": "npm run build && npx netlify-cli deploy --prod --dir=dist"
+    "test:static": "node scripts/test-hx-integration-v2-4-6.mjs && node scripts/test-hx-google-oauth-v2-4-7.mjs && node scripts/test-hx-integration-v2-4-9.mjs && node scripts/test-hx-rbac-ui-v2-4-10.mjs && node scripts/test-hx-public-search-v2-4-12.mjs && node scripts/test-hx-live-rbac-alignment-v2-4-13.mjs && node scripts/test-hx-project-territories-v2-4-14.mjs && node scripts/test-hx-module-cms-v2-4-16.mjs && node scripts/test-hx-editorial-refresh-v2-4-17.mjs && node scripts/test-hx-public-experience-v2-4-19.mjs && node scripts/test-hx-launch-workflows.mjs"
   },
   "dependencies": {
     "react": "^19.0.0",

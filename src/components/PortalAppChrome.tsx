@@ -19,8 +19,8 @@ export default function PortalAppChrome() {
   const [cta, setCta] = useState<AiCta | null>(null);
   const [reply, setReply] = useState(
     fr
-      ? 'Bonjour ! Choisissez un profil ci-dessous ou posez votre question sur HORIZONXPERT, nos projets, EQUIPMALL ou la Data Room Investisseurs.'
-      : 'Hello! Pick a track below or ask anything about HORIZONXPERT, our projects, EQUIPMALL or our Investor Data Room.'
+      ? 'Bonjour ! Choisissez un sujet ci-dessous ou posez votre question sur HORIZONXPERT, nos activités, nos projets, EQUIPMALL ou la documentation investisseurs.'
+      : 'Hello! Pick a topic below or ask anything about HORIZONXPERT, our activities, our projects, EQUIPMALL or investor documentation.'
   );
   const [pwaEvt, setPwaEvt] = useState<any>(null);
   const [pwaDismissed, setPwaDismissed] = useState(() => {
@@ -51,22 +51,22 @@ export default function PortalAppChrome() {
     {
       label: fr ? 'Portefeuille Projets' : 'Project Portfolio',
       answer: fr
-        ? 'Consultez nos projets classés selon notre référentiel officiel à 9 statuts de maturité.'
-        : 'Explore our projects classified under our official 9-stage maturity framework.',
+        ? 'Consultez nos projets présentés selon leur niveau réel de maturité : actif, en développement, en structuration ou à l’étude.'
+        : 'Explore our projects classified by their real maturity level: active, in development, under structuring or under study.',
       cta: { label: fr ? 'Voir nos projets' : 'View projects', to: '/projects' },
     },
     {
-      label: fr ? 'Investir / Data Room' : 'Invest / Data Room',
+      label: fr ? 'Investisseurs / Dossier' : 'Investors / Dossier',
       answer: fr
-        ? 'HORIZONXPERT (RCCM TG-LFW-01-2025-A10-00914) propose 5 instruments de financement distincts et une Data Room sous accès contrôlé.'
-        : 'HORIZONXPERT (RCCM TG-LFW-01-2025-A10-00914) structures 5 financing instruments and a controlled-access Data Room.',
-      cta: { label: fr ? 'Accéder à la Data Room' : 'Open Data Room', to: '/invest' },
+        ? 'HORIZONXPERT (RCCM TG-LFW-01-2025-A10-00914, NIF 1002020014) transmet ses dossiers de présentation sur demande qualifiée via un accès contrôlé.'
+        : 'HORIZONXPERT (RCCM TG-LFW-01-2025-A10-00914, NIF 1002020014) shares presentation dossiers upon qualified request through controlled access.',
+      cta: { label: fr ? 'Espace Investisseurs' : 'Investor Hub', to: '/invest' },
     },
     {
-      label: fr ? 'Écosystème EQUIPMALL' : 'EQUIPMALL Ecosystem',
+      label: fr ? 'Projet EQUIPMALL' : 'EQUIPMALL Project',
       answer: fr
-        ? 'EQUIPMALL est notre plateforme dédiée aux équipements professionnels, au solaire, au BTP et au sourcing international.'
-        : 'EQUIPMALL is our dedicated platform for professional equipment, solar, construction and international sourcing.',
+        ? 'EQUIPMALL est un projet numérique en développement dédié aux équipements professionnels, au sourcing et à la mise en relation commerciale.'
+        : 'EQUIPMALL is a digital project in development dedicated to professional equipment, sourcing and commercial matchmaking.',
       cta: { label: fr ? 'Ouvrir EQUIPMALL' : 'Open EQUIPMALL', to: 'https://equipmall-superapp.phattah6.workers.dev/', external: true },
     },
   ];
@@ -82,32 +82,32 @@ export default function PortalAppChrome() {
       const r = await supabase?.functions.invoke('hx-ecosystem-gateway', {
         body: {
           action: 'ai_assist',
-          prompt: `Tu es le Concierge IA du groupe HORIZONXPERT (Lomé, Togo · RCCM TG-LFW-01-2025-A10-00914). HORIZONXPERT développe 6 pôles stratégiques, un portefeuille projets structuré et les plateformes EQUIPMALL et NENYO. Réponds en 3 phrases claires et pro à : ${query}`,
+          prompt: `Tu es l’assistant de l’entreprise HORIZONXPERT (enregistrée au Togo depuis 2025 · RCCM TG-LFW-01-2025-A10-00914 · NIF 1002020014 · Lomé). HORIZONXPERT développe 6 pôles d’activité, un portefeuille de projets classés par maturité réelle et les projets numériques EQUIPMALL et NENYO. Réponds en 3 phrases claires, sobres et factuelles à : ${query}`,
         },
       });
       txt = r?.data?.text || '';
     } catch {}
     setBusy(false);
     const low = query.toLowerCase();
-    if (/invest|capital|nda|data room|finance|crowd/.test(low)) {
+    if (/invest|capital|nda|data room|finance|dossier/.test(low)) {
       setCta({ label: fr ? 'Ouvrir l’espace Investisseurs' : 'Open Investor Hub', to: '/invest' });
     } else if (/projet|project|nenyo/.test(low)) {
       setCta({ label: fr ? 'Voir le portefeuille projets' : 'View project portfolio', to: '/projects' });
     } else if (/equipmall|acheter|prix|solaire|machine|produit/.test(low)) {
       setCta({ label: fr ? 'Explorer EQUIPMALL' : 'Explore EQUIPMALL', to: 'https://equipmall-superapp.phattah6.workers.dev/', external: true });
     } else {
-      setCta({ label: fr ? 'Entrer en relation' : 'Get in touch', to: `/contact?topic=${encodeURIComponent(query.slice(0, 120))}` });
+      setCta({ label: fr ? 'Présenter mon besoin' : 'Share my request', to: `/contact?topic=${encodeURIComponent(query.slice(0, 120))}` });
     }
     setReply(
       txt ||
         (fr
-          ? `Merci pour votre question sur « ${query} ». HORIZONXPERT structure 6 pôles stratégiques, un portefeuille de projets et ses écosystèmes EQUIPMALL et NENYO. Vous pouvez nous écrire directement ou contacter le +228 92 36 67 89.`
-          : `Thanks for asking about "${query}". HORIZONXPERT structures 6 strategic pillars, a project portfolio and its EQUIPMALL and NENYO ecosystems. Reach out directly or message +228 92 36 67 89.`)
+          ? `Merci pour votre question sur « ${query} ». HORIZONXPERT structure 6 pôles d’activité, un portefeuille de projets et ses projets numériques EQUIPMALL et NENYO. Vous pouvez nous écrire via le formulaire de contact ou au +228 92 36 67 89.`
+          : `Thanks for asking about "${query}". HORIZONXPERT structures 6 business pillars, a project portfolio and its digital projects EQUIPMALL and NENYO. Reach out via the contact form or at +228 92 36 67 89.`)
     );
     setQ('');
   }
 
-  // Barre mobile institutionnelle V4 (5 entrées cohérentes — fini Crowd/Ads en bas)
+  // Barre mobile institutionnelle V4 (5 entrées cohérentes)
   const tabs = [
     { to: '/', l: copy.dock.home, I: Home },
     { to: '/divisions', l: copy.dock.activities, I: Layers },
@@ -149,16 +149,16 @@ export default function PortalAppChrome() {
           width: 50,
           height: 50,
           borderRadius: 999,
-          border: '2px solid #F8C46C',
-          background: 'linear-gradient(135deg,#00205B,#0052CC)',
+          border: '2px solid #C8943E',
+          background: 'linear-gradient(135deg,#071B3A,#0F2C59)',
           color: '#fff',
           display: 'grid',
           placeItems: 'center',
-          boxShadow: '0 10px 24px rgba(0,32,91,.35)',
+          boxShadow: '0 10px 24px rgba(7,27,58,.32)',
           cursor: 'pointer',
         }}
       >
-        {open ? <X size={20} /> : <Sparkles size={20} color="#F8C46C" />}
+        {open ? <X size={20} /> : <Sparkles size={20} color="#E3BC73" />}
       </button>
 
       {open && (
@@ -169,26 +169,27 @@ export default function PortalAppChrome() {
             bottom: 136,
             width: 'min(360px,calc(100vw - 28px))',
             background: '#fff',
-            border: '1px solid #D9E2F0',
+            border: '1px solid #E4E8ED',
             borderRadius: 18,
-            boxShadow: '0 18px 48px rgba(0,32,91,.24)',
+            boxShadow: '0 18px 48px rgba(7,27,58,.24)',
             zIndex: 85,
             overflow: 'hidden',
           }}
         >
           <div
             style={{
-              background: 'linear-gradient(135deg,#00205B,#003D99)',
+              background: 'linear-gradient(135deg,#071B3A,#0F2C59)',
               color: '#fff',
               padding: '12px 14px',
               display: 'flex',
               justifyContent: 'space-between',
               alignItems: 'center',
+              borderBottom: '2px solid #C8943E',
             }}
           >
             <strong style={{ fontSize: 14, display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-              <Sparkles size={15} color="#F8C46C" />
-              HORIZONXPERT AI
+              <Sparkles size={15} color="#E3BC73" />
+              Assistant HORIZONXPERT
             </strong>
             <button type="button" onClick={() => setOpen(false)} style={{ background: 'transparent', border: 0, color: '#fff', cursor: 'pointer' }}>
               <X size={18} />
@@ -206,9 +207,9 @@ export default function PortalAppChrome() {
                 style={{
                   fontSize: 11.5,
                   fontWeight: 700,
-                  background: '#EBF2FF',
-                  color: '#002D7A',
-                  border: '1px solid #BDD3FF',
+                  background: '#F7F5EF',
+                  color: '#071B3A',
+                  border: '1px solid #E4E8ED',
                   borderRadius: 999,
                   padding: '5px 10px',
                   cursor: 'pointer',
@@ -218,7 +219,7 @@ export default function PortalAppChrome() {
               </button>
             ))}
           </div>
-          <div style={{ padding: 14, fontSize: 14, lineHeight: 1.55, color: '#102342', maxHeight: 200, overflowY: 'auto' }}>
+          <div style={{ padding: 14, fontSize: 14, lineHeight: 1.55, color: '#34445A', maxHeight: 200, overflowY: 'auto' }}>
             <div>{busy ? (fr ? 'Analyse en cours…' : 'Thinking…') : reply}</div>
             {!busy && cta && (
               <div style={{ marginTop: 10 }}>
@@ -231,7 +232,7 @@ export default function PortalAppChrome() {
                       display: 'inline-flex',
                       alignItems: 'center',
                       gap: 5,
-                      background: '#003D99',
+                      background: '#087A5B',
                       color: '#fff',
                       padding: '7px 12px',
                       borderRadius: 999,
@@ -251,7 +252,7 @@ export default function PortalAppChrome() {
                       display: 'inline-flex',
                       alignItems: 'center',
                       gap: 5,
-                      background: '#003D99',
+                      background: '#087A5B',
                       color: '#fff',
                       padding: '7px 12px',
                       borderRadius: 999,
@@ -267,17 +268,17 @@ export default function PortalAppChrome() {
               </div>
             )}
           </div>
-          <form onSubmit={askAi} style={{ display: 'flex', gap: 6, padding: 10, borderTop: '1px solid #D9E2F0' }}>
+          <form onSubmit={askAi} style={{ display: 'flex', gap: 6, padding: 10, borderTop: '1px solid #E4E8ED', background: '#F7F5EF' }}>
             <input
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder={fr ? 'Poser une question…' : 'Ask anything…'}
-              style={{ flex: 1, border: '1px solid #D9E2F0', borderRadius: 999, padding: '8px 12px', fontSize: 14 }}
+              style={{ flex: 1, border: '1px solid #E4E8ED', borderRadius: 999, padding: '8px 12px', fontSize: 14, background: '#fff' }}
             />
             <button
               type="submit"
               disabled={busy}
-              style={{ background: '#003D99', color: '#fff', border: 0, borderRadius: 999, width: 40, height: 40, display: 'grid', placeItems: 'center', cursor: 'pointer' }}
+              style={{ background: '#071B3A', color: '#fff', border: 0, borderRadius: 999, width: 40, height: 40, display: 'grid', placeItems: 'center', cursor: 'pointer' }}
             >
               <Send size={16} />
             </button>

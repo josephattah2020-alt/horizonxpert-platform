@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Compass, Filter, Layers3, MapPin } from 'lucide-react';
+import { ArrowUpRight, Compass, Filter, Layers3, MapPin, ShieldCheck } from 'lucide-react';
 import { useLanguage } from '../lib/Language';
 import {
   V4_BASELINE_PROJECTS,
@@ -50,27 +50,33 @@ export default function ProjectsPage() {
         <div className="container">
           <div className="hx-v4-hero-eyebrow">
             <span className="hx-gold-line" />
-            HORIZONXPERT · {fr ? 'PORTEFEUILLE DE PROJETS STRUCTURÉS' : 'STRUCTURED PROJECT PORTFOLIO'}
+            HORIZONXPERT · {fr ? 'PORTEFEUILLE DE PROJETS' : 'PROJECT PORTFOLIO'}
           </div>
           <h1 style={{ maxWidth: 820 }}>
             {fr
-              ? 'Nos projets en cours, en structuration et en préparation.'
-              : 'Our projects in execution, structuring and preparation.'}
+              ? 'Des projets présentés selon leur niveau réel de maturité.'
+              : 'Projects presented according to their real maturity level.'}
           </h1>
           <p className="hx-v4-hero-lead" style={{ marginBottom: 0 }}>
             {fr
-              ? 'Chaque projet est présenté avec son statut officiel exact selon notre référentiel à 9 niveaux. Nous distinguons explicitement les plateformes en déploiement, les dossiers en structuration et les opportunités à l’étude.'
-              : 'Each project is presented with its exact official status under our 9-stage framework. We explicitly distinguish platforms in rollout, dossiers under structuring and opportunities under study.'}
+              ? 'Chaque projet est classé de manière transparente : actif, en développement, en structuration, à l’étude ou en recherche de partenaires. Aucune initiative en préparation n’est présentée comme déjà déployée.'
+              : 'Each project is transparently classified: active, in development, under structuring, under study or seeking partners. No initiative in preparation is presented as already deployed.'}
           </p>
         </div>
       </section>
 
       <section className="section hx-v4-ivory" style={{ padding: '32px 0' }}>
         <div className="container">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12, fontSize: 12, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#002D7A' }}>
-            <Compass size={15} />
-            {fr ? 'Référentiel officiel des 9 statuts de maturité' : 'Official 9-stage maturity framework'}
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 10, fontSize: 12, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#071B3A' }}>
+            <Compass size={15} color="#087A5B" />
+            {fr ? 'Légende des statuts de maturité' : 'Maturity status legend'}
           </div>
+          <p style={{ margin: '0 0 14px', fontSize: 13.5, color: '#34445A', lineHeight: 1.55, maxWidth: 860 }}>
+            <ShieldCheck size={14} style={{ verticalAlign: 'middle', marginRight: 6, color: '#087A5B' }} />
+            {fr
+              ? 'Vert : activité opérationnelle ou en déploiement. Bleu nuit : projet en structuration ou à l’étude. Doré : projet ouvert aux partenaires techniques ou financiers. Filtrer ci-dessous pour parcourir chaque niveau.'
+              : 'Green: operational or deploying activity. Navy: project under structuring or study. Gold: open to technical or financial partners. Filter below to browse by stage.'}
+          </p>
           <div style={{ display: 'flex', flexWrap: 'nowrap', overflowX: 'auto', gap: 8, paddingBottom: 6, WebkitOverflowScrolling: 'touch' }}>
             {V4_PROJECT_STATUSES.map((st) => (
               <button
@@ -80,7 +86,7 @@ export default function ProjectsPage() {
                 className={`hx-v4-badge hx-v4-badge--${st.code}`}
                 style={{
                   cursor: 'pointer',
-                  outline: selectedStatus === st.code ? '2px solid #002D7A' : 'none',
+                  outline: selectedStatus === st.code ? '2px solid #071B3A' : 'none',
                 }}
               >
                 <span>{st.order}.</span> {fr ? st.labelFr : st.labelEn}
@@ -126,7 +132,7 @@ export default function ProjectsPage() {
 
           {filtered.length === 0 ? (
             <div className="hx-v4-card" style={{ textAlign: 'center', padding: 40 }}>
-              <Layers3 size={28} style={{ margin: '0 auto', color: '#667386' }} />
+              <Layers3 size={28} style={{ margin: '0 auto', color: '#34445A' }} />
               <h3>{fr ? 'Aucun projet publié à ce stade précis' : 'No published project at this exact stage'}</h3>
               <p>
                 {fr
@@ -154,17 +160,17 @@ export default function ProjectsPage() {
                     <span className={`hx-v4-badge hx-v4-badge--${project.status}`}>
                       {getStatusLabel(project.status, fr)}
                     </span>
-                    <span style={{ fontSize: 12, color: '#667386', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                    <span style={{ fontSize: 12, color: '#34445A', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
                       <MapPin size={12} /> {project.geography}
                     </span>
                   </div>
-                  <small style={{ fontSize: 11.5, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#D98218' }}>
+                  <small style={{ fontSize: 11.5, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#C8943E' }}>
                     {fr ? project.pillarFr : project.pillarEn}
                   </small>
                   <h3>{fr ? project.titleFr : project.titleEn}</h3>
                   <p>{fr ? project.summaryFr : project.summaryEn}</p>
-                  <div style={{ background: '#F4F7FB', borderRadius: 10, padding: '10px 12px', fontSize: 12.5, color: '#293647' }}>
-                    <strong>{fr ? 'Ressources recherchées : ' : 'Resources sought: '}</strong>
+                  <div style={{ background: '#F7F5EF', border: '1px solid #E4E8ED', borderRadius: 10, padding: '10px 12px', fontSize: 12.5, color: '#34445A' }}>
+                    <strong style={{ color: '#071B3A' }}>{fr ? 'Ressources recherchées : ' : 'Resources sought: '}</strong>
                     {fr ? project.needFr : project.needEn}
                   </div>
                   <div className="hx-v4-card-footer">
@@ -172,7 +178,7 @@ export default function ProjectsPage() {
                       {fr ? 'Demander le dossier' : 'Request dossier'} <ArrowUpRight size={14} />
                     </Link>
                     {project.externalUrl && (
-                      <a href={project.externalUrl} target="_blank" rel="noopener noreferrer" style={{ color: '#0B7A5C' }}>
+                      <a href={project.externalUrl} target="_blank" rel="noopener noreferrer" style={{ color: '#087A5B' }}>
                         {fr ? 'Accéder' : 'Open'} <ArrowUpRight size={14} />
                       </a>
                     )}

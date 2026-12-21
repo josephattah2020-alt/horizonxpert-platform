@@ -16,22 +16,19 @@ export type EcosystemDirectoryItem = {
 };
 
 /**
- * Public directory of verified group-level ecosystems and priority ventures.
- * This is intentionally a small, source-controlled catalogue until the live
- * Supabase public-registry schema and its RLS policies have been audited.
- * Never add a partner, operating metric or live service here without evidence.
+ * Répertoire factuel des écosystèmes — aligné sur la Section 10 du document d'audit V4.2.0.
  */
 export const ECOSYSTEM_DIRECTORY: EcosystemDirectoryItem[] = [
   {
     id: 'horizonxpert',
     name: 'HORIZONXPERT',
-    type: { fr: 'ENTREPRISE CENTRALE · COMMERCE & SERVICES', en: 'CENTRAL BUSINESS · COMMERCE & SERVICES' },
+    type: { fr: 'ENTREPRISE CENTRALE · COMMERCE & SERVICES', en: 'CENTRAL ENTERPRISE · COMMERCE & SERVICES' },
     status: { fr: 'Portail institutionnel', en: 'Institutional portal' },
     description: {
-      fr: 'Entreprise de commerce et de services multisectoriels enregistrée au Togo en 2025. Le portail central présente ses pôles, ses offres en préparation, ses projets et les plateformes indépendantes de son portefeuille.',
-      en: 'A multisectoral commerce and services business registered in Togo in 2025. The central portal presents its business divisions, services under preparation, projects and independent platforms.',
+      fr: 'Entreprise togolaise de commerce et de services multisectoriels enregistrée en 2025. Elle accompagne la structuration de ses pôles d’activité, de ses projets et de plateformes numériques indépendantes.',
+      en: 'Togolese multisector commerce and services company registered in 2025. It coordinates its business pillars, structured projects and independent digital platforms.',
     },
-    cta: { fr: 'Explorer le groupe', en: 'Explore the group' },
+    cta: { fr: 'Découvrir l’entreprise', en: 'Discover the company' },
     href: '/about',
     external: false,
     icon: 'globe',
@@ -40,13 +37,13 @@ export const ECOSYSTEM_DIRECTORY: EcosystemDirectoryItem[] = [
   {
     id: 'equipmall',
     name: 'EQUIPMALL',
-    type: { fr: 'MARKETPLACE MULTISECTORIELLE', en: 'MULTISECTOR MARKETPLACE' },
-    status: { fr: 'Écosystème numérique en développement', en: 'Digital ecosystem in development' },
+    type: { fr: 'LA PLATEFORME DÉDIÉE AUX ÉQUIPEMENTS & MATÉRIELS', en: 'PLATFORM FOR PROFESSIONAL EQUIPMENT & MATERIALS' },
+    status: { fr: 'Projet numérique en développement', en: 'Digital project in development' },
     description: {
-      fr: 'Plateforme indépendante destinée à connecter acheteurs, fournisseurs et prestataires autour des équipements, machines, matériaux, sourcing, commerce international et services professionnels. Certaines fonctions restent en développement.',
-      en: 'An independent platform designed to connect buyers, suppliers and service providers around equipment, machinery, materials, sourcing, international trade and professional services. Some capabilities remain under development.',
+      fr: 'EQUIPMALL est un projet de marketplace multisectorielle conçu pour faciliter la découverte de produits, la recherche de fournisseurs et la mise en relation autour des équipements, machines, matériaux, outillage et services professionnels. Les catégories, disponibilités et modalités de commande doivent être vérifiées directement sur la plateforme avant toute transaction.',
+      en: 'EQUIPMALL is a multisector marketplace project designed to facilitate product discovery, supplier sourcing and connections around professional equipment, machinery, materials and services. Categories, availability and ordering terms must be verified directly on the platform prior to any transaction.',
     },
-    cta: { fr: 'Accéder à la plateforme', en: 'Open the platform' },
+    cta: { fr: 'Découvrir EQUIPMALL', en: 'Discover EQUIPMALL' },
     href: ECOSYSTEM_URLS.equipmall,
     external: true,
     icon: 'commerce',
@@ -55,14 +52,14 @@ export const ECOSYSTEM_DIRECTORY: EcosystemDirectoryItem[] = [
   {
     id: 'nenyo',
     name: 'NENYO',
-    type: { fr: 'PROJET · ÉCOSYSTÈME INDÉPENDANT', en: 'PROJECT · INDEPENDENT ECOSYSTEM' },
-    status: { fr: 'Dossier en structuration', en: 'Dossier under structuring' },
+    type: { fr: 'UN PROJET D’ÉCOSYSTÈME NUMÉRIQUE DÉDIÉ AUX TERRITOIRES', en: 'TERRITORIAL DIGITAL ECOSYSTEM PROJECT' },
+    status: { fr: 'Projet en structuration', en: 'Project under structuring' },
     description: {
-      fr: 'Projet distinct de HORIZONXPERT. Son périmètre, son modèle économique, ses besoins et ses conditions de déploiement sont en cours de structuration. Son identité, son administration et ses finances resteront autonomes.',
-      en: 'A project distinct from HORIZONXPERT. Its scope, business model, requirements and deployment conditions are being structured. Its identity, administration and finances will remain independent.',
+      fr: 'NENYO est un projet distinct visant à organiser des services, des informations et des opportunités à l’échelle territoriale. Son périmètre fonctionnel, son modèle de gouvernance, ses partenariats et ses conditions de déploiement sont en cours de structuration. Il ne constitue pas un service public officiel sans convention ou autorisation correspondante.',
+      en: 'NENYO is a distinct project aimed at organizing services, information and opportunities at territorial scale. Its functional scope, governance, partnerships and rollout terms are under structuring. It is not an official public service without a corresponding agreement or authorization.',
     },
-    cta: { fr: 'Demander le dossier', en: 'Request the project dossier' },
-    href: '/contact?topic=NENYO',
+    cta: { fr: 'Demander une présentation de NENYO', en: 'Request a NENYO presentation' },
+    href: '/contact?topic=Pr%C3%A9sentation%20NENYO',
     external: false,
     icon: 'network',
     tone: 'venture',
