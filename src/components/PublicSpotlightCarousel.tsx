@@ -22,9 +22,9 @@ export default function PublicSpotlightCarousel(){
   const isLegacyEquipmall=/equipmall/i.test(rawItem.slug+rawItem.title)&&/en construction|in development/i.test(rawItem.title+rawItem.excerpt);
   const item=isLegacyEquipmall?{
     ...rawItem,
-    title:fr?'EQUIPMALL — Marketplace B2B/B2C opérationnelle (925+ offres).':'EQUIPMALL — Live B2B/B2C Marketplace (925+ offers).',
+    title:fr?'EQUIPMALL — Marketplace B2B/B2C opérationnelle.':'EQUIPMALL — Live B2B/B2C Marketplace.',
     excerpt:fr?'Équipements pro, solaire, BTP, électroménager, paiement sécurisé MTCN et réseau de boutiques affiliées EQUIPMALL EARN.':'Pro equipment, solar, construction, appliances, secure MTCN escrow and EQUIPMALL EARN affiliate shops.',
-    target_url:'https://equipmall-horizonxpert.netlify.app/',
+    target_url:'https://equipmall-superapp.phattah6.workers.dev/',
     target_label:fr?'Ouvrir EQUIPMALL':'Open EQUIPMALL'
   }:rawItem;
   const target=item.target_url||'/solutions';

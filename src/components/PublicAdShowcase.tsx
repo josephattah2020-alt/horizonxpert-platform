@@ -6,7 +6,7 @@ import {supabase} from '../lib/supabase';
 type Ad={id:string;slug:string;title:string;summary:string;image:string;videoUrl?:string;ctaLabel:string;ctaUrl:string;tag:string};
 const U='https://images.unsplash.com/photo-';
 const DEF:Ad[]=[
-  {id:'1',slug:'equipmall-b2b',tag:'LEADERBOARD · EQUIPMALL',title:'EQUIPMALL — Centrale B2B CEDEAO',summary:'925+ offres actives : équipements pro, solaire, BTP et sourcing CEDEAO.',image:U+'1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=80',ctaLabel:'Ouvrir EQUIPMALL',ctaUrl:'https://equipmall-horizonxpert.netlify.app/'},
+  {id:'1',slug:'equipmall-b2b',tag:'LEADERBOARD · EQUIPMALL',title:'EQUIPMALL — Centrale B2B CEDEAO',summary:'Équipements pro, équipements pro, solaire, BTP et sourcing CEDEAO.',image:U+'1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=80',ctaLabel:'Ouvrir EQUIPMALL',ctaUrl:'https://equipmall-superapp.phattah6.workers.dev/'},
   {id:'2',slug:'hx-crowd',tag:'SPONSORISÉ · CROWDFUNDING',title:'Co-financez EQUIPMALL & NENYO',summary:'Paliers transparents et campagnes sociales.',image:U+'1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=900&q=80',ctaLabel:'Voir les projets',ctaUrl:'/crowdfunding'},
   {id:'3',slug:'hx-regie',tag:'SPOTLIGHT · RÉGIE MÉDIA',title:'Diffusez bannières et vidéos ici',summary:'Formats bannières, natifs et vidéo sur le portail HORIZONXPERT.',image:U+'1578575437130-527eed3abbec?auto=format&fit=crop&w=900&q=80',ctaLabel:'Annoncer ici',ctaUrl:'/ads'}
 ];

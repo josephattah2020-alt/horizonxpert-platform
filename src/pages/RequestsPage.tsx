@@ -49,7 +49,7 @@ export default function RequestsPage(){
           <input value={trackRef} onChange={e=>setTrackRef(e.target.value)} placeholder={fr?'Ex : référence dossier, mot-clé ou MTCN-EQUIPMALL…':'e.g. dossier ref, keyword or EQUIPMALL MTCN…'} style={{flex:1,border:0,outline:'none',padding:'10px 0',fontSize:14,background:'transparent'}}/>
         </div>
         {isMtcnQuery && (
-          <a href={`https://equipmall-horizonxpert.netlify.app/?mtcn=${encodeURIComponent(trackRef.trim())}`} target="_blank" rel="noopener noreferrer" className="button button-small">
+          <a href={`https://equipmall-superapp.phattah6.workers.dev/?mtcn=${encodeURIComponent(trackRef.trim())}`} target="_blank" rel="noopener noreferrer" className="button button-small">
             {fr?'Vérifier sur EQUIPMALL':'Verify on EQUIPMALL'}<ArrowUpRight size={15}/>
           </a>
         )}

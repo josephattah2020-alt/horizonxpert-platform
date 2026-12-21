@@ -14,7 +14,7 @@ export default function PortalAppChrome(){
   const [q,setQ]=useState('');
   const [busy,setBusy]=useState(false);
   const [cta,setCta]=useState<AiCta|null>(null);
-  const [reply,setReply]=useState(fr?'Bonjour ! Choisissez un profil ci-dessous ou posez votre question sur HORIZONXPERT, EQUIPMALL (925+ offres), EQUIPMALL EARN ou la Data Room Investisseurs.':'Hello! Pick a track below or ask anything about HORIZONXPERT, EQUIPMALL (925+ offers), EQUIPMALL EARN or our Investor Data Room.');
+  const [reply,setReply]=useState(fr?'Bonjour ! Choisissez un profil ci-dessous ou posez votre question sur HORIZONXPERT, EQUIPMALL, EQUIPMALL EARN ou la Data Room Investisseurs.':'Hello! Pick a track below or ask anything about HORIZONXPERT, EQUIPMALL, EQUIPMALL EARN or our Investor Data Room.');
   const [pwaEvt,setPwaEvt]=useState<any>(null);
   const [pwaDismissed,setPwaDismissed]=useState(()=>{
     try{return sessionStorage.getItem('hx_pwa_dismissed')==='1';}catch{return false;}
@@ -35,16 +35,16 @@ export default function PortalAppChrome(){
     {
       label: fr ? 'Acheter / Devis EQUIPMALL' : 'Buy / EQUIPMALL Quote',
       answer: fr
-        ? 'EQUIPMALL est déjà opérationnel avec 925+ offres (équipements pro, solaire, BTP, électroménager) et paiement sécurisé Escrow MTCN. Vous pouvez explorer le catalogue ou déposer un cahier des charges sur mesure.'
-        : 'EQUIPMALL is live with 925+ offers (pro equipment, solar, construction, appliances) and secure MTCN Escrow. Explore the live catalog or submit a custom sourcing brief.',
-      cta: { label: fr ? 'Ouvrir EQUIPMALL' : 'Open EQUIPMALL', to: 'https://equipmall-horizonxpert.netlify.app/', external: true }
+        ? 'EQUIPMALL est notre plateforme dédiée aux équipements professionnels, au solaire, au BTP et au sourcing international. Vous pouvez explorer le catalogue ou déposer un cahier des charges sur mesure.'
+        : 'EQUIPMALL is our dedicated platform for professional equipment, solar, construction and international sourcing. Explore the live catalog or submit a custom sourcing brief.',
+      cta: { label: fr ? 'Ouvrir EQUIPMALL' : 'Open EQUIPMALL', to: 'https://equipmall-superapp.phattah6.workers.dev/', external: true }
     },
     {
       label: fr ? 'Devenir e-vendeur EARN' : 'Join EQUIPMALL EARN',
       answer: fr
         ? 'Avec EQUIPMALL EARN, créez votre boutique affiliée personnelle en quelques minutes, partagez vos produits sur WhatsApp et percevez des commissions automatiques versées par Mobile Money ou carte.'
         : 'With EQUIPMALL EARN, launch your own affiliate shop in minutes, share products on WhatsApp and earn automatic commissions via Mobile Money or card.',
-      cta: { label: fr ? 'Activer ma boutique EARN' : 'Launch EARN shop', to: 'https://equipmall-horizonxpert.netlify.app/', external: true }
+      cta: { label: fr ? 'Activer ma boutique EARN' : 'Launch EARN shop', to: 'https://equipmall-superapp.phattah6.workers.dev/', external: true }
     },
     {
       label: fr ? 'Investir / Data Room' : 'Invest / Data Room',
@@ -70,7 +70,7 @@ export default function PortalAppChrome(){
     setCta(null);
     let txt='';
     try{
-      const r=await supabase?.functions.invoke('hx-ecosystem-gateway',{body:{action:'ai_assist',prompt:`Tu es le Concierge IA du groupe HORIZONXPERT (Lomé, Togo · RCCM TG-LFW-01-2025-A10-00914). EQUIPMALL est déjà opérationnel avec 925+ offres, paiement sécurisé MTCN et le programme affilié EQUIPMALL EARN. Réponds en 3 phrases claires et pro à : ${query}`}});
+      const r=await supabase?.functions.invoke('hx-ecosystem-gateway',{body:{action:'ai_assist',prompt:`Tu es le Concierge IA du groupe HORIZONXPERT (Lomé, Togo · RCCM TG-LFW-01-2025-A10-00914). HORIZONXPERT développe 6 pôles stratégiques, un portefeuille projets structuré et les plateformes EQUIPMALL et NENYO. Réponds en 3 phrases claires et pro à : ${query}`}});
       txt=r?.data?.text||'';
     }catch{}
     setBusy(false);
@@ -80,11 +80,11 @@ export default function PortalAppChrome(){
     } else if (/pub|annonce|sponsor|vidéo|video|bannière/.test(low)) {
       setCta({ label: fr ? 'Ouvrir la Régie Pub' : 'Open Media Network', to: '/ads' });
     } else if (/equipmall|earn|boutique|acheter|prix|solaire|machine|produit/.test(low)) {
-      setCta({ label: fr ? 'Explorer EQUIPMALL (925+ offres)' : 'Explore EQUIPMALL (925+ offers)', to: 'https://equipmall-horizonxpert.netlify.app/', external: true });
+      setCta({ label: fr ? 'Explorer EQUIPMALL' : 'Explore EQUIPMALL', to: 'https://equipmall-superapp.phattah6.workers.dev/', external: true });
     } else {
       setCta({ label: fr ? 'Créer une demande suivie' : 'Submit a tracked request', to: `/requests?topic=${encodeURIComponent(query.slice(0,120))}` });
     }
-    setReply(txt||(fr?`Merci pour votre question sur « ${query} ». HORIZONXPERT opère 6 pôles stratégiques, la marketplace EQUIPMALL (925+ offres actives & boutiques affiliées EARN) et sa Régie Média. Vous pouvez ouvrir une demande suivie directement ci-dessous ou écrire sur WhatsApp au +228 92 36 67 89.`:`Thanks for asking about "${query}". HORIZONXPERT operates 6 strategic divisions, the live EQUIPMALL marketplace (925+ offers & EARN shops) and our Media Network. Submit a tracked request below or message +228 92 36 67 89.`));
+    setReply(txt||(fr?`Merci pour votre question sur « ${query} ». HORIZONXPERT opère 6 pôles stratégiques, la marketplace EQUIPMALL (plateforme dédiée aux équipements et au sourcing) et sa Régie Média. Vous pouvez ouvrir une demande suivie directement ci-dessous ou écrire sur WhatsApp au +228 92 36 67 89.`:`Thanks for asking about "${query}". HORIZONXPERT operates 6 strategic divisions, the live EQUIPMALL marketplace (dedicated equipment and sourcing platform) and our Media Network. Submit a tracked request below or message +228 92 36 67 89.`));
     setQ('');
   }
   const tabs=[
