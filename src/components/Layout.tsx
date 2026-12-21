@@ -185,8 +185,8 @@ export default function Layout() {
             <span>{HORIZONXPERT_CONTACT.address}</span>
             <span>RCCM : TG-LFW-01-2025-A10-00914</span>
             <span>NIF : 1002020014</span>
-            <a href={HORIZONXPERT_CONTACT.emailHref}>{HORIZONXPERT_CONTACT.email}</a>
-            <a href={HORIZONXPERT_CONTACT.phoneHref}>{HORIZONXPERT_CONTACT.phoneDisplay}</a>
+            <a href={`mailto:${HORIZONXPERT_CONTACT.email}`}>{HORIZONXPERT_CONTACT.email}</a>
+            <a href={`tel:${HORIZONXPERT_CONTACT.phones[0].tel}`}>{HORIZONXPERT_CONTACT.phones[0].label}</a>
           </div>
         </div>
         <div className="container footer-bottom">
