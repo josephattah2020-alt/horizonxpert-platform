@@ -225,6 +225,7 @@ export const V4_BASELINE_PROJECTS: V4ProjectItem[] = [
     needEn: 'Technical and institutional partners and support programmes',
     needEs: 'Socios técnicos, institucionales y programas de apoyo',
     needPt: 'Parceiros técnicos, institucionais e programas de apoio',
+    externalUrl: 'https://nenyo-sovereign-os.phattah6.workers.dev/',
   },
   {
     slug: 'sourcing-equipements-industriels',
