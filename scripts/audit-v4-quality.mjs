@@ -113,7 +113,21 @@ if (
   errors.push('Liens Cloudflare EQUIPMALL ou NENYO manquants dans src/lib/ecosystems.ts');
 }
 
-console.log('\n=== AUDIT QUALITÉ HORIZONXPERT V4.5.0 ===');
+
+// 8. Admin OS Enterprise modules active (zero grayed-out Planned duplicates)
+const adminCtrl = fs.readFileSync(path.join(srcDir, 'pages/AdminControlCenter.tsx'), 'utf8');
+if (
+  adminCtrl.includes('AdminGroupCrmPanel') &&
+  adminCtrl.includes('AdminFinanceBiPanel') &&
+  adminCtrl.includes('AdminAiCenterPanel') &&
+  !adminCtrl.includes('is-planned')
+) {
+  passes.push('Admin OS V4.6.0 : CRM Groupe, Finance & BI et Centre IA actifs (zéro doublon Planned)');
+} else {
+  errors.push('AdminControlCenter.tsx contient encore des modules Planned ou manque les panneaux V4.6.0');
+}
+
+console.log('\n=== AUDIT QUALITÉ HORIZONXPERT V4.6.0 ===');
 for (const p of passes) console.log(`  [OK] ${p}`);
 if (errors.length > 0) {
   console.error('\nErreurs détectées :');

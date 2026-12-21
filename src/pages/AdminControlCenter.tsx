@@ -44,6 +44,9 @@ import AdminV2Dashboard from '../components/AdminV2Dashboard';
 import AdminSecurityCenter from '../components/AdminSecurityCenter';
 import AdminIntegrationHub from '../components/AdminIntegrationHub';
 import AdminV4GovernancePanel from '../components/AdminV4GovernancePanel';
+import AdminGroupCrmPanel from '../components/AdminGroupCrmPanel';
+import AdminFinanceBiPanel from '../components/AdminFinanceBiPanel';
+import AdminAiCenterPanel from '../components/AdminAiCenterPanel';
 import CloudflareTurnstile from '../components/CloudflareTurnstile';
 import '../admin-control-center.css';
 import '../admin-v2-dashboard.css';
@@ -95,10 +98,9 @@ type AuditEntry = {
   created_at:string;
 };
 
-type Tab = 'overview'|'v4-governance'|'users'|'audit'|'ecosystems'|'modules'|'module-content'|'public-content'|'crowdfunding'|'commercial-requests'|'projects'|'security'|'integrations';
-const ADMIN_TABS:Tab[]=['overview','v4-governance','users','audit','ecosystems','modules','module-content','public-content','crowdfunding','commercial-requests','projects','security','integrations'];
+type Tab = 'overview'|'v4-governance'|'crm'|'finance'|'ai-center'|'users'|'audit'|'ecosystems'|'modules'|'module-content'|'public-content'|'crowdfunding'|'commercial-requests'|'projects'|'security'|'integrations';
+const ADMIN_TABS:Tab[]=['overview','v4-governance','crm','finance','ai-center','users','audit','ecosystems','modules','module-content','public-content','crowdfunding','commercial-requests','projects','security','integrations'];
 type NavigationItem = {id:Tab;label:string;icon:LucideIcon;visible:boolean};
-type PlannedItem = {label:string;description:string;icon:LucideIcon;roles:AdminRole[];permission?:string};
 type NavigationGroup = {label:string;items:NavigationItem[]};
 
 type ShellCopy = {workspace:string;administration:string;extensions:string;search:string;noMatch:string;skip:string;publicSite:string;commerce:string;commerceDesc:string;crm:string;crmDesc:string;finance:string;financeDesc:string;integrations:string;integrationsDesc:string};
@@ -536,11 +538,19 @@ export default function AdminControlCenter() {
         {id:'overview',label:t.overview,icon:LayoutDashboard,visible:true},
         {id:'v4-governance',label:fr?'Gouvernance V4 & Data Room':'V4 Governance & Data Room',icon:ShieldCheck,visible:true},
         {id:'projects',label:t.projects,icon:FolderKanban,visible:canReadProjects},
+        {id:'crowdfunding',label:'Crowdfunding',icon:Wallet,visible:canReadProjects||canReadPublicContent},
+        {id:'crm',label:shell.crm,icon:Building2,visible:canReadCommercialRequests||canReadDirectory},
+        {id:'finance',label:shell.finance,icon:BarChart3,visible:canReadFinance||canReadProjects},
+        {id:'ai-center',label:t.ai,icon:Bot,visible:true},
+      ]
+    },
+    {
+      label:shell.extensions,
+      items:[
+        {id:'commercial-requests',label:fr?'Demandes commerciales':'Commercial requests',icon:ShoppingCart,visible:canReadCommercialRequests},
+        {id:'public-content',label:fr?'Catalogue public & contenus':'Public catalogue & content',icon:Megaphone,visible:canReadPublicContent},
         {id:'modules',label:t.modules,icon:Boxes,visible:canReadModules},
         {id:'module-content',label:fr?'Dossiers des modules':'Module dossiers',icon:Boxes,visible:canReadModuleContent},
-        {id:'public-content',label:fr?'Catalogue public & contenus':'Public catalogue & content',icon:Megaphone,visible:canReadPublicContent},
-        {id:'crowdfunding',label:'Crowdfunding',icon:ShoppingCart,visible:canReadProjects||canReadPublicContent},
-        {id:'commercial-requests',label:fr?'Demandes commerciales':'Commercial requests',icon:ShoppingCart,visible:canReadCommercialRequests},
         {id:'ecosystems',label:t.ecosystems,icon:Network,visible:canReadEcosystems},
         {id:'integrations',label:shell.integrations,icon:Plug,visible:canReadIntegrations},
       ]
@@ -554,27 +564,13 @@ export default function AdminControlCenter() {
       ]
     }
   ];
-  const plannedItems:PlannedItem[] = [
-    {label:shell.commerce,description:shell.commerceDesc,icon:ShoppingCart,roles:['super_admin','admin_general','admin_marketing','admin_projects']},
-    {label:shell.crm,description:shell.crmDesc,icon:Building2,roles:['super_admin','admin_general','admin_marketing','admin_communication','admin_investors']},
-    {label:shell.finance,description:shell.financeDesc,icon:Wallet,roles:['super_admin','admin_general','admin_finance','admin_projects','auditor'],permission:'finance.view'},
-    {label:t.capital,description:t.capitalDesc,icon:Building2,roles:['super_admin','admin_general','admin_investors','admin_finance']},
-    {label:t.crowdfunding,description:fr?'Préparation uniquement ; aucune collecte ni souscription.':'Preparation only; no collection or subscription.',icon:Wallet,roles:['super_admin','admin_general','admin_finance','admin_investors']},
-    {label:t.media,description:t.mediaDesc,icon:Megaphone,roles:['super_admin','admin_general','admin_communication','admin_marketing','admin_translation'],permission:'content.manage'},
-    {label:t.google,description:t.googleDesc,icon:BarChart3,roles:['super_admin','admin_general','admin_marketing','admin_communication']},
-    {label:t.ai,description:t.aiDesc,icon:Bot,roles:['super_admin','admin_general','admin_technical','admin_marketing']},
-  ];
   const normalizedSearch=navSearch.trim().toLocaleLowerCase();
   const filteredGroups=navigationGroups.map(group=>({
     ...group,
     items:group.items.filter(item=>item.visible&&item.label.toLocaleLowerCase().includes(normalizedSearch))
   })).filter(group=>group.items.length>0);
-  const filteredPlanned=plannedItems.filter(item=>
-    (item.roles.some(role=>effectiveRoles.includes(role)) || (!!item.permission && hasPermission(item.permission))) &&
-    `${item.label} ${item.description}`.toLocaleLowerCase().includes(normalizedSearch)
-  );
   const activeTitle:Record<Tab,string>={
-    overview:t.overview,'v4-governance':fr?'Gouvernance V4 & Data Room':'V4 Governance & Data Room',users:t.users,audit:t.audit,ecosystems:t.ecosystems,modules:t.modules,'module-content':fr?'Dossiers des modules':'Module dossiers','public-content':fr?'Catalogue public & contenus':'Public catalogue & content',crowdfunding:'Crowdfunding','commercial-requests':fr?'Demandes commerciales':'Commercial requests',projects:t.projects,security:fr?'Sécurité & protection':'Security & protection',integrations:shell.integrations
+    overview:t.overview,'v4-governance':fr?'Gouvernance V4 & Data Room':'V4 Governance & Data Room',crm:shell.crm,finance:shell.finance,'ai-center':t.ai,users:t.users,audit:t.audit,ecosystems:t.ecosystems,modules:t.modules,'module-content':fr?'Dossiers des modules':'Module dossiers','public-content':fr?'Catalogue public & contenus':'Public catalogue & content',crowdfunding:'Crowdfunding','commercial-requests':fr?'Demandes commerciales':'Commercial requests',projects:t.projects,security:fr?'Sécurité & protection':'Security & protection',integrations:shell.integrations
   };
 
   function navigateTo(next:Tab) {
@@ -625,17 +621,7 @@ export default function AdminControlCenter() {
             })}
           </div>)}
 
-          {filteredPlanned.length>0&&<div className="hx-admin-nav-group hx-admin-nav-planned-group">
-            <span className="hx-admin-nav-heading">{shell.extensions}</span>
-            {filteredPlanned.map(item=>{
-              const Icon=item.icon;
-              return <div className="hx-admin-nav-item is-planned" key={item.label} aria-disabled="true" title={item.description}>
-                <Icon size={18}/><span>{item.label}</span><small>{t.planned}</small>
-              </div>;
-            })}
-          </div>}
-
-          {filteredGroups.length===0&&filteredPlanned.length===0&&<p className="hx-admin-nav-empty">{shell.noMatch}</p>}
+          {filteredGroups.length===0&&<p className="hx-admin-nav-empty">{shell.noMatch}</p>}
         </nav>
 
         <input ref={avatarInputRef} className="hx-admin-avatar-input" type="file" accept="image/jpeg,image/png,image/webp" onChange={handleAvatarChange}/>
@@ -691,6 +677,9 @@ export default function AdminControlCenter() {
           />}
 
           {tab==='v4-governance'&&<AdminV4GovernancePanel locale={locale}/>}
+          {tab==='crm'&&(canReadCommercialRequests||canReadDirectory)&&<AdminGroupCrmPanel locale={locale}/>}
+          {tab==='finance'&&(canReadFinance||canReadProjects)&&<AdminFinanceBiPanel locale={locale}/>}
+          {tab==='ai-center'&&<AdminAiCenterPanel locale={locale}/>}
           {tab==='security'&&canReadSecurity&&<AdminSecurityCenter locale={locale}/>}
           {tab==='users'&&canReadDirectory&&<AdminUserManager locale={locale} canManageRoles={hasRole('super_admin')}/>}
           {tab==='ecosystems'&&canReadEcosystems&&<AdminEcosystemManager locale={locale} canManage={canManageEcosystems}/>}
