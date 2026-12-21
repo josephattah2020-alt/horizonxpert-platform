@@ -12,6 +12,33 @@ import PublicSearchForm from './PublicSearchForm';
 import '../hx-languages.css';
 import '../public-search.css';
 
+const FOOTER_LEGAL_LABELS: Record<string, { crowdfunding: string; legal: string; privacy: string; terms: string }> = {
+  fr: {
+    crowdfunding: 'Crowdfunding & Pitch IA',
+    legal: 'Mentions légales',
+    privacy: 'Confidentialité',
+    terms: 'CGU & Cadre commercial'
+  },
+  en: {
+    crowdfunding: 'Crowdfunding & AI Pitch',
+    legal: 'Legal Notice',
+    privacy: 'Privacy Policy',
+    terms: 'Terms of Use'
+  },
+  es: {
+    crowdfunding: 'Crowdfunding y Pitch IA',
+    legal: 'Aviso legal',
+    privacy: 'Privacidad',
+    terms: 'Condiciones de uso'
+  },
+  pt: {
+    crowdfunding: 'Crowdfunding e Pitch IA',
+    legal: 'Aviso legal',
+    privacy: 'Privacidade',
+    terms: 'Termos de uso'
+  }
+};
+
 export function Brand() {
   const { t } = useLanguage();
   return (
@@ -35,6 +62,7 @@ export default function Layout() {
   const location = useLocation();
   const copy = getV4Copy(locale);
   const searchCopy = getPublicSearchCopy(locale);
+  const legalLabels = FOOTER_LEGAL_LABELS[locale] || FOOTER_LEGAL_LABELS.en;
 
   const navItems = [
     { url: '/about', label: copy.nav.company },
@@ -169,6 +197,7 @@ export default function Layout() {
             <Link to="/about">{copy.nav.company}</Link>
             <Link to="/divisions">{copy.nav.activities}</Link>
             <Link to="/projects">{copy.nav.projects}</Link>
+            <Link to="/crowdfunding">{legalLabels.crowdfunding}</Link>
             <Link to="/ecosystems">{copy.nav.ecosystems}</Link>
             <Link to="/partners">{copy.nav.partners}</Link>
             <Link to="/invest">{copy.nav.investors}</Link>
@@ -183,16 +212,30 @@ export default function Layout() {
           <div className="footer-contact">
             <strong>{copy.footerHeadquarters}</strong>
             <span>{HORIZONXPERT_CONTACT.address}</span>
-            <span>RCCM : TG-LFW-01-2025-A10-00914</span>
-            <span>NIF : 1002020014</span>
+            <span>RCCM : {HORIZONXPERT_CONTACT.rccm}</span>
+            <span>NIF : {HORIZONXPERT_CONTACT.nif}</span>
             <a href={`mailto:${HORIZONXPERT_CONTACT.email}`}>{HORIZONXPERT_CONTACT.email}</a>
             <a href={`tel:${HORIZONXPERT_CONTACT.phones[0].tel}`}>{HORIZONXPERT_CONTACT.phones[0].label}</a>
           </div>
         </div>
-        <div className="container footer-bottom">
+        <div
+          className="container footer-bottom"
+          style={{ display: 'flex', flexWrap: 'wrap', gap: 16, justifyContent: 'space-between', alignItems: 'center' }}
+        >
           <span>
             © {new Date().getFullYear()} HORIZONXPERT · {copy.utility}
           </span>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16 }}>
+            <Link to="/mentions-legales" style={{ color: 'inherit', textDecoration: 'none' }}>
+              {legalLabels.legal}
+            </Link>
+            <Link to="/confidentialite" style={{ color: 'inherit', textDecoration: 'none' }}>
+              {legalLabels.privacy}
+            </Link>
+            <Link to="/cgu" style={{ color: 'inherit', textDecoration: 'none' }}>
+              {legalLabels.terms}
+            </Link>
+          </div>
         </div>
       </footer>
       <PortalAppChrome />

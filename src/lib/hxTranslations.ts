@@ -837,7 +837,7 @@ export const uiTranslations: Record<LocaleCode,LocaleUI> = {
     "contactCallAction": "Appeler",
     "contactWhatsappAction": "Écrire sur WhatsApp",
     "contactEmailAction": "Envoyer un e-mail",
-    "formPreviewNotice": "Le formulaire sera transmis après publication sur Netlify. En prévisualisation locale, utilisez les coordonnées indiquées pour nous joindre."
+    "formPreviewNotice": "Le formulaire sera transmis après publication sur Cloudflare Workers. En prévisualisation locale, utilisez les coordonnées indiquées pour nous joindre."
   },
   "en": {
     "skipToContent": "Skip to content",
@@ -969,7 +969,7 @@ export const uiTranslations: Record<LocaleCode,LocaleUI> = {
     "contactCallAction": "Call",
     "contactWhatsappAction": "Message on WhatsApp",
     "contactEmailAction": "Send an email",
-    "formPreviewNotice": "The form will be submitted after deployment to Netlify. In local preview, please use the contact details shown to reach us."
+    "formPreviewNotice": "The form will be submitted after deployment to Cloudflare Workers. In local preview, please use the contact details shown to reach us."
   },
   "es": {
     "skipToContent": "Saltar al contenido",
@@ -1101,7 +1101,7 @@ export const uiTranslations: Record<LocaleCode,LocaleUI> = {
     "contactCallAction": "Llamar",
     "contactWhatsappAction": "Escribir por WhatsApp",
     "contactEmailAction": "Enviar un correo",
-    "formPreviewNotice": "El formulario se enviará después de publicar el sitio en Netlify. Durante la vista previa local, utilice los datos de contacto indicados."
+    "formPreviewNotice": "El formulario se enviará después de publicar el sitio en Cloudflare Workers. Durante la vista previa local, utilice los datos de contacto indicados."
   },
   "pt": {
     "skipToContent": "Ir para o conteúdo",
@@ -1233,7 +1233,7 @@ export const uiTranslations: Record<LocaleCode,LocaleUI> = {
     "contactCallAction": "Ligar",
     "contactWhatsappAction": "Enviar mensagem pelo WhatsApp",
     "contactEmailAction": "Enviar e-mail",
-    "formPreviewNotice": "O formulário será enviado após a publicação no Netlify. Na pré-visualização local, utilize os contactos apresentados."
+    "formPreviewNotice": "O formulário será enviado após a publicação no Cloudflare Workers. Na pré-visualização local, utilize os contactos apresentados."
   },
   "hi": {
     "skipToContent": "मुख्य सामग्री पर जाएँ",
@@ -1365,7 +1365,7 @@ export const uiTranslations: Record<LocaleCode,LocaleUI> = {
     "contactCallAction": "कॉल करें",
     "contactWhatsappAction": "WhatsApp पर संदेश भेजें",
     "contactEmailAction": "ईमेल भेजें",
-    "formPreviewNotice": "Netlify पर वेबसाइट प्रकाशित होने के बाद फ़ॉर्म भेजा जा सकेगा। स्थानीय पूर्वावलोकन में दिए गए संपर्क विवरण का उपयोग करें।"
+    "formPreviewNotice": "Cloudflare Workers पर वेबसाइट प्रकाशित होने के बाद फ़ॉर्म भेजा जा सकेगा। स्थानीय पूर्वावलोकन में दिए गए संपर्क विवरण का उपयोग करें।"
   },
   "ar": {
     "skipToContent": "انتقل إلى المحتوى",
@@ -1497,7 +1497,7 @@ export const uiTranslations: Record<LocaleCode,LocaleUI> = {
     "contactCallAction": "اتصال",
     "contactWhatsappAction": "راسلنا عبر واتساب",
     "contactEmailAction": "إرسال بريد إلكتروني",
-    "formPreviewNotice": "سيتم إرسال النموذج بعد نشر الموقع على Netlify. في المعاينة المحلية، يُرجى استخدام بيانات الاتصال المعروضة."
+    "formPreviewNotice": "سيتم إرسال النموذج بعد نشر الموقع على Cloudflare Workers. في المعاينة المحلية، يُرجى استخدام بيانات الاتصال المعروضة."
   },
   "ja": {
     "skipToContent": "本文へ移動",
@@ -1629,7 +1629,7 @@ export const uiTranslations: Record<LocaleCode,LocaleUI> = {
     "contactCallAction": "電話する",
     "contactWhatsappAction": "WhatsAppで連絡",
     "contactEmailAction": "メールを送信",
-    "formPreviewNotice": "フォームはNetlifyへの公開後に送信できます。ローカルプレビューでは、表示されている連絡先をご利用ください。"
+    "formPreviewNotice": "フォームはCloudflare Workersへの公開後に送信できます。ローカルプレビューでは、表示されている連絡先をご利用ください。"
   },
   "ru": {
     "skipToContent": "Перейти к содержанию",
@@ -1761,7 +1761,7 @@ export const uiTranslations: Record<LocaleCode,LocaleUI> = {
     "contactCallAction": "Позвонить",
     "contactWhatsappAction": "Написать в WhatsApp",
     "contactEmailAction": "Отправить письмо",
-    "formPreviewNotice": "Форма будет отправляться после публикации сайта на Netlify. В локальном просмотре используйте указанные контактные данные."
+    "formPreviewNotice": "Форма будет отправляться после публикации сайта на Cloudflare Workers. В локальном просмотре используйте указанные контактные данные."
   },
   "he": {
     "skipToContent": "דלג לתוכן",
@@ -1893,7 +1893,7 @@ export const uiTranslations: Record<LocaleCode,LocaleUI> = {
     "contactCallAction": "להתקשר",
     "contactWhatsappAction": "שליחת הודעה ב-WhatsApp",
     "contactEmailAction": "שליחת דוא״ל",
-    "formPreviewNotice": "הטופס יישלח לאחר פרסום האתר ב-Netlify. בתצוגה מקומית, השתמשו בפרטי הקשר המופיעים בעמוד."
+    "formPreviewNotice": "הטופס יישלח לאחר פרסום האתר ב-Cloudflare Workers. בתצוגה מקומית, השתמשו בפרטי הקשר המופיעים בעמוד."
   },
   "zh": {
     "skipToContent": "跳转至正文",
@@ -2025,7 +2025,7 @@ export const uiTranslations: Record<LocaleCode,LocaleUI> = {
     "contactCallAction": "拨打电话",
     "contactWhatsappAction": "通过 WhatsApp 联系",
     "contactEmailAction": "发送电子邮件",
-    "formPreviewNotice": "网站部署到 Netlify 后即可提交表单。本地预览时，请使用页面上显示的联系方式。"
+    "formPreviewNotice": "网站部署到 Cloudflare Workers 后即可提交表单。本地预览时，请使用页面上显示的联系方式。"
   }
 };
 

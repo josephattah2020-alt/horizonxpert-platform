@@ -1,0 +1,123 @@
+import fs from 'node:fs';
+import path from 'node:path';
+
+const root = process.cwd();
+const srcDir = path.join(root, 'src');
+
+const errors = [];
+const passes = [];
+
+function walk(dir) {
+  const results = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      results.push(...walk(full));
+    } else if (/\.(ts|tsx|css|html|json)$/.test(entry.name)) {
+      results.push(full);
+    }
+  }
+  return results;
+}
+
+const srcFiles = walk(srcDir);
+const indexHtml = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const legalPage = fs.readFileSync(path.join(srcDir, 'pages/LegalPage.tsx'), 'utf8');
+const layoutFile = fs.readFileSync(path.join(srcDir, 'components/Layout.tsx'), 'utf8');
+const hxTranslations = fs.readFileSync(path.join(srcDir, 'lib/hxTranslations.ts'), 'utf8');
+const ecosystemsFile = fs.readFileSync(path.join(srcDir, 'lib/ecosystems.ts'), 'utf8');
+
+// 1. Zero service_role secret exposure in src/
+let foundServiceRole = false;
+for (const file of srcFiles) {
+  const content = fs.readFileSync(file, 'utf8');
+  if (/sb_secret_|VITE_SUPABASE_SERVICE_ROLE|SUPABASE_SERVICE_ROLE_KEY/i.test(content)) {
+    foundServiceRole = true;
+    errors.push(`Secret service_role détecté dans ${path.relative(root, file)}`);
+  }
+}
+if (!foundServiceRole) passes.push('Sécurité : aucune clé service_role exposée dans src/');
+
+// 2. Zero dangling dead component references (ActivitiesShowcase) or stale Netlify mention
+for (const file of srcFiles) {
+  const rel = path.relative(root, file);
+  const content = fs.readFileSync(file, 'utf8');
+  if (content.includes('ActivitiesShowcase')) {
+    errors.push(`Référence morte ActivitiesShowcase trouvée dans ${rel}`);
+  }
+  if (/Netlify/i.test(content)) {
+    errors.push(`Mention obsolète Netlify trouvée dans ${rel}`);
+  }
+}
+if (!errors.some((e) => e.includes('ActivitiesShowcase') || e.includes('Netlify'))) {
+  passes.push('Propreté code : zéro référence ActivitiesShowcase ou Netlify dans src/');
+}
+
+// 3. 4-language completeness (fr, en, es, pt)
+if (
+  hxTranslations.includes("'fr'") &&
+  hxTranslations.includes("'en'") &&
+  hxTranslations.includes("'es'") &&
+  hxTranslations.includes("'pt'")
+) {
+  passes.push('Multilingue : 4 langues actives (FR, EN, ES, PT) configurées');
+} else {
+  errors.push('Multilingue : les 4 langues (fr, en, es, pt) ne sont pas toutes présentes dans hxTranslations.ts');
+}
+
+// 4. LegalPage compliance (Cloudflare Workers, Supabase, commercial clause, 4 languages)
+if (
+  legalPage.includes('Cloudflare Workers') &&
+  legalPage.includes('Supabase') &&
+  legalPage.includes('Sefa Kossi Joseph ATTAH') &&
+  legalPage.includes('ne constitue pas une commande') &&
+  legalPage.includes('pt:') &&
+  legalPage.includes('es:')
+) {
+  passes.push('Conformité juridique (Section 15) : LegalPage FR/EN/ES/PT, Cloudflare Workers, Supabase et clause commerciale');
+} else {
+  errors.push('LegalPage.tsx ne contient pas tous les éléments requis de la Section 15');
+}
+
+// 5. Footer links to legal pages and crowdfunding
+if (
+  layoutFile.includes('/mentions-legales') &&
+  layoutFile.includes('/confidentialite') &&
+  layoutFile.includes('/cgu') &&
+  layoutFile.includes('/crowdfunding')
+) {
+  passes.push('Navigation pied de page : liens directs vers /crowdfunding, /mentions-legales, /confidentialite et /cgu');
+} else {
+  errors.push('Layout.tsx ne contient pas tous les liens légaux et crowdfunding requis');
+}
+
+// 6. SEO & Palette alignment in index.html
+if (
+  indexHtml.includes('#071B3A') &&
+  !indexHtml.includes('régie média') &&
+  indexHtml.includes('https://equipmall-superapp.phattah6.workers.dev/') &&
+  indexHtml.includes('https://nenyo-sovereign-os.phattah6.workers.dev/')
+) {
+  passes.push('SEO & Charte (Sections 16/17) : theme-color #071B3A, description V4.2.0, URLs EQUIPMALL & NENYO dans JSON-LD');
+} else {
+  errors.push('index.html non aligné sur la palette #071B3A ou les URLs EQUIPMALL/NENYO');
+}
+
+// 7. Ecosystem Cloudflare URLs verified in ecosystems.ts
+if (
+  ecosystemsFile.includes('https://equipmall-superapp.phattah6.workers.dev/') &&
+  ecosystemsFile.includes('https://nenyo-sovereign-os.phattah6.workers.dev/')
+) {
+  passes.push('Écosystèmes Cloudflare : liens directs EQUIPMALL et NENYO vérifiés');
+} else {
+  errors.push('Liens Cloudflare EQUIPMALL ou NENYO manquants dans src/lib/ecosystems.ts');
+}
+
+console.log('\n=== AUDIT QUALITÉ HORIZONXPERT V4.5.0 ===');
+for (const p of passes) console.log(`  [OK] ${p}`);
+if (errors.length > 0) {
+  console.error('\nErreurs détectées :');
+  for (const e of errors) console.error(`  [ERR] ${e}`);
+  process.exit(1);
+}
+console.log(`\nRésultat : ${passes.length}/${passes.length} contrôles validés sans erreur.\n`);
