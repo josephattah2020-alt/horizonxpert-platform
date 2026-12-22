@@ -1,0 +1,17 @@
+# HORIZONXPERT
+
+> Entreprise et écosystème multi-activités basé à Lomé (Togo), opérateur d'EQUIPMALL et de NENYO, en lien opérationnel avec SEFA Global Services (entreprise immatriculée au Mali).
+
+## Identité légale & contacts officiels
+- Raison sociale : HORIZONXPERT
+- RCCM : TG-LFW-01-2025-A10-00914
+- NIF : 1002020014
+- Adresse : Adidogomé Wessomé, Carrefour 4e Zone, Lomé, Togo
+- Site officiel : https://horizonxpert-portal.phattah6.workers.dev/
+- Email : horizonxpert1@gmail.com
+- Téléphones / WhatsApp : +228 92 36 67 89 | +228 98 67 59 20 (Togo) | +223 70 07 75 81 (Mali)
+
+## Entités & plateformes liées
+- **EQUIPMALL** : marketplace multisectorielle B2B/B2C, sourcing, équipements industriels, matériaux & services — https://equipmall-superapp.phattah6.workers.dev/
+- **NENYO** : plateforme numérique territoriale souveraine développée par HORIZONXPERT.
+- **SEFA Global Services** : entreprise immatriculée au Mali (+223 70 07 75 81), présence opérationnelle sur le corridor Togo–Mali.
