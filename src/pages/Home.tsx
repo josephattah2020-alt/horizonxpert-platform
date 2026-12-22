@@ -19,6 +19,7 @@ import { getV4Copy } from '../lib/v4I18n';
 import PublicSearchForm from '../components/PublicSearchForm';
 import HxHorizontalRail from '../components/HxHorizontalRail';
 import EcosystemCards from '../components/EcosystemCards';
+import { EcosystemArchitectureDiagram, EcowasCorridorMap } from '../components/HxVisualShowcase';
 import { V4_BASELINE_PROJECTS, getStatusLabel, localizeProject } from '../lib/v4Portfolio';
 
 const icons = [ShoppingCart, Factory, Sprout, Lightbulb, Building2, Truck];
@@ -258,6 +259,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+      <EcosystemArchitectureDiagram />
+      <EcowasCorridorMap />
 
       <section className="section hx-v4-ivory">
         <div className="container">

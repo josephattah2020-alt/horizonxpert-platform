@@ -6,6 +6,7 @@ import { useLanguage } from '../lib/Language';
 import { divisions } from '../lib/content';
 import { getV4Copy, pick4 } from '../lib/v4I18n';
 import EcosystemCards from '../components/EcosystemCards';
+import { EcosystemArchitectureDiagram } from '../components/HxVisualShowcase';
 import '../ecosystem-directory.css';
 
 const poleIcons = [ShoppingCart, Factory, Sprout, Lightbulb, Globe2, Truck];
@@ -181,6 +182,7 @@ export default function EcosystemHubPage() {
           <EcosystemCards />
         </div>
       </section>
+      <EcosystemArchitectureDiagram />
 
       <section className="hx-ecosystem-hub-section hx-ecosystem-poles-section">
         <div className="container">

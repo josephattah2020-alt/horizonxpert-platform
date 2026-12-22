@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="800" height="360">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#071B3A"/>
+      <stop offset="100%" stop-color="#087A5B"/>
+    </linearGradient>
+    <pattern id="g" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="360" fill="url(#bg)"/>
+  <rect width="800" height="360" fill="url(#g)"/>
+  <circle cx="670" cy="70" r="140" fill="#C8943E" fill-opacity="0.12"/>
+  <circle cx="120" cy="310" r="110" fill="#087A5B" fill-opacity="0.18"/>
+  <path d="M90 250 L240 200 L390 175 L540 135 L710 100" fill="none" stroke="#C8943E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+  <rect x="44" y="42" width="290" height="28" rx="14" fill="rgba(255,255,255,0.12)" stroke="#C8943E" stroke-opacity="0.6"/>
+  <text x="62" y="61" fill="#C8943E" font-family="Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2">ÉCOSYSTÈME LIVE · EQUIPMALL</text>
+  <text x="44" y="138" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="30" font-weight="800">HORIZONXPERT</text>
+  <text x="44" y="175" fill="#E2E8F0" font-family="Arial, sans-serif" font-size="18" font-weight="600">Marketplace B2B Équipements & Logistique</text>
+  <rect x="44" y="294" width="160" height="4" rx="2" fill="#C8943E"/>
+  <text x="44" y="324" fill="#CBD5E1" font-family="Arial, sans-serif" font-size="12.5" font-weight="600">Lomé, Togo · CEDEAO · Afrique de l’Ouest</text>
+</svg>

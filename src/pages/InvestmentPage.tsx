@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { useLanguage } from '../lib/Language';
 import HxHorizontalRail from '../components/HxHorizontalRail';
+import { InvestorInstrumentsMatrix } from '../components/HxVisualShowcase';
 import { HORIZONXPERT_CONTACT } from '../lib/contact';
 import {
   V4_DATAROOM_DOCUMENTS,
@@ -162,6 +163,7 @@ export default function InvestmentPage() {
               );
             })}
           </HxHorizontalRail></div>
+          <InvestorInstrumentsMatrix selectedInstrument={selectedInstrument} onSelect={setSelectedInstrument} />
           {/* Avertissement réglementaire obligatoire (Page 11) */}
           <div className="hx-v4-card" style={{ background: '#F7F5EF', borderLeft: '4px solid #C8943E', marginBottom: 42 }}>
             <p style={{ margin: 0, fontSize: 13.5, color: '#34445A' }}>

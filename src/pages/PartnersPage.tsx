@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Building2, CheckCircle2, Globe2, Handshake, ShieldCheck, Users } from 'lucide-react';
 import { useLanguage } from '../lib/Language';
+import { EcowasCorridorMap } from '../components/HxVisualShowcase';
 import { supabase } from '../lib/supabase';
 
 const COPY: Record<
@@ -241,6 +242,7 @@ export default function PartnersPage() {
           </div>
         </div>
       </section>
+      <EcowasCorridorMap />
     </div>
   );
 }

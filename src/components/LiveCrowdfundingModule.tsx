@@ -522,6 +522,19 @@ export default function LiveCrowdfundingModule({
             )}
           </div>
 
+          {/* Jauge visuelle segmentée : Confirmé (vert) + Promesses en attente (or) + Reste à mobiliser */}
+          <div style={{ background: '#FFFFFF', border: '1px solid #E4E8ED', borderRadius: 12, padding: '12px 14px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8, fontSize: 12, fontWeight: 700, marginBottom: 8 }}>
+              <span style={{ color: '#087A5B' }}>● {ui.confirmed}: {confirmedPct}%</span>
+              <span style={{ color: '#C8943E' }}>● {ui.pledged}: {active.goalXof > 0 ? Math.min(100, Math.round((active.pledgedXof / active.goalXof) * 100)) : 0}%</span>
+              <span style={{ color: '#536578' }}>{fr ? 'Reste' : 'Remaining'}: {Math.max(0, active.goalXof - netMobilized).toLocaleString('fr-FR')} FCFA</span>
+            </div>
+            <div style={{ height: 12, background: '#EDF1F5', borderRadius: 999, overflow: 'hidden', display: 'flex' }}>
+              <div style={{ width: `${confirmedPct}%`, background: '#087A5B', height: '100%', transition: 'width .35s ease' }} />
+              <div style={{ width: `${Math.min(100 - confirmedPct, active.goalXof > 0 ? Math.round((active.pledgedXof / active.goalXof) * 100) : 0)}%`, background: '#C8943E', height: '100%', transition: 'width .35s ease' }} />
+            </div>
+          </div>
+
           {/* 6 compteurs comptables stricts */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: 10 }}>
             {[

@@ -25,6 +25,7 @@ import {
   type V4ProjectStatus,
 } from '../lib/v4Portfolio';
 import LiveCrowdfundingModule from '../components/LiveCrowdfundingModule';
+import { ProjectLifecycleDiagram, PortfolioMaturityChart } from '../components/HxVisualShowcase';
 import AiProjectPitchStudio, { type PitchSeed } from '../components/AiProjectPitchStudio';
 
 export default function ProjectsPage() {
@@ -206,6 +207,13 @@ export default function ProjectsPage() {
             <Sparkles size={14} style={{ marginRight: 6, verticalAlign: 'middle' }} />
             {ui.tabAi}
           </button>
+        </div>
+      </section>
+
+      <section className="section" style={{ padding: '24px 0 0' }}>
+        <div className="container">
+          <ProjectLifecycleDiagram />
+          <PortfolioMaturityChart projects={projects} />
         </div>
       </section>
 
