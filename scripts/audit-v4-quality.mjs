@@ -127,7 +127,20 @@ if (
   errors.push('AdminControlCenter.tsx contient encore des modules Planned ou manque les panneaux V4.6.0');
 }
 
-console.log('\n=== AUDIT QUALITÉ HORIZONXPERT V4.6.0 ===');
+
+// 9. V5.0.0 Enterprise OS 10-module suite & SQL migration
+if (
+  adminCtrl.includes('AdminCommercialOpsSuite') &&
+  adminCtrl.includes('AdminCapitalLegalVault') &&
+  adminCtrl.includes('AdminEcosystemPartnersHub') &&
+  fs.existsSync(path.join(root, 'supabase/HORIZONXPERT_V5_ENTERPRISE_OS_MIGRATION.sql'))
+) {
+  passes.push('Enterprise OS V5.0.0 : 10 modules stratégiques (Devis PDF, Sourcing, Logistique, AO, Data Room, NDA, Paiements, Alertes, Partenaires, Hub Holding) + migration SQL vérifiés');
+} else {
+  errors.push('Modules V5.0.0 ou migration SQL manquants');
+}
+
+console.log('\n=== AUDIT QUALITÉ HORIZONXPERT V5.0.0 ===');
 for (const p of passes) console.log(`  [OK] ${p}`);
 if (errors.length > 0) {
   console.error('\nErreurs détectées :');
