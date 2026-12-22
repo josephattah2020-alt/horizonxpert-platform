@@ -15,6 +15,7 @@ import {
   Wrench,
 } from 'lucide-react';
 import { useLanguage } from '../lib/Language';
+import HxHorizontalRail from '../components/HxHorizontalRail';
 import { HORIZONXPERT_CONTACT } from '../lib/contact';
 import {
   V4_DATAROOM_DOCUMENTS,
@@ -136,7 +137,7 @@ export default function InvestmentPage() {
             </div>
           </div>
 
-          <div className="hx-v4-instrument-grid" style={{ marginBottom: 20 }}>
+          <div style={{ marginBottom: 20 }}><HxHorizontalRail itemCount={V4_INVESTOR_INSTRUMENTS.length} cardMinWidth={270}>
             {V4_INVESTOR_INSTRUMENTS.map((inst) => {
               const Icon = instrumentIcons[inst.code];
               const active = selectedInstrument === inst.code;
@@ -160,8 +161,7 @@ export default function InvestmentPage() {
                 </button>
               );
             })}
-          </div>
-
+          </HxHorizontalRail></div>
           {/* Avertissement réglementaire obligatoire (Page 11) */}
           <div className="hx-v4-card" style={{ background: '#F7F5EF', borderLeft: '4px solid #C8943E', marginBottom: 42 }}>
             <p style={{ margin: 0, fontSize: 13.5, color: '#34445A' }}>
@@ -188,7 +188,7 @@ export default function InvestmentPage() {
             </div>
           </div>
 
-          <div className="hx-v4-grid" style={{ marginBottom: 42 }}>
+          <div style={{ marginBottom: 42 }}><HxHorizontalRail itemCount={V4_DATAROOM_DOCUMENTS.length} cardMinWidth={285}>
             {V4_DATAROOM_DOCUMENTS.map((doc) => {
               const checked = selectedDocs.includes(doc.slug);
               const isNda = doc.accessLevel === 'nda_required';
@@ -226,7 +226,7 @@ export default function InvestmentPage() {
                 </article>
               );
             })}
-          </div>
+          </HxHorizontalRail></div>
 
           {/* Formulaire exact Page 11 */}
           <div id="dataroom-request" className="hx-v4-form-panel">

@@ -363,6 +363,9 @@ body {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
 }
 
 .hx-rail-controls {
@@ -423,29 +426,39 @@ body {
 
 .hx-rail-viewport {
   position: relative;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
 }
 
 .hx-rail-track {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(var(--hx-rail-card-w, 285px), 84%);
-  gap: 16px;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 14px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   overflow-x: auto;
-  scroll-snap-type: x mandatory;
+  overflow-y: hidden;
+  scroll-snap-type: x proximity;
   scroll-padding-left: 4px;
-  padding: 4px 28px 12px 2px;
+  padding: 4px 24px 12px 2px;
   -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
+  overscroll-behavior-x: contain;
   scrollbar-width: thin;
   scrollbar-color: var(--hx-border) transparent;
 }
 
 .hx-rail-track > * {
+  flex: 0 0 min(82vw, var(--hx-rail-card-w, 310px));
+  min-width: 0;
   scroll-snap-align: start;
 }
 
 @media (min-width: 760px) {
-  .hx-rail-track {
-    grid-auto-columns: minmax(var(--hx-rail-card-w, 300px), 340px);
+  .hx-rail-track > * {
+    flex: 0 0 var(--hx-rail-card-w, 320px);
   }
 }
 

@@ -400,7 +400,7 @@ export default function LiveCrowdfundingModule({
   }
 
   return (
-    <div style={{ display: 'grid', gap: 26 }}>
+    <div style={{ display: 'grid', gap: 24, width: '100%', maxWidth: '100%', minWidth: 0 }}>
       <HxHorizontalRail itemCount={campaigns.length}>
         {campaigns.map((camp) => {
           const net = Math.max(0, camp.collectedConfirmedXof - camp.refundedXof);
@@ -417,7 +417,7 @@ export default function LiveCrowdfundingModule({
                 overflow: 'hidden',
                 border: isSel ? '2px solid #087A5B' : '1px solid #E4E8ED',
                 boxShadow: isSel ? '0 14px 32px rgba(7,27,58,.12)' : '0 4px 12px rgba(7,27,58,.05)',
-                minWidth: 290,
+                width: '100%',
                 display: 'grid',
               }}
             >
@@ -457,15 +457,19 @@ export default function LiveCrowdfundingModule({
       <div
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(310px, 1fr))',
-          gap: 24,
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
+          gap: 20,
           background: '#fff',
           border: '1px solid #E4E8ED',
-          borderRadius: 22,
-          padding: 24,
+          borderRadius: 20,
+          padding: 'clamp(14px, 3vw, 24px)',
+          width: '100%',
+          maxWidth: '100%',
+          minWidth: 0,
+          boxSizing: 'border-box',
         }}
       >
-        <div style={{ display: 'grid', gap: 16, alignContent: 'start' }}>
+        <div style={{ display: 'grid', gap: 16, alignContent: 'start', minWidth: 0 }}>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
             <span style={{ background: active.isTemplatePreset ? '#fef3c7' : '#d1fae5', color: '#071B3A', padding: '4px 10px', borderRadius: 999, fontSize: 11.5, fontWeight: 800 }}>
               {active.tag}
@@ -489,7 +493,7 @@ export default function LiveCrowdfundingModule({
                 value={customVideoUrl}
                 onChange={(e) => setCustomVideoUrl(e.target.value)}
                 placeholder={fr ? 'Coller lien YouTube / Vimeo / MP4…' : 'Paste YouTube / Vimeo / MP4 URL…'}
-                style={{ padding: '5px 10px', borderRadius: 8, border: 0, fontSize: 12, minWidth: 210, color: '#071B3A' }}
+                style={{ padding: '7px 10px', borderRadius: 8, border: 0, fontSize: 12.5, width: '100%', maxWidth: '100%', minWidth: 0, boxSizing: 'border-box', color: '#071B3A' }}
               />
             </div>
             {embedVideo ? (
@@ -519,7 +523,7 @@ export default function LiveCrowdfundingModule({
           </div>
 
           {/* 6 compteurs comptables stricts */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 10 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: 10 }}>
             {[
               { label: ui.goal, val: active.goalXof, color: '#071B3A' },
               { label: ui.preset, val: active.presetAmountXof, color: '#64748b' },
@@ -565,7 +569,7 @@ export default function LiveCrowdfundingModule({
         </div>
 
         {/* Formulaire d'engagement honnête + 8 types de financement */}
-        <form onSubmit={handlePledge} style={{ background: '#F7F5EF', border: '1px solid #E4E8ED', borderRadius: 18, padding: 20, display: 'grid', gap: 12, alignContent: 'start' }}>
+        <form onSubmit={handlePledge} style={{ background: '#F7F5EF', border: '1px solid #E4E8ED', borderRadius: 18, padding: 'clamp(14px, 3vw, 20px)', display: 'grid', gap: 12, alignContent: 'start', minWidth: 0, boxSizing: 'border-box' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <h3 style={{ color: '#071B3A', margin: 0, display: 'inline-flex', alignItems: 'center', gap: 8 }}>
               <HeartHandshake size={18} color="#087A5B" /> {ui.supportTitle}
