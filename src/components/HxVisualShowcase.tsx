@@ -1,267 +1,342 @@
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Compass, Globe2, Layers3, ShieldCheck } from 'lucide-react';
+import {
+  ArrowUpRight,
+  Building2,
+  Compass,
+  ExternalLink,
+  FolderKanban,
+  Globe2,
+  HandCoins,
+  Handshake,
+  Layers3,
+  MapPin,
+  ShieldCheck,
+  Sparkles,
+} from 'lucide-react';
 import { useLanguage } from '../lib/Language';
 import { pick4 } from '../lib/v4I18n';
 import { ECOSYSTEM_URLS } from '../lib/ecosystems';
+import { imageUrl } from '../lib/content';
 import type { V4FinancingInstrument, V4ProjectItem } from '../lib/v4Portfolio';
 
 /* ============================================================================
- * 1. SCHÉMA D'ARCHITECTURE DE L'ÉCOSYSTÈME HORIZONXPERT (SVG INTERACTIF)
+ * 1. VITRINE PHOTO D'ARCHITECTURE DE L'ÉCOSYSTÈME HORIZONXPERT
  * ==========================================================================*/
 export function EcosystemArchitectureDiagram() {
   const { locale } = useLanguage();
   const t = pick4(locale, {
     fr: {
-      eyebrow: 'ARCHITECTURE INSTITUTIONNELLE & TECHNOLOGIQUE',
-      title: 'Un écosystème intégré : holding multisectorielle, plateformes souveraines et hubs projets.',
-      subtitle: 'Cliquez sur un nœud du schéma pour accéder directement au hub ou à la plateforme correspondante.',
-      centerSub: 'LOMÉ, TOGO · RCCM & NIF',
-      topLeftTitle: 'EQUIPMALL',
-      topLeftSub: 'Marketplace B2B & Logistique',
-      topRightTitle: 'NENYO',
-      topRightSub: 'OS Territorial Souverain',
-      midLeftTitle: 'Project Hub',
-      midLeftSub: 'Portefeuille & 9 statuts',
-      midRightTitle: 'Funding Hub',
-      midRightSub: 'Crowdfunding & Pitch IA',
-      botLeftTitle: '6 Divisions Métiers',
-      botLeftSub: 'Commerce, Sourcing, BTP, Agro',
-      botMidTitle: 'Investor & Partner Hub',
-      botMidSub: 'Data Room, NDA & CEDEAO',
-      botRightTitle: 'Enterprise OS Admin',
-      botRightSub: 'CRM, BI, Monitoring & Audit',
+      eyebrow: 'ARCHITECTURE INSTITUTIONNELLE & PLATEFORMES',
+      title: 'Un groupe multisectoriel structuré autour de plateformes vivantes et de hubs opérationnels.',
+      subtitle: 'Chaque entité combine ancrage terrain en Afrique de l’Ouest, gouvernance rigoureuse et outils numériques dédiés.',
+      holdingTag: 'SIÈGE & GOUVERNANCE · LOMÉ, TOGO',
+      holdingDesc: 'Coordination stratégique, conformité RCCM/NIF, sourcing international, structuration de projets et relations investisseurs.',
+      liveBadge: 'EN LIGNE',
+      eqmDesc: 'Marketplace B2B & logistique dédiée aux équipements industriels, BTP, solaire et pièces techniques.',
+      nenyoDesc: 'Système d’exploitation territorial souverain pour la gouvernance, les services et les écosystèmes locaux.',
+      hubs: [
+        { to: '/projects', title: 'Project Hub', desc: 'Portefeuille structuré selon 9 niveaux de maturité réels', img: 'photo-1580901368919-7738efb0f87e', icon: FolderKanban },
+        { to: '/crowdfunding', title: 'Funding Hub', desc: 'Campagnes live, vidéos pitch & 6 compteurs vérifiés', img: 'photo-1504917595217-d4dc5ebe6122', icon: HandCoins },
+        { to: '/invest', title: 'Investor & Data Room', desc: '5 instruments de structuration & accès sécurisé sous NDA', img: 'photo-1460925895917-afdab827c52f', icon: Building2 },
+        { to: '/partners', title: 'Réseau Partenaires', desc: 'Co-déploiement CEDEAO, fournisseurs, ONG & institutions', img: 'photo-1521737711867-e3b97375f902', icon: Handshake },
+      ],
     },
     en: {
-      eyebrow: 'INSTITUTIONAL & TECHNOLOGICAL ARCHITECTURE',
-      title: 'An integrated ecosystem: multisector holding, sovereign platforms and project hubs.',
-      subtitle: 'Select any node in the diagram to jump directly to the corresponding hub or live platform.',
-      centerSub: 'LOMÉ, TOGO · REGISTERED',
-      topLeftTitle: 'EQUIPMALL',
-      topLeftSub: 'B2B Marketplace & Logistics',
-      topRightTitle: 'NENYO',
-      topRightSub: 'Sovereign Territorial OS',
-      midLeftTitle: 'Project Hub',
-      midLeftSub: 'Portfolio & 9 stages',
-      midRightTitle: 'Funding Hub',
-      midRightSub: 'Crowdfunding & AI Pitch',
-      botLeftTitle: '6 Business Divisions',
-      botLeftSub: 'Trade, Sourcing, Industrial, Agro',
-      botMidTitle: 'Investor & Partner Hub',
-      botMidSub: 'Data Room, NDA & ECOWAS',
-      botRightTitle: 'Enterprise OS Admin',
-      botRightSub: 'CRM, BI, Monitoring & Audit',
+      eyebrow: 'INSTITUTIONAL ARCHITECTURE & PLATFORMS',
+      title: 'A multisector group structured around live platforms and operational hubs.',
+      subtitle: 'Each entity combines West African field execution, disciplined governance and dedicated digital infrastructure.',
+      holdingTag: 'HEADQUARTERS & GOVERNANCE · LOMÉ, TOGO',
+      holdingDesc: 'Strategic coordination, registered compliance, international sourcing, project structuring and investor relations.',
+      liveBadge: 'LIVE',
+      eqmDesc: 'B2B marketplace & logistics dedicated to industrial machinery, construction, solar and technical equipment.',
+      nenyoDesc: 'Sovereign territorial operating system for local governance, civic services and regional ecosystems.',
+      hubs: [
+        { to: '/projects', title: 'Project Hub', desc: 'Portfolio classified across 9 real maturity stages', img: 'photo-1580901368919-7738efb0f87e', icon: FolderKanban },
+        { to: '/crowdfunding', title: 'Funding Hub', desc: 'Live campaigns, pitch videos & 6 verified counters', img: 'photo-1504917595217-d4dc5ebe6122', icon: HandCoins },
+        { to: '/invest', title: 'Investor & Data Room', desc: '5 structuring instruments & NDA-controlled access', img: 'photo-1460925895917-afdab827c52f', icon: Building2 },
+        { to: '/partners', title: 'Partner Network', desc: 'ECOWAS co-deployment, suppliers, NGOs & institutions', img: 'photo-1521737711867-e3b97375f902', icon: Handshake },
+      ],
     },
     es: {
-      eyebrow: 'ARQUITECTURA INSTITUCIONAL Y TECNOLÓGICA',
-      title: 'Un ecosistema integrado: holding multisectorial, plataformas soberanas y hubs de proyectos.',
-      subtitle: 'Haga clic en cualquier nodo del esquema para abrir el hub o plataforma correspondiente.',
-      centerSub: 'LOMÉ, TOGO · REGISTRADA',
-      topLeftTitle: 'EQUIPMALL',
-      topLeftSub: 'Marketplace B2B y Logística',
-      topRightTitle: 'NENYO',
-      topRightSub: 'OS Territorial Soberano',
-      midLeftTitle: 'Project Hub',
-      midLeftSub: 'Cartera y 9 estados',
-      midRightTitle: 'Funding Hub',
-      midRightSub: 'Crowdfunding y Pitch IA',
-      botLeftTitle: '6 Divisiones',
-      botLeftSub: 'Comercio, Sourcing, BTP, Agro',
-      botMidTitle: 'Investor & Partner Hub',
-      botMidSub: 'Data Room, NDA y CEDEAO',
-      botRightTitle: 'Enterprise OS Admin',
-      botRightSub: 'CRM, BI, Seguimiento y Auditoría',
+      eyebrow: 'ARQUITECTURA INSTITUCIONAL Y PLATAFORMAS',
+      title: 'Un grupo multisectorial estructurado en torno a plataformas activas y hubs operativos.',
+      subtitle: 'Cada entidad combina ejecución sobre el terreno en África Occidental, gobernanza y herramientas digitales.',
+      holdingTag: 'SEDE Y GOBERNANZA · LOMÉ, TOGO',
+      holdingDesc: 'Coordinación estratégica, cumplimiento legal, sourcing internacional, estructuración de proyectos y relación con inversores.',
+      liveBadge: 'ACTIVO',
+      eqmDesc: 'Marketplace B2B y logística para maquinaria industrial, construcción, energía solar y equipos técnicos.',
+      nenyoDesc: 'Sistema operativo territorial soberano para gobernanza, servicios locales y ecosistemas regionales.',
+      hubs: [
+        { to: '/projects', title: 'Project Hub', desc: 'Cartera clasificada según 9 niveles reales de madurez', img: 'photo-1580901368919-7738efb0f87e', icon: FolderKanban },
+        { to: '/crowdfunding', title: 'Funding Hub', desc: 'Campañas en vivo, videos pitch y 6 contadores auditables', img: 'photo-1504917595217-d4dc5ebe6122', icon: HandCoins },
+        { to: '/invest', title: 'Investor & Data Room', desc: '5 instrumentos de estructuración y acceso bajo NDA', img: 'photo-1460925895917-afdab827c52f', icon: Building2 },
+        { to: '/partners', title: 'Red de Socios', desc: 'Despliegue CEDEAO, proveedores, ONG e instituciones', img: 'photo-1521737711867-e3b97375f902', icon: Handshake },
+      ],
     },
     pt: {
-      eyebrow: 'ARQUITETURA INSTITUCIONAL E TECNOLÓGICA',
-      title: 'Um ecossistema integrado: holding multissetorial, plataformas soberanas e hubs de projetos.',
-      subtitle: 'Clique em qualquer nó do esquema para aceder diretamente ao hub ou plataforma correspondente.',
-      centerSub: 'LOMÉ, TOGO · REGISTADA',
-      topLeftTitle: 'EQUIPMALL',
-      topLeftSub: 'Marketplace B2B e Logística',
-      topRightTitle: 'NENYO',
-      topRightSub: 'OS Territorial Soberano',
-      midLeftTitle: 'Project Hub',
-      midLeftSub: 'Portfólio e 9 estados',
-      midRightTitle: 'Funding Hub',
-      midRightSub: 'Crowdfunding e Pitch IA',
-      botLeftTitle: '6 Divisões',
-      botLeftSub: 'Comércio, Sourcing, BTP, Agro',
-      botMidTitle: 'Investor & Partner Hub',
-      botMidSub: 'Data Room, NDA e CEDEAO',
-      botRightTitle: 'Enterprise OS Admin',
-      botRightSub: 'CRM, BI, Monitorização e Auditoria',
+      eyebrow: 'ARQUITETURA INSTITUCIONAL E PLATAFORMAS',
+      title: 'Um grupo multissetorial estruturado em torno de plataformas ativas e hubs operacionais.',
+      subtitle: 'Cada entidade combina execução no terreno na África Ocidental, governação rigorosa e infraestrutura digital.',
+      holdingTag: 'SEDE E GOVERNAÇÃO · LOMÉ, TOGO',
+      holdingDesc: 'Coordenação estratégica, conformidade legal, sourcing internacional, estruturação de projetos e investidores.',
+      liveBadge: 'ATIVO',
+      eqmDesc: 'Marketplace B2B e logística dedicada a máquinas industriais, construção, energia solar e equipamentos.',
+      nenyoDesc: 'Sistema operativo territorial soberano para governação, serviços locais e ecossistemas regionais.',
+      hubs: [
+        { to: '/projects', title: 'Project Hub', desc: 'Portfólio classificado em 9 níveis reais de maturidade', img: 'photo-1580901368919-7738efb0f87e', icon: FolderKanban },
+        { to: '/crowdfunding', title: 'Funding Hub', desc: 'Campanhas ao vivo, vídeos pitch e 6 contadores', img: 'photo-1504917595217-d4dc5ebe6122', icon: HandCoins },
+        { to: '/invest', title: 'Investor & Data Room', desc: '5 instrumentos de estruturação e acesso sob NDA', img: 'photo-1460925895917-afdab827c52f', icon: Building2 },
+        { to: '/partners', title: 'Rede de Parceiros', desc: 'Co-implantação CEDEAO, fornecedores, ONG e instituições', img: 'photo-1521737711867-e3b97375f902', icon: Handshake },
+      ],
     },
   });
 
   return (
     <section className="section" style={{ background: '#F7F5EF', padding: '56px 0' }}>
       <div className="container">
-        <div style={{ marginBottom: 22, maxWidth: 820 }}>
+        <div style={{ marginBottom: 26, maxWidth: 820 }}>
           <span className="eyebrow" style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
             <span className="hx-gold-line" />
             {t.eyebrow}
           </span>
-          <h2 style={{ margin: '8px 0 8px', color: '#071B3A', fontSize: 'clamp(1.35rem, 2.5vw, 1.95rem)' }}>
+          <h2 style={{ margin: '8px 0 8px', color: '#071B3A', fontSize: 'clamp(1.4rem, 2.5vw, 2rem)' }}>
             {t.title}
           </h2>
-          <p style={{ margin: 0, color: '#34445A', fontSize: 14.5 }}>{t.subtitle}</p>
+          <p style={{ margin: 0, color: '#34445A', fontSize: 15, lineHeight: 1.6 }}>{t.subtitle}</p>
         </div>
 
+        {/* Niveau 1 : Bannière Holding photo + Plateformes Souveraines Live */}
         <div
           style={{
-            background: 'linear-gradient(145deg, #071B3A 0%, #0D2750 60%, #0A2E38 100%)',
-            borderRadius: 20,
-            padding: '22px 16px',
-            border: '1px solid rgba(200,148,62,0.35)',
-            boxShadow: '0 20px 48px rgba(7,27,58,0.16)',
-            overflowX: 'auto',
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))',
+            gap: 18,
+            marginBottom: 20,
           }}
         >
-          <svg
-            viewBox="0 0 960 440"
-            role="img"
-            aria-label={t.title}
-            style={{ width: '100%', minWidth: 680, height: 'auto', display: 'block' }}
+          {/* Holding HORIZONXPERT */}
+          <div
+            style={{
+              position: 'relative',
+              borderRadius: 18,
+              overflow: 'hidden',
+              minHeight: 240,
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'flex-end',
+              padding: 22,
+              color: '#FFFFFF',
+              boxShadow: '0 14px 36px rgba(7,27,58,0.14)',
+            }}
           >
-            <defs>
-              <linearGradient id="hxGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#E3BC73" />
-                <stop offset="100%" stopColor="#C8943E" />
-              </linearGradient>
-              <linearGradient id="hxGreenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#10A37F" />
-                <stop offset="100%" stopColor="#087A5B" />
-              </linearGradient>
-              <pattern id="hxGrid" width="32" height="32" patternUnits="userSpaceOnUse">
-                <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(255,255,255,0.04)" strokeWidth="1" />
-              </pattern>
-            </defs>
+            <img
+              src={imageUrl('photo-1521737711867-e3b97375f902', 1200)}
+              alt="Équipe de direction et gouvernance HORIZONXPERT"
+              loading="lazy"
+              style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
+            />
+            <div
+              style={{
+                position: 'absolute',
+                inset: 0,
+                background: 'linear-gradient(180deg, rgba(7,27,58,0.28) 0%, rgba(7,27,58,0.92) 78%)',
+              }}
+            />
+            <div style={{ position: 'relative', zIndex: 1 }}>
+              <span
+                style={{
+                  display: 'inline-block',
+                  fontSize: 10.5,
+                  fontWeight: 800,
+                  letterSpacing: '0.08em',
+                  color: '#E3BC73',
+                  background: 'rgba(7,27,58,0.75)',
+                  border: '1px solid rgba(227,188,115,0.45)',
+                  padding: '4px 10px',
+                  borderRadius: 999,
+                  marginBottom: 10,
+                }}
+              >
+                {t.holdingTag}
+              </span>
+              <h3 style={{ margin: '0 0 6px', fontSize: 22, color: '#FFFFFF' }}>HORIZONXPERT</h3>
+              <p style={{ margin: 0, fontSize: 13.5, color: '#E2E8F0', lineHeight: 1.5 }}>{t.holdingDesc}</p>
+            </div>
+          </div>
 
-            <rect width="960" height="440" rx="14" fill="url(#hxGrid)" />
+          {/* EQUIPMALL Live */}
+          <a
+            href={ECOSYSTEM_URLS.equipmall}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              position: 'relative',
+              borderRadius: 18,
+              overflow: 'hidden',
+              minHeight: 240,
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'flex-end',
+              padding: 22,
+              color: '#FFFFFF',
+              textDecoration: 'none',
+              boxShadow: '0 14px 36px rgba(7,27,58,0.14)',
+            }}
+          >
+            <img
+              src={imageUrl('photo-1586528116311-ad8dd3c8310d', 1200)}
+              alt="Entrepôt logistique et équipements industriels EQUIPMALL"
+              loading="lazy"
+              style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
+            />
+            <div
+              style={{
+                position: 'absolute',
+                inset: 0,
+                background: 'linear-gradient(180deg, rgba(7,27,58,0.22) 0%, rgba(8,74,58,0.92) 82%)',
+              }}
+            />
+            <div style={{ position: 'relative', zIndex: 1 }}>
+              <span
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 6,
+                  fontSize: 10.5,
+                  fontWeight: 800,
+                  letterSpacing: '0.08em',
+                  color: '#D1FAE5',
+                  background: 'rgba(8,122,91,0.85)',
+                  padding: '4px 10px',
+                  borderRadius: 999,
+                  marginBottom: 10,
+                }}
+              >
+                ● {t.liveBadge} · B2B
+              </span>
+              <h3 style={{ margin: '0 0 6px', fontSize: 22, color: '#FFFFFF', display: 'flex', alignItems: 'center', gap: 8 }}>
+                EQUIPMALL <ExternalLink size={16} color="#E3BC73" />
+              </h3>
+              <p style={{ margin: 0, fontSize: 13.5, color: '#ECFDF5', lineHeight: 1.5 }}>{t.eqmDesc}</p>
+            </div>
+          </a>
 
-            {/* Connector lines from center (480, 210) */}
-            <g stroke="rgba(227,188,115,0.45)" strokeWidth="2" strokeDasharray="5 4" fill="none">
-              <path d="M480 155 C480 110, 290 115, 250 96" />
-              <path d="M480 155 C480 110, 670 115, 710 96" />
-              <path d="M355 210 L245 210" />
-              <path d="M605 210 L715 210" />
-              <path d="M410 265 C360 310, 240 315, 190 338" />
-              <path d="M480 265 L480 338" />
-              <path d="M550 265 C600 310, 720 315, 770 338" />
-            </g>
+          {/* NENYO Live */}
+          <a
+            href={ECOSYSTEM_URLS.nenyo}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              position: 'relative',
+              borderRadius: 18,
+              overflow: 'hidden',
+              minHeight: 240,
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'flex-end',
+              padding: 22,
+              color: '#FFFFFF',
+              textDecoration: 'none',
+              boxShadow: '0 14px 36px rgba(7,27,58,0.14)',
+            }}
+          >
+            <img
+              src={imageUrl('photo-1551434678-e076c223a692', 1200)}
+              alt="Équipe ingénierie et infrastructure numérique NENYO"
+              loading="lazy"
+              style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
+            />
+            <div
+              style={{
+                position: 'absolute',
+                inset: 0,
+                background: 'linear-gradient(180deg, rgba(7,27,58,0.25) 0%, rgba(7,27,58,0.93) 82%)',
+              }}
+            />
+            <div style={{ position: 'relative', zIndex: 1 }}>
+              <span
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 6,
+                  fontSize: 10.5,
+                  fontWeight: 800,
+                  letterSpacing: '0.08em',
+                  color: '#E3BC73',
+                  background: 'rgba(7,27,58,0.85)',
+                  border: '1px solid rgba(227,188,115,0.5)',
+                  padding: '4px 10px',
+                  borderRadius: 999,
+                  marginBottom: 10,
+                }}
+              >
+                ● {t.liveBadge} · GOVTECH OS
+              </span>
+              <h3 style={{ margin: '0 0 6px', fontSize: 22, color: '#FFFFFF', display: 'flex', alignItems: 'center', gap: 8 }}>
+                NENYO <ExternalLink size={16} color="#E3BC73" />
+              </h3>
+              <p style={{ margin: 0, fontSize: 13.5, color: '#E2E8F0', lineHeight: 1.5 }}>{t.nenyoDesc}</p>
+            </div>
+          </a>
+        </div>
 
-            {/* Pulse rings around center */}
-            <circle cx="480" cy="210" r="88" fill="none" stroke="rgba(8,122,91,0.35)" strokeWidth="1.5" />
-            <circle cx="480" cy="210" r="106" fill="none" stroke="rgba(200,148,62,0.18)" strokeWidth="1" />
-
-            {/* Center Node: HORIZONXPERT */}
-            <g>
-              <rect x="355" y="155" width="250" height="110" rx="16" fill="#071B3A" stroke="url(#hxGoldGrad)" strokeWidth="2.5" />
-              <rect x="425" y="167" width="110" height="20" rx="10" fill="rgba(200,148,62,0.18)" />
-              <text x="480" y="181" textAnchor="middle" fill="#E3BC73" fontSize="10" fontWeight="700" letterSpacing="1.1">
-                PORTAIL CENTRAL
-              </text>
-              <text x="480" y="213" textAnchor="middle" fill="#FFFFFF" fontSize="22" fontWeight="800" letterSpacing="1.2">
-                HORIZONXPERT
-              </text>
-              <text x="480" y="238" textAnchor="middle" fill="#CBD5E1" fontSize="11.5" fontWeight="600">
-                {t.centerSub}
-              </text>
-            </g>
-
-            {/* Top Left: EQUIPMALL (Live external link) */}
-            <a href={ECOSYSTEM_URLS.equipmall} target="_blank" rel="noopener noreferrer">
-              <g style={{ cursor: 'pointer' }}>
-                <rect x="125" y="26" width="250" height="72" rx="14" fill="rgba(8,122,91,0.22)" stroke="url(#hxGreenGrad)" strokeWidth="2" />
-                <circle cx="152" cy="52" r="5" fill="#34D399" />
-                <text x="166" y="56" fill="#FFFFFF" fontSize="15" fontWeight="800">
-                  {t.topLeftTitle} ↗
-                </text>
-                <text x="148" y="79" fill="#D1FAE5" fontSize="12">
-                  {t.topLeftSub}
-                </text>
-              </g>
-            </a>
-
-            {/* Top Right: NENYO (Live external link) */}
-            <a href={ECOSYSTEM_URLS.nenyo} target="_blank" rel="noopener noreferrer">
-              <g style={{ cursor: 'pointer' }}>
-                <rect x="585" y="26" width="250" height="72" rx="14" fill="rgba(8,122,91,0.22)" stroke="url(#hxGreenGrad)" strokeWidth="2" />
-                <circle cx="612" cy="52" r="5" fill="#34D399" />
-                <text x="626" y="56" fill="#FFFFFF" fontSize="15" fontWeight="800">
-                  {t.topRightTitle} ↗
-                </text>
-                <text x="608" y="79" fill="#D1FAE5" fontSize="12">
-                  {t.topRightSub}
-                </text>
-              </g>
-            </a>
-
-            {/* Mid Left: Project Hub */}
-            <a href="/projects">
-              <g style={{ cursor: 'pointer' }}>
-                <rect x="35" y="174" width="210" height="72" rx="14" fill="rgba(255,255,255,0.08)" stroke="rgba(227,188,115,0.55)" strokeWidth="1.5" />
-                <text x="55" y="205" fill="#E3BC73" fontSize="14.5" fontWeight="800">
-                  {t.midLeftTitle} →
-                </text>
-                <text x="55" y="228" fill="#E2E8F0" fontSize="12">
-                  {t.midLeftSub}
-                </text>
-              </g>
-            </a>
-
-            {/* Mid Right: Funding Hub */}
-            <a href="/crowdfunding">
-              <g style={{ cursor: 'pointer' }}>
-                <rect x="715" y="174" width="210" height="72" rx="14" fill="rgba(255,255,255,0.08)" stroke="rgba(227,188,115,0.55)" strokeWidth="1.5" />
-                <text x="735" y="205" fill="#E3BC73" fontSize="14.5" fontWeight="800">
-                  {t.midRightTitle} →
-                </text>
-                <text x="735" y="228" fill="#E2E8F0" fontSize="12">
-                  {t.midRightSub}
-                </text>
-              </g>
-            </a>
-
-            {/* Bottom Left: 6 Divisions */}
-            <a href="/divisions">
-              <g style={{ cursor: 'pointer' }}>
-                <rect x="60" y="338" width="250" height="74" rx="14" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.28)" strokeWidth="1.4" />
-                <text x="80" y="369" fill="#FFFFFF" fontSize="14" fontWeight="700">
-                  {t.botLeftTitle} →
-                </text>
-                <text x="80" y="392" fill="#CBD5E1" fontSize="11.5">
-                  {t.botLeftSub}
-                </text>
-              </g>
-            </a>
-
-            {/* Bottom Center: Investor & Partner Hub */}
-            <a href="/invest">
-              <g style={{ cursor: 'pointer' }}>
-                <rect x="355" y="338" width="250" height="74" rx="14" fill="rgba(200,148,62,0.14)" stroke="rgba(227,188,115,0.65)" strokeWidth="1.5" />
-                <text x="375" y="369" fill="#E3BC73" fontSize="14" fontWeight="700">
-                  {t.botMidTitle} →
-                </text>
-                <text x="375" y="392" fill="#F1F5F9" fontSize="11.5">
-                  {t.botMidSub}
-                </text>
-              </g>
-            </a>
-
-            {/* Bottom Right: Enterprise OS Admin */}
-            <a href="/partners">
-              <g style={{ cursor: 'pointer' }}>
-                <rect x="650" y="338" width="250" height="74" rx="14" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.28)" strokeWidth="1.4" />
-                <text x="670" y="369" fill="#FFFFFF" fontSize="14" fontWeight="700">
-                  {t.botRightTitle}
-                </text>
-                <text x="670" y="392" fill="#CBD5E1" fontSize="11.5">
-                  {t.botRightSub}
-                </text>
-              </g>
-            </a>
-          </svg>
+        {/* Niveau 2 : 4 Hubs Opérationnels avec vignettes photo réelles */}
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 14 }}>
+          {t.hubs.map((hub) => {
+            const Icon = hub.icon;
+            return (
+              <Link
+                key={hub.to}
+                to={hub.to}
+                style={{
+                  background: '#FFFFFF',
+                  borderRadius: 16,
+                  overflow: 'hidden',
+                  border: '1px solid #E4E8ED',
+                  textDecoration: 'none',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  boxShadow: '0 6px 18px rgba(7,27,58,0.05)',
+                }}
+              >
+                <div style={{ position: 'relative', height: 112, overflow: 'hidden' }}>
+                  <img
+                    src={imageUrl(hub.img, 700)}
+                    alt={hub.title}
+                    loading="lazy"
+                    style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                  />
+                  <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, transparent 20%, rgba(7,27,58,0.72) 100%)' }} />
+                  <span
+                    style={{
+                      position: 'absolute',
+                      bottom: 10,
+                      left: 12,
+                      width: 32,
+                      height: 32,
+                      borderRadius: 10,
+                      background: '#071B3A',
+                      color: '#E3BC73',
+                      display: 'grid',
+                      placeItems: 'center',
+                      border: '1px solid rgba(227,188,115,0.45)',
+                    }}
+                  >
+                    <Icon size={16} />
+                  </span>
+                </div>
+                <div style={{ padding: '14px 15px', flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+                  <div>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 4 }}>
+                      <strong style={{ fontSize: 15, color: '#071B3A' }}>{hub.title}</strong>
+                      <ArrowUpRight size={15} color="#087A5B" />
+                    </div>
+                    <p style={{ margin: 0, fontSize: 12.5, color: '#536578', lineHeight: 1.45 }}>{hub.desc}</p>
+                  </div>
+                </div>
+              </Link>
+            );
+          })}
         </div>
       </div>
     </section>
@@ -269,57 +344,57 @@ export function EcosystemArchitectureDiagram() {
 }
 
 /* ============================================================================
- * 2. DIAGRAMME DU PARCOURS PROJET EN 6 ÉTAPES (MÉTHODOLOGIE)
+ * 2. PARCOURS PROJET EN 6 ÉTAPES (TIMELINE ÉDITORIALE PROPRE)
  * ==========================================================================*/
 export function ProjectLifecycleDiagram() {
   const { locale } = useLanguage();
   const t = pick4(locale, {
     fr: {
       eyebrow: 'MÉTHODOLOGIE DE MATURATION & GOUVERNANCE',
-      title: 'Du dossier initial au suivi d’exécution : un parcours transparent en 6 étapes.',
+      title: 'Un parcours transparent en 6 étapes, du dossier initial au suivi d’exécution.',
       steps: [
-        ['01', 'Cadrage', 'Présentation, statut réel & besoin'],
-        ['02', 'Studio IA', 'Business Plan, Pitch Deck & Vidéo'],
-        ['03', 'Qualification', 'Vérification, conformité & NDA'],
-        ['04', 'Mobilisation', 'Funding Hub & Investisseurs'],
-        ['05', 'Exécution', 'Sourcing, équipements & jalons'],
-        ['06', 'Redevabilité', 'Monitoring, justificatifs & rapports'],
+        ['01', 'Cadrage', 'Fiche projet, statut réel et besoins documentés'],
+        ['02', 'Studio IA', 'Business Plan, Pitch Deck et vidéo de présentation'],
+        ['03', 'Qualification', 'Vérifications, conformité et signature de NDA'],
+        ['04', 'Mobilisation', 'Funding Hub transparent et échanges investisseurs'],
+        ['05', 'Exécution', 'Sourcing, livraison équipements et jalons terrain'],
+        ['06', 'Redevabilité', 'Suivi des décaissements, justificatifs et rapports'],
       ],
     },
     en: {
       eyebrow: 'MATURATION & GOVERNANCE METHODOLOGY',
-      title: 'From initial brief to execution tracking: a transparent 6-stage lifecycle.',
+      title: 'A transparent 6-stage lifecycle from initial brief to field accountability.',
       steps: [
-        ['01', 'Scoping', 'Brief, real status & funding need'],
-        ['02', 'AI Studio', 'Business Plan, Pitch Deck & Video'],
-        ['03', 'Qualification', 'Due diligence, compliance & NDA'],
-        ['04', 'Mobilization', 'Funding Hub & Investors'],
-        ['05', 'Execution', 'Sourcing, equipment & milestones'],
-        ['06', 'Accountability', 'Monitoring, receipts & reporting'],
+        ['01', 'Scoping', 'Project brief, real maturity status and documented needs'],
+        ['02', 'AI Studio', 'Business Plan, Investor Pitch Deck and video pitch'],
+        ['03', 'Qualification', 'Due diligence, compliance checks and NDA'],
+        ['04', 'Mobilization', 'Transparent Funding Hub and investor outreach'],
+        ['05', 'Execution', 'Sourcing, equipment delivery and verified milestones'],
+        ['06', 'Accountability', 'Disbursement tracking, invoices and backer reports'],
       ],
     },
     es: {
       eyebrow: 'METODOLOGÍA DE MADURACIÓN Y GOBERNANZA',
-      title: 'Del expediente inicial al seguimiento: un recorrido transparente en 6 etapas.',
+      title: 'Un recorrido transparente en 6 etapas, del expediente inicial al seguimiento.',
       steps: [
-        ['01', 'Encuadre', 'Ficha, estado real y necesidad'],
-        ['02', 'Estudio IA', 'Plan de Negocio, Deck y Video'],
-        ['03', 'Calificación', 'Verificación, cumplimiento y NDA'],
-        ['04', 'Movilización', 'Funding Hub e Inversores'],
-        ['05', 'Ejecución', 'Sourcing, equipos e hitos'],
-        ['06', 'Rendición', 'Monitoring, justificantes e informes'],
+        ['01', 'Encuadre', 'Ficha, estado real y necesidades documentadas'],
+        ['02', 'Estudio IA', 'Plan de Negocio, Pitch Deck y video de presentación'],
+        ['03', 'Calificación', 'Verificación, cumplimiento y acuerdo NDA'],
+        ['04', 'Movilización', 'Funding Hub transparente e inversores'],
+        ['05', 'Ejecución', 'Sourcing, entrega de equipos e hitos'],
+        ['06', 'Rendición', 'Seguimiento de desembolsos, facturas e informes'],
       ],
     },
     pt: {
       eyebrow: 'METODOLOGIA DE MATURAÇÃO E GOVERNAÇÃO',
-      title: 'Do dossiê inicial à monitorização: um percurso transparente em 6 etapas.',
+      title: 'Um percurso transparente em 6 etapas, do dossiê inicial à prestação de contas.',
       steps: [
-        ['01', 'Enquadramento', 'Ficha, estado real e necessidade'],
-        ['02', 'Estúdio IA', 'Plano de Negócios, Deck e Vídeo'],
-        ['03', 'Qualificação', 'Verificação, conformidade e NDA'],
-        ['04', 'Mobilização', 'Funding Hub e Investidores'],
-        ['05', 'Execução', 'Sourcing, equipamentos e marcos'],
-        ['06', 'Prestação', 'Monitorização, faturas e relatórios'],
+        ['01', 'Enquadramento', 'Ficha, estado real e necessidades documentadas'],
+        ['02', 'Estúdio IA', 'Plano de Negócios, Pitch Deck e vídeo pitch'],
+        ['03', 'Qualificação', 'Verificações, conformidade e acordo NDA'],
+        ['04', 'Mobilização', 'Funding Hub transparente e investidores'],
+        ['05', 'Execução', 'Sourcing, entrega de equipamentos e marcos'],
+        ['06', 'Prestação', 'Monitorização de desembolsos, faturas e relatórios'],
       ],
     },
   });
@@ -331,7 +406,7 @@ export function ProjectLifecycleDiagram() {
         border: '1px solid #E4E8ED',
         borderRadius: 18,
         padding: '22px 20px',
-        marginBottom: 24,
+        marginBottom: 20,
         boxShadow: '0 8px 24px rgba(7,27,58,0.04)',
       }}
     >
@@ -343,34 +418,30 @@ export function ProjectLifecycleDiagram() {
       </div>
       <h3 style={{ margin: '0 0 16px', fontSize: 18, color: '#071B3A' }}>{t.title}</h3>
 
-      <div style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch', paddingBottom: 4 }}>
-        <svg
-          viewBox="0 0 960 128"
-          role="img"
-          aria-label={t.title}
-          style={{ width: '100%', minWidth: 720, height: 'auto', display: 'block' }}
-        >
-          <line x1="70" y1="36" x2="890" y2="36" stroke="#E4E8ED" strokeWidth="3" />
-          <line x1="70" y1="36" x2="890" y2="36" stroke="#087A5B" strokeWidth="2" strokeDasharray="6 6" />
-          {t.steps.map(([num, title, desc], idx) => {
-            const x = 80 + idx * 160;
-            const fill = idx === 0 || idx === 5 ? '#087A5B' : idx === 3 ? '#C8943E' : '#071B3A';
-            return (
-              <g key={num}>
-                <circle cx={x} cy="36" r="22" fill={fill} stroke="#FFFFFF" strokeWidth="3" />
-                <text x={x} y="41" textAnchor="middle" fill="#FFFFFF" fontSize="13" fontWeight="800">
-                  {num}
-                </text>
-                <text x={x} y="80" textAnchor="middle" fill="#071B3A" fontSize="13.5" fontWeight="800">
-                  {title}
-                </text>
-                <text x={x} y="100" textAnchor="middle" fill="#536578" fontSize="10.5">
-                  {desc}
-                </text>
-              </g>
-            );
-          })}
-        </svg>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 10 }}>
+        {t.steps.map(([num, title, desc], idx) => {
+          const accent = idx === 0 || idx === 5 ? '#087A5B' : idx === 3 ? '#C8943E' : '#071B3A';
+          return (
+            <div
+              key={num}
+              style={{
+                background: '#F7F5EF',
+                borderRadius: 14,
+                padding: '14px 13px',
+                borderTop: `3px solid ${accent}`,
+                display: 'flex',
+                flexDirection: 'column',
+                gap: 6,
+              }}
+            >
+              <span style={{ fontSize: 11, fontWeight: 800, color: accent, letterSpacing: '0.06em' }}>
+                ÉTAPE {num}
+              </span>
+              <strong style={{ fontSize: 14.5, color: '#071B3A' }}>{title}</strong>
+              <span style={{ fontSize: 12, color: '#536578', lineHeight: 1.45 }}>{desc}</span>
+            </div>
+          );
+        })}
       </div>
     </div>
   );
@@ -415,7 +486,6 @@ export function PortfolioMaturityChart({ projects }: { projects: V4ProjectItem[]
     },
   ];
 
-  // Donut stroke calculations (r=44, circumference = 276.46)
   const C = 276.46;
   const seg1 = (operationalCount / total) * C;
   const seg2 = (structuringCount / total) * C;
@@ -436,7 +506,7 @@ export function PortfolioMaturityChart({ projects }: { projects: V4ProjectItem[]
       }}
     >
       <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
-        <svg width="112" height="112" viewBox="0 0 112 112" aria-label="Portfolio maturity donut">
+        <svg width="112" height="112" viewBox="0 0 112 112" aria-label="Portfolio maturity breakdown">
           <circle cx="56" cy="56" r="44" fill="none" stroke="#E4E8ED" strokeWidth="14" />
           <circle
             cx="56"
@@ -512,125 +582,179 @@ export function PortfolioMaturityChart({ projects }: { projects: V4ProjectItem[]
 }
 
 /* ============================================================================
- * 4. CARTE SCHÉMATIQUE HUB LOMÉ & CORRIDORS CEDEAO / INTERNATIONAL
+ * 4. BANNIÈRE PHOTO ANCRAGE LOMÉ & CORRIDORS CEDEAO / INTERNATIONAL
  * ==========================================================================*/
 export function EcowasCorridorMap() {
   const { locale } = useLanguage();
   const t = pick4(locale, {
     fr: {
       eyebrow: 'ANCRAGE TERRITORIAL & CORRIDORS COMMERCIAUX',
-      title: 'Lomé comme hub opérationnel pour l’Afrique de l’Ouest et le sourcing international.',
-      lead: 'Depuis Adidogomé (Lomé, Togo), HORIZONXPERT connecte les corridors logistiques CEDEAO aux filières d’approvisionnement Europe, Asie et Turquie.',
+      title: 'Depuis Lomé, une passerelle opérationnelle entre la CEDEAO et les marchés internationaux.',
+      lead: 'Implantée à Adidogomé (Lomé, Togo), HORIZONXPERT s’appuie sur la position portuaire stratégique du Togo pour coordonner le sourcing international (Europe, Asie, Turquie) et le déploiement en Afrique de l’Ouest.',
       cta: 'Discuter d’un partenariat régional',
+      hubTitle: 'Hub Principal',
+      hubPlace: 'Lomé, Togo (Port Autonome & Corridor CEDEAO)',
+      regionalTitle: 'Corridors Afrique de l’Ouest',
+      intlTitle: 'Axes de Sourcing International',
+      intlList: ['Europe (Industrie & Ingénierie)', 'Asie (Machines, Solaire & BTP)', 'Turquie & Moyen-Orient (Matériaux)'],
     },
     en: {
       eyebrow: 'REGIONAL FOOTPRINT & TRADE CORRIDORS',
-      title: 'Lomé as an operational hub for West Africa and international sourcing.',
-      lead: 'From Adidogomé (Lomé, Togo), HORIZONXPERT connects ECOWAS logistics corridors with Europe, Asia and Turkey supply chains.',
+      title: 'From Lomé, an operational gateway connecting ECOWAS and global supply chains.',
+      lead: 'Headquartered in Adidogomé (Lomé, Togo), HORIZONXPERT leverages Togo’s strategic port position to coordinate international sourcing (Europe, Asia, Turkey) and West African deployment.',
       cta: 'Discuss a regional partnership',
+      hubTitle: 'Primary Hub',
+      hubPlace: 'Lomé, Togo (Deep-Water Port & ECOWAS Corridor)',
+      regionalTitle: 'West African Corridors',
+      intlTitle: 'International Sourcing Axes',
+      intlList: ['Europe (Industry & Engineering)', 'Asia (Machinery, Solar & BTP)', 'Turkey & Middle East (Materials)'],
     },
     es: {
       eyebrow: 'ANCLAJE TERRITORIAL Y CORREDORES COMERCIALES',
-      title: 'Lomé como hub operativo para África Occidental y el sourcing internacional.',
-      lead: 'Desde Adidogomé (Lomé, Togo), HORIZONXPERT conecta los corredores CEDEAO con cadenas de suministro de Europa, Asia y Turquía.',
+      title: 'Desde Lomé, una pasarela operativa entre la CEDEAO y los mercados internacionales.',
+      lead: 'Con sede en Adidogomé (Lomé, Togo), HORIZONXPERT aprovecha la posición portuaria estratégica de Togo para coordinar el sourcing internacional y el despliegue en África Occidental.',
       cta: 'Conversar sobre una alianza regional',
+      hubTitle: 'Hub Principal',
+      hubPlace: 'Lomé, Togo (Puerto y Corredor CEDEAO)',
+      regionalTitle: 'Corredores África Occidental',
+      intlTitle: 'Ejes de Sourcing Internacional',
+      intlList: ['Europa (Industria e Ingeniería)', 'Asia (Maquinaria, Solar y BTP)', 'Turquía y Oriente Medio (Materiales)'],
     },
     pt: {
       eyebrow: 'PRESENÇA TERRITORIAL E CORREDORES COMERCIAIS',
-      title: 'Lomé como hub operacional para a África Ocidental e o sourcing internacional.',
-      lead: 'A partir de Adidogomé (Lomé, Togo), a HORIZONXPERT liga os corredores da CEDEAO às cadeias de abastecimento da Europa, Ásia e Turquia.',
+      title: 'A partir de Lomé, uma ponte operacional entre a CEDEAO e os mercados internacionais.',
+      lead: 'Sediada em Adidogomé (Lomé, Togo), a HORIZONXPERT aproveita a posição portuária estratégica do Togo para coordenar o sourcing internacional e a atuação na África Ocidental.',
       cta: 'Discutir uma parceria regional',
+      hubTitle: 'Hub Principal',
+      hubPlace: 'Lomé, Togo (Porto e Corredor CEDEAO)',
+      regionalTitle: 'Corredores África Ocidental',
+      intlTitle: 'Eixos de Sourcing Internacional',
+      intlList: ['Europa (Indústria e Engenharia)', 'Ásia (Máquinas, Solar e BTP)', 'Turquia e Médio Oriente (Materiais)'],
     },
   });
 
-  const hubs = [
-    { name: 'Sénégal', x: 115, y: 150 },
-    { name: 'Mali', x: 255, y: 120 },
-    { name: 'Burkina Faso', x: 375, y: 155 },
-    { name: 'Côte d’Ivoire', x: 270, y: 248 },
-    { name: 'Ghana', x: 375, y: 252 },
-    { name: 'Bénin', x: 495, y: 245 },
-    { name: 'Niger', x: 540, y: 130 },
-  ];
-
-  const lome = { x: 440, y: 258 };
+  const countries = ['Togo (Siège)', 'Bénin', 'Ghana', 'Côte d’Ivoire', 'Burkina Faso', 'Mali', 'Niger', 'Sénégal'];
 
   return (
     <section className="section" style={{ padding: '44px 0' }}>
       <div className="container">
         <div
           style={{
-            background: '#071B3A',
+            position: 'relative',
+            borderRadius: 22,
+            overflow: 'hidden',
             color: '#FFFFFF',
-            borderRadius: 20,
-            padding: '28px 22px',
             border: '1px solid rgba(200,148,62,0.35)',
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))',
-            gap: 24,
-            alignItems: 'center',
+            boxShadow: '0 20px 50px rgba(7,27,58,0.18)',
           }}
         >
-          <div>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, color: '#E3BC73', fontSize: 11, fontWeight: 800, letterSpacing: '0.08em' }}>
-              <Globe2 size={15} /> {t.eyebrow}
+          {/* Real international maritime port / logistics photo background */}
+          <img
+            src={imageUrl('photo-1494412519320-aa613dfb7738', 1800)}
+            alt="Corridor portuaire et commerce international Afrique de l'Ouest"
+            loading="lazy"
+            style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
+          />
+          <div
+            style={{
+              position: 'absolute',
+              inset: 0,
+              background: 'linear-gradient(115deg, rgba(7,27,58,0.95) 0%, rgba(7,27,58,0.86) 58%, rgba(8,80,62,0.82) 100%)',
+            }}
+          />
+
+          <div
+            style={{
+              position: 'relative',
+              zIndex: 1,
+              padding: '34px 26px',
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))',
+              gap: 28,
+              alignItems: 'center',
+            }}
+          >
+            <div>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, color: '#E3BC73', fontSize: 11, fontWeight: 800, letterSpacing: '0.08em' }}>
+                <Globe2 size={15} /> {t.eyebrow}
+              </div>
+              <h2 style={{ margin: '10px 0 12px', color: '#FFFFFF', fontSize: 'clamp(1.35rem, 2.3vw, 1.9rem)', lineHeight: 1.25 }}>
+                {t.title}
+              </h2>
+              <p style={{ margin: '0 0 20px', color: '#E2E8F0', fontSize: 14.5, lineHeight: 1.6 }}>
+                {t.lead}
+              </p>
+              <Link to="/partners" className="button button-champagne">
+                {t.cta} <ArrowUpRight size={15} />
+              </Link>
             </div>
-            <h2 style={{ margin: '10px 0 12px', color: '#FFFFFF', fontSize: 'clamp(1.3rem, 2.2vw, 1.8rem)' }}>
-              {t.title}
-            </h2>
-            <p style={{ margin: '0 0 18px', color: '#CBD5E1', fontSize: 14.5, lineHeight: 1.6 }}>
-              {t.lead}
-            </p>
-            <Link to="/partners" className="button button-champagne">
-              {t.cta} <ArrowUpRight size={15} />
-            </Link>
-          </div>
 
-          <div style={{ background: 'rgba(255,255,255,0.04)', borderRadius: 16, padding: 12, border: '1px solid rgba(255,255,255,0.1)' }}>
-            <svg viewBox="0 0 680 330" role="img" aria-label={t.title} style={{ width: '100%', height: 'auto', display: 'block' }}>
-              {/* Subtle West Africa regional silhouette */}
-              <path
-                d="M75 135 Q150 75 310 85 Q475 75 595 118 Q620 185 570 255 Q460 288 340 278 Q210 275 115 225 Z"
-                fill="rgba(8,122,91,0.16)"
-                stroke="rgba(8,122,91,0.5)"
-                strokeWidth="1.5"
-              />
+            <div style={{ display: 'grid', gap: 12 }}>
+              <div
+                style={{
+                  background: 'rgba(255,255,255,0.08)',
+                  backdropFilter: 'blur(8px)',
+                  border: '1px solid rgba(227,188,115,0.45)',
+                  borderRadius: 14,
+                  padding: '14px 16px',
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: '#E3BC73', fontSize: 11.5, fontWeight: 800, textTransform: 'uppercase' }}>
+                  <MapPin size={14} /> {t.hubTitle}
+                </div>
+                <strong style={{ display: 'block', marginTop: 4, fontSize: 15, color: '#FFFFFF' }}>{t.hubPlace}</strong>
+              </div>
 
-              {/* International Sourcing Arcs into Lomé */}
-              <path d="M440 258 Q560 70 645 48" fill="none" stroke="#E3BC73" strokeWidth="1.8" strokeDasharray="4 4" />
-              <path d="M440 258 Q390 65 445 35" fill="none" stroke="#E3BC73" strokeWidth="1.8" strokeDasharray="4 4" />
-              <text x="445" y="25" textAnchor="middle" fill="#E3BC73" fontSize="11" fontWeight="700">
-                Europe · Sourcing
-              </text>
-              <text x="612" y="38" textAnchor="middle" fill="#E3BC73" fontSize="11" fontWeight="700">
-                Asie &amp; Turquie
-              </text>
+              <div
+                style={{
+                  background: 'rgba(255,255,255,0.07)',
+                  backdropFilter: 'blur(8px)',
+                  border: '1px solid rgba(255,255,255,0.16)',
+                  borderRadius: 14,
+                  padding: '14px 16px',
+                }}
+              >
+                <div style={{ fontSize: 11.5, fontWeight: 800, color: '#6EE7B7', textTransform: 'uppercase', marginBottom: 8 }}>
+                  {t.regionalTitle}
+                </div>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 7 }}>
+                  {countries.map((c, i) => (
+                    <span
+                      key={c}
+                      style={{
+                        fontSize: 12,
+                        fontWeight: 700,
+                        padding: '4px 10px',
+                        borderRadius: 999,
+                        background: i === 0 ? '#C8943E' : 'rgba(255,255,255,0.12)',
+                        color: i === 0 ? '#071B3A' : '#FFFFFF',
+                      }}
+                    >
+                      {c}
+                    </span>
+                  ))}
+                </div>
+              </div>
 
-              {/* Regional Corridor Arcs */}
-              {hubs.map((h) => (
-                <g key={h.name}>
-                  <line
-                    x1={lome.x}
-                    y1={lome.y}
-                    x2={h.x}
-                    y2={h.y}
-                    stroke="rgba(52,211,153,0.55)"
-                    strokeWidth="1.6"
-                  />
-                  <circle cx={h.x} cy={h.y} r="5" fill="#10A37F" stroke="#FFFFFF" strokeWidth="1.5" />
-                  <text x={h.x} y={h.y - 10} textAnchor="middle" fill="#E2E8F0" fontSize="11" fontWeight="600">
-                    {h.name}
-                  </text>
-                </g>
-              ))}
-
-              {/* Lomé Primary Hub */}
-              <circle cx={lome.x} cy={lome.y} r="18" fill="rgba(200,148,62,0.28)" />
-              <circle cx={lome.x} cy={lome.y} r="9" fill="#C8943E" stroke="#FFFFFF" strokeWidth="2.5" />
-              <text x={lome.x} y={lome.y + 28} textAnchor="middle" fill="#FFFFFF" fontSize="13" fontWeight="800">
-                LOMÉ · TOGO (SIÈGE &amp; HUB)
-              </text>
-            </svg>
+              <div
+                style={{
+                  background: 'rgba(255,255,255,0.07)',
+                  backdropFilter: 'blur(8px)',
+                  border: '1px solid rgba(255,255,255,0.16)',
+                  borderRadius: 14,
+                  padding: '14px 16px',
+                }}
+              >
+                <div style={{ fontSize: 11.5, fontWeight: 800, color: '#E3BC73', textTransform: 'uppercase', marginBottom: 6 }}>
+                  {t.intlTitle}
+                </div>
+                <div style={{ display: 'grid', gap: 4, fontSize: 12.5, color: '#E2E8F0' }}>
+                  {t.intlList.map((item) => (
+                    <span key={item}>• {item}</span>
+                  ))}
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -639,7 +763,7 @@ export function EcowasCorridorMap() {
 }
 
 /* ============================================================================
- * 5. MATRICE VISUELLE DES 5 INSTRUMENTS INVESTISSEURS
+ * 5. MATRICE VISUELLE DES 5 INSTRUMENTS INVESTISSEURS (AVEC BANDEAU PHOTO)
  * ==========================================================================*/
 export function InvestorInstrumentsMatrix({
   selectedInstrument,
@@ -706,19 +830,35 @@ export function InvestorInstrumentsMatrix({
       style={{
         background: '#FFFFFF',
         border: '1px solid #E4E8ED',
-        borderRadius: 16,
-        padding: '18px',
+        borderRadius: 18,
+        overflow: 'hidden',
         marginTop: 16,
         marginBottom: 18,
+        boxShadow: '0 10px 28px rgba(7,27,58,0.06)',
       }}
     >
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
-        <ShieldCheck size={16} color="#087A5B" />
-        <strong style={{ fontSize: 14.5, color: '#071B3A' }}>
-          {fr ? 'Matrice comparative des 5 instruments de structuration' : 'Comparative matrix of the 5 structuring instruments'}
-        </strong>
+      <div style={{ position: 'relative', height: 110, overflow: 'hidden', display: 'flex', alignItems: 'flex-end', padding: '14px 20px' }}>
+        <img
+          src={imageUrl('photo-1460925895917-afdab827c52f', 1200)}
+          alt="Analyse financière et gouvernance investisseurs"
+          loading="lazy"
+          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
+        />
+        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(90deg, rgba(7,27,58,0.92) 0%, rgba(8,122,91,0.72) 100%)' }} />
+        <div style={{ position: 'relative', zIndex: 1, display: 'flex', alignItems: 'center', gap: 10, color: '#FFFFFF' }}>
+          <Sparkles size={17} color="#E3BC73" />
+          <div>
+            <div style={{ fontSize: 10.5, fontWeight: 800, color: '#E3BC73', letterSpacing: '0.08em' }}>
+              {fr ? 'GOUVERNANCE & STRUCTURATION' : 'GOVERNANCE & STRUCTURING'}
+            </div>
+            <strong style={{ fontSize: 16 }}>
+              {fr ? 'Matrice comparative des 5 instruments investisseurs' : 'Comparative matrix of the 5 investor instruments'}
+            </strong>
+          </div>
+        </div>
       </div>
-      <div style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
+
+      <div style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch', padding: '14px 16px' }}>
         <table style={{ width: '100%', minWidth: 620, borderCollapse: 'collapse', fontSize: 13 }}>
           <thead>
             <tr style={{ background: '#F7F5EF', color: '#071B3A', textAlign: 'left' }}>

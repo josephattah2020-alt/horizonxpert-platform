@@ -9,7 +9,14 @@ import {
   VERIFIED_EQUIPMALL_BASELINE,
   type EquipmallPublicMetrics,
 } from '../lib/equipmallLiveBridge';
+import { imageUrl } from '../lib/content';
 import '../ecosystem-directory.css';
+
+const ECOSYSTEM_PHOTOS: Record<string, string> = {
+  horizonxpert: imageUrl('photo-1521737711867-e3b97375f902', 900),
+  equipmall: imageUrl('photo-1586528116311-ad8dd3c8310d', 900),
+  nenyo: imageUrl('photo-1551434678-e076c223a692', 900),
+};
 
 const icons = {
   globe: Globe2,
@@ -75,7 +82,11 @@ export default function EcosystemCards({ compact = false }: { compact?: boolean 
         );
         const isEquipmall = item.id === 'equipmall';
         return (
-          <article className={`hx-ecosystem-card hx-ecosystem-card--${item.tone}`} key={item.id}>
+          <article className={`hx-ecosystem-card hx-ecosystem-card--${item.tone}`} key={item.id} style={{ overflow: 'hidden' }}>
+            <div style={{ margin: '-22px -22px 16px', height: 148, position: 'relative', overflow: 'hidden' }}>
+              <img src={ECOSYSTEM_PHOTOS[item.id] || ECOSYSTEM_PHOTOS.horizonxpert} alt={item.name} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+              <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(7,27,58,0.12) 0%, rgba(7,27,58,0.65) 100%)' }} />
+            </div>
             <div className="hx-ecosystem-card-top">
               <span className="hx-ecosystem-mark">
                 <Icon size={25} />

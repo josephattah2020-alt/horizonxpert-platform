@@ -187,7 +187,7 @@ if (
   errors.push('V5.2.0 Open Graph ou SEO incomplet (vérifier public/og/, src/lib/seoConfig.ts, index.html ou sitemap.xml)');
 }
 
-// 12. V5.3.0 Visual Showcase, SVG Architecture Diagrams, Corridor Map & Live Charts
+// 12. V5.4.0 Visual Showcase, SVG Architecture Diagrams, Corridor Map & Live Charts
 const visualShowcase = fs.existsSync(path.join(srcDir, 'components/HxVisualShowcase.tsx'))
   ? fs.readFileSync(path.join(srcDir, 'components/HxVisualShowcase.tsx'), 'utf8')
   : '';
@@ -207,12 +207,12 @@ if (
   visualShowcase.includes('InvestorInstrumentsMatrix') &&
   visualBanners.every((f) => fs.existsSync(path.join(root, f)))
 ) {
-  passes.push('V5.3.0 Visuels & Schémas Institutionnels : architecture SVG, parcours 6 étapes, carte CEDEAO, donut maturité, matrice investisseurs & 6 bannières locales vérifiés');
+  passes.push('V5.4.0 Visuels & Schémas Institutionnels : architecture SVG, parcours 6 étapes, carte CEDEAO, donut maturité, matrice investisseurs & 6 bannières locales vérifiés');
 } else {
-  errors.push('V5.3.0 Visuels & Schémas incomplets');
+  errors.push('V5.4.0 Visuels & Schémas incomplets');
 }
 
-console.log('\n=== AUDIT QUALITÉ HORIZONXPERT V5.3.0 ===');
+console.log('\n=== AUDIT QUALITÉ HORIZONXPERT V5.4.0 ===');
 for (const p of passes) console.log(`  [OK] ${p}`);
 if (errors.length > 0) {
   console.error('\nErreurs détectées :');
