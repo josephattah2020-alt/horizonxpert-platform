@@ -1,7 +1,9 @@
 User-agent: *
 Allow: /
+Allow: /og/
 Disallow: /admin
 Disallow: /account
+Disallow: /requests
 Disallow: /search
 
 Sitemap: https://horizonxpert-portal.phattah6.workers.dev/sitemap.xml

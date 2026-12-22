@@ -113,7 +113,6 @@ if (
   errors.push('Liens Cloudflare EQUIPMALL ou NENYO manquants dans src/lib/ecosystems.ts');
 }
 
-
 // 8. Admin OS Enterprise modules active (zero grayed-out Planned duplicates)
 const adminCtrl = fs.readFileSync(path.join(srcDir, 'pages/AdminControlCenter.tsx'), 'utf8');
 if (
@@ -127,7 +126,6 @@ if (
   errors.push('AdminControlCenter.tsx contient encore des modules Planned ou manque les panneaux V4.6.0');
 }
 
-
 // 9. V5.0.0 Enterprise OS 10-module suite & SQL migration
 if (
   adminCtrl.includes('AdminCommercialOpsSuite') &&
@@ -140,8 +138,7 @@ if (
   errors.push('Modules V5.0.0 ou migration SQL manquants');
 }
 
-
-// 10. V5.1.0 ChatGPT Architecture & Video Pitch checks (strict RLS, 6 accounting metrics, 8 funding types, Monitoring, Partners)
+// 10. V5.1.0 ChatGPT Architecture & Video Pitch checks
 const sql51 = fs.readFileSync(path.join(root, 'supabase/HORIZONXPERT_V5_1_ENTERPRISE_OS_MIGRATION.sql'), 'utf8');
 const liveCf = fs.readFileSync(path.join(srcDir, 'components/LiveCrowdfundingModule.tsx'), 'utf8');
 const aiStudio = fs.readFileSync(path.join(srcDir, 'components/AiProjectPitchStudio.tsx'), 'utf8');
@@ -161,7 +158,36 @@ if (
   errors.push('Certains éléments V5.1.0 (RLS stricte, vidéo pitch, compteurs comptables, Monitoring ou /partners) sont manquants');
 }
 
-console.log('\n=== AUDIT QUALITÉ HORIZONXPERT V5.1.0 ===');
+// 11. V5.2.0 Open Graph Multi-Réseaux & SEO Naturel Complet
+const sitemapXml = fs.readFileSync(path.join(root, 'public/sitemap.xml'), 'utf8');
+const robotsTxt = fs.readFileSync(path.join(root, 'public/robots.txt'), 'utf8');
+const ogFiles = [
+  'public/og/og-facebook-linkedin-1200x630.jpg',
+  'public/og/og-twitter-x-1200x600.jpg',
+  'public/og/og-whatsapp-square-800x800.jpg',
+  'public/og/og-pinterest-vertical-1000x1500.jpg',
+];
+const allOgPresent = ogFiles.every((f) => fs.existsSync(path.join(root, f)));
+if (
+  allOgPresent &&
+  fs.existsSync(path.join(srcDir, 'lib/seoConfig.ts')) &&
+  indexHtml.includes('og-facebook-linkedin-1200x630.jpg') &&
+  indexHtml.includes('og-whatsapp-square-800x800.jpg') &&
+  indexHtml.includes('og-pinterest-vertical-1000x1500.jpg') &&
+  indexHtml.includes('og-twitter-x-1200x600.jpg') &&
+  indexHtml.includes('"@graph"') &&
+  sitemapXml.includes('/projects') &&
+  sitemapXml.includes('/crowdfunding') &&
+  sitemapXml.includes('/partners') &&
+  sitemapXml.includes('/news') &&
+  robotsTxt.includes('Allow: /og/')
+) {
+  passes.push('V5.2.0 Open Graph & SEO Naturel : 4 formats sociaux (1200x630, 1200x600, 800x800, 1000x1500), seoConfig multi-routes, @graph JSON-LD & sitemap complet');
+} else {
+  errors.push('V5.2.0 Open Graph ou SEO incomplet (vérifier public/og/, src/lib/seoConfig.ts, index.html ou sitemap.xml)');
+}
+
+console.log('\n=== AUDIT QUALITÉ HORIZONXPERT V5.2.0 ===');
 for (const p of passes) console.log(`  [OK] ${p}`);
 if (errors.length > 0) {
   console.error('\nErreurs détectées :');

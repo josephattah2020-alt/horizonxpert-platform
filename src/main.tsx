@@ -2,7 +2,7 @@ import React, { Suspense, lazy, useEffect } from 'react';
 import ReactDOM from 'react-dom/client';
 import { BrowserRouter, Routes, Route, useLocation, Navigate } from 'react-router-dom';
 import { LanguageProvider, useLanguage } from './lib/Language';
-import type { MetaPage } from './lib/hxTranslations';
+import { resolveRouteSeo } from './lib/seoConfig';
 import './styles.css';
 import './hx-horizontal-rails.css';
 import './hx-v3-overhaul.css';
@@ -35,99 +35,45 @@ function RouteLoading() {
   );
 }
 
-const siteName = 'HORIZONXPERT';
-const routeMetaKey: Record<string, MetaPage> = {
-  '/': 'home',
-  '/about': 'about',
-  '/divisions': 'divisions',
-  '/ecosystems': 'divisions',
-  '/equipmall': 'equipmall',
-  '/solutions': 'solutions',
-  '/partners': 'partners',
-  '/contact': 'contact',
-  '/search': 'home',
-  '/account': 'account',
-  '/admin': 'admin',
-};
+function upsertMeta(selector: string, attrName: 'name' | 'property', attrValue: string, content: string) {
+  let el = document.querySelector(selector);
+  if (!el) {
+    el = document.createElement('meta');
+    el.setAttribute(attrName, attrValue);
+    document.head.appendChild(el);
+  }
+  el.setAttribute('content', content);
+}
 
 function Metadata() {
-  const { t, locale } = useLanguage();
+  const { locale } = useLanguage();
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const key =
-      routeMetaKey[pathname] ||
-      (pathname.startsWith('/divisions/') || pathname.startsWith('/modules/') || pathname === '/modules'
-        ? 'divisions'
-        : 'home');
-    const customTitles: Record<string, string> = {
-      '/projects': locale === 'fr' ? 'Nos projets' : 'Projects',
-      '/invest': locale === 'fr' ? 'Investisseurs & Data Room' : 'Investors & Data Room',
-      '/news': locale === 'fr' ? 'Actualités & Publications' : 'News & Publications',
-      '/mentions-legales': locale === 'fr' ? 'Mentions légales' : 'Legal Notice',
-      '/confidentialite': locale === 'fr' ? 'Politique de confidentialité' : 'Privacy Policy',
-      '/cgu': locale === 'fr' ? 'Conditions Générales d’Utilisation' : 'Terms of Use',
-      '/search':
-        locale === 'fr'
-          ? 'Recherche'
-          : locale === 'es'
-          ? 'Búsqueda'
-          : locale === 'pt'
-          ? 'Pesquisa'
-          : locale === 'zh'
-          ? '搜索'
-          : locale === 'ja'
-          ? '検索'
-          : locale === 'ru'
-          ? 'Поиск'
-          : locale === 'ar'
-          ? 'بحث'
-          : locale === 'he'
-          ? 'חיפוש'
-          : locale === 'hi'
-          ? 'खोज'
-          : 'Search',
-    };
+    const seo = resolveRouteSeo(pathname, locale);
+    document.documentElement.lang = locale || 'fr';
+    document.title = seo.title;
 
-    document.title = `${customTitles[pathname] || t.metaTitles[key]} — ${siteName}`;
+    upsertMeta('meta[name="description"]', 'name', 'description', seo.description);
+    upsertMeta('meta[name="keywords"]', 'name', 'keywords', seo.keywords);
+    upsertMeta('meta[name="robots"]', 'name', 'robots', seo.robots);
 
-    let description = document.querySelector('meta[name="description"]');
-    if (!description) {
-      description = document.createElement('meta');
-      description.setAttribute('name', 'description');
-      document.head.appendChild(description);
+    upsertMeta('meta[property="og:url"]', 'property', 'og:url', seo.canonicalUrl);
+    upsertMeta('meta[property="og:title"]', 'property', 'og:title', seo.title);
+    upsertMeta('meta[property="og:description"]', 'property', 'og:description', seo.description);
+    upsertMeta('meta[property="og:locale"]', 'property', 'og:locale', seo.ogLocale);
+
+    upsertMeta('meta[name="twitter:title"]', 'name', 'twitter:title', seo.title);
+    upsertMeta('meta[name="twitter:description"]', 'name', 'twitter:description', seo.description);
+
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonical);
     }
-    const pageDescription =
-      pathname === '/projects'
-        ? locale === 'fr'
-          ? 'Portefeuille projets HORIZONXPERT : équipements, commerce, agro-industrie, plateformes numériques EQUIPMALL et NENYO, classés selon 9 statuts officiels.'
-          : 'HORIZONXPERT project portfolio: equipment, trade, agro-industry, EQUIPMALL and NENYO platforms classified under 9 official maturity statuses.'
-        : pathname === '/invest'
-        ? locale === 'fr'
-          ? 'Espace investisseurs HORIZONXPERT : 5 instruments de participation et Data Room à accès contrôlé.'
-          : 'HORIZONXPERT Investor Portal: 5 financing instruments and controlled-access Data Room.'
-        : pathname === '/solutions'
-        ? locale === 'fr'
-          ? 'Offres et services HORIZONXPERT : commerce, sourcing, approvisionnement, équipements, maintenance, agriculture, ingénierie, distribution et structuration de projets.'
-          : 'HORIZONXPERT services and offerings: trade, sourcing, procurement, equipment, maintenance, agriculture, engineering, distribution and project structuring.'
-        : t.metaDescription;
-    description.setAttribute('content', pageDescription);
-
-    document.querySelector('meta[property="og:title"]')?.setAttribute('content', document.title);
-    document.querySelector('meta[property="og:description"]')?.setAttribute('content', pageDescription);
-    document.querySelector('meta[property="og:locale"]')?.setAttribute('content', locale);
-
-    let robots = document.querySelector('meta[name="robots"]');
-    if (!robots) {
-      robots = document.createElement('meta');
-      robots.setAttribute('name', 'robots');
-      document.head.appendChild(robots);
-    }
-    robots.setAttribute(
-      'content',
-      ['/account', '/admin', '/search'].includes(pathname) || pathname === '/requests' ? 'noindex, nofollow' : 'index, follow'
-    );
-  }, [pathname, locale, t]);
+    canonical.setAttribute('href', seo.canonicalUrl);
+  }, [pathname, locale]);
 
   return null;
 }
