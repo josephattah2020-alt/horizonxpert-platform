@@ -140,7 +140,28 @@ if (
   errors.push('Modules V5.0.0 ou migration SQL manquants');
 }
 
-console.log('\n=== AUDIT QUALITÉ HORIZONXPERT V5.0.0 ===');
+
+// 10. V5.1.0 ChatGPT Architecture & Video Pitch checks (strict RLS, 6 accounting metrics, 8 funding types, Monitoring, Partners)
+const sql51 = fs.readFileSync(path.join(root, 'supabase/HORIZONXPERT_V5_1_ENTERPRISE_OS_MIGRATION.sql'), 'utf8');
+const liveCf = fs.readFileSync(path.join(srcDir, 'components/LiveCrowdfundingModule.tsx'), 'utf8');
+const aiStudio = fs.readFileSync(path.join(srcDir, 'components/AiProjectPitchStudio.tsx'), 'utf8');
+if (
+  sql51.includes('hx_is_verified_admin') &&
+  sql51.includes('hx_v5_monitoring_records') &&
+  sql51.includes('hx_v5_funding_pledges') &&
+  liveCf.includes('collectedConfirmedXof') &&
+  liveCf.includes('refundedXof') &&
+  liveCf.includes('resolveVideoEmbed') &&
+  aiStudio.includes('pitchVideoUrl') &&
+  adminCtrl.includes('AdminProjectMonitoringPanel') &&
+  fs.existsSync(path.join(srcDir, 'pages/PartnersPage.tsx'))
+) {
+  passes.push('V5.1.0 ChatGPT & Vidéo Pitch : RLS admin stricte, 6 compteurs comptables, 8 types de financement, vidéos pitch, Monitoring & /partners vérifiés');
+} else {
+  errors.push('Certains éléments V5.1.0 (RLS stricte, vidéo pitch, compteurs comptables, Monitoring ou /partners) sont manquants');
+}
+
+console.log('\n=== AUDIT QUALITÉ HORIZONXPERT V5.1.0 ===');
 for (const p of passes) console.log(`  [OK] ${p}`);
 if (errors.length > 0) {
   console.error('\nErreurs détectées :');

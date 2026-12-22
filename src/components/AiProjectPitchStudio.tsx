@@ -205,6 +205,18 @@ function downloadBlob(filename: string, content: string, mime: string) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+
+function toEmbedVideo(raw: string): { kind: 'iframe' | 'video'; src: string } | null {
+  const u = raw.trim();
+  if (!u) return null;
+  const yt = u.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+  if (yt) return { kind: 'iframe', src: `https://www.youtube.com/embed/${yt[1]}` };
+  const vm = u.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+  if (vm) return { kind: 'iframe', src: `https://player.vimeo.com/video/${vm[1]}` };
+  if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(u)) return { kind: 'video', src: u };
+  return null;
+}
+
 export default function AiProjectPitchStudio({ seed }: { seed?: PitchSeed }) {
   const { locale } = useLanguage();
   const [title, setTitle] = useState(seed?.title || '');
@@ -213,6 +225,7 @@ export default function AiProjectPitchStudio({ seed }: { seed?: PitchSeed }) {
   const [instrument, setInstrument] = useState('Crowdfunding & Co-investissement');
   const [budgetXof, setBudgetXof] = useState(String(seed?.budgetXof || 15000000));
   const [rawIdea, setRawIdea] = useState(seed?.summary || '');
+  const [pitchVideoUrl, setPitchVideoUrl] = useState('');
   const [busy, setBusy] = useState(false);
   const [activeTab, setActiveTab] = useState<'pitch' | 'business_plan' | 'slides'>('pitch');
   const [slideIndex, setSlideIndex] = useState(0);
@@ -400,6 +413,9 @@ export default function AiProjectPitchStudio({ seed }: { seed?: PitchSeed }) {
         </span>
         <h2 style={{ margin: '6px 0 8px', color: '#071B3A' }}>{ui.heading}</h2>
         <p style={{ margin: '0 0 18px', color: '#34445A' }}>{ui.lead}</p>
+          <div style={{ marginTop: 10, display: 'inline-flex', alignItems: 'center', gap: 8, background: '#F7F5EF', border: '1px solid #C8943E', color: '#071B3A', padding: '6px 12px', borderRadius: 999, fontSize: 12, fontWeight: 700 }}>
+            <span>{locale === 'fr' ? 'Mode : Moteur structuré par modèles (local) · API IA générative prête via Edge Function' : 'Mode: Structured local template engine · Generative AI API ready via Edge Function'}</span>
+          </div>
 
         <form onSubmit={handleGenerate} style={{ display: 'grid', gap: 14 }}>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(220px,1fr))', gap: 12 }}>
@@ -463,7 +479,19 @@ export default function AiProjectPitchStudio({ seed }: { seed?: PitchSeed }) {
             </label>
           </div>
 
-          <label style={{ display: 'grid', gap: 6, fontSize: 13, fontWeight: 700, color: '#071B3A' }}>
+          <label style={{ display: 'grid', gap: 6, gridColumn: '1 / -1' }}>
+              <span style={{ fontSize: 13, fontWeight: 700, color: '#071B3A' }}>
+                {locale === 'fr' ? 'Vidéo de présentation du pitch (YouTube, Vimeo ou MP4 — recommandé)' : 'Pitch presentation video (YouTube, Vimeo or MP4 — recommended)'}
+              </span>
+              <input
+                type="url"
+                value={pitchVideoUrl}
+                onChange={(e) => setPitchVideoUrl(e.target.value)}
+                placeholder="https://www.youtube.com/watch?v=... ou https://.../pitch.mp4"
+                style={{ padding: '10px 12px', borderRadius: 10, border: '1px solid #cbd5e1', fontSize: 14 }}
+              />
+            </label>
+            <label style={{ display: 'grid', gap: 6, fontSize: 13, fontWeight: 700, color: '#071B3A' }}>
             {ui.ideaLabel}
             <textarea
               required
@@ -526,7 +554,22 @@ export default function AiProjectPitchStudio({ seed }: { seed?: PitchSeed }) {
             </div>
           </div>
 
-          {activeTab === 'pitch' && (
+          {activeTab === 'pitch' && (() => {
+              const embed = toEmbedVideo(pitchVideoUrl);
+              return embed ? (
+                <div style={{ marginBottom: 16, borderRadius: 14, overflow: 'hidden', border: '1px solid #E4E8ED', background: '#071B3A' }}>
+                  <div style={{ padding: '8px 14px', color: '#C8943E', fontSize: 12, fontWeight: 800 }}>
+                    {locale === 'fr' ? 'VIDÉO DE PRÉSENTATION DU PITCH' : 'PITCH PRESENTATION VIDEO'}
+                  </div>
+                  {embed.kind === 'iframe' ? (
+                    <iframe src={embed.src} title="Pitch Video" style={{ width: '100%', aspectRatio: '16 / 9', border: 0, display: 'block' }} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen />
+                  ) : (
+                    <video src={embed.src} controls style={{ width: '100%', maxHeight: 380, display: 'block', background: '#000' }} />
+                  )}
+                </div>
+              ) : null;
+            })()}
+            {activeTab === 'pitch' && (
             <div style={{ display: 'grid', gap: 14 }}>
               <div style={{ background: '#F7F5EF', padding: 16, borderRadius: 12, borderLeft: '4px solid #087A5B' }}>
                 <strong style={{ color: '#071B3A', display: 'block', marginBottom: 6 }}>{dossier.title}</strong>

@@ -50,6 +50,7 @@ import AdminAiCenterPanel from '../components/AdminAiCenterPanel';
 import AdminCommercialOpsSuite from '../components/AdminCommercialOpsSuite';
 import AdminCapitalLegalVault from '../components/AdminCapitalLegalVault';
 import AdminEcosystemPartnersHub from '../components/AdminEcosystemPartnersHub';
+import AdminProjectMonitoringPanel from '../components/AdminProjectMonitoringPanel';
 import CloudflareTurnstile from '../components/CloudflareTurnstile';
 import '../admin-control-center.css';
 import '../admin-v2-dashboard.css';
@@ -101,8 +102,8 @@ type AuditEntry = {
   created_at:string;
 };
 
-type Tab = 'overview'|'v4-governance'|'crm'|'finance'|'ai-center'|'commercial-ops'|'capital-vault'|'partners-hub'|'users'|'audit'|'ecosystems'|'modules'|'module-content'|'public-content'|'crowdfunding'|'commercial-requests'|'projects'|'security'|'integrations';
-const ADMIN_TABS:Tab[]=['overview','v4-governance','crm','finance','ai-center','commercial-ops','capital-vault','partners-hub','users','audit','ecosystems','modules','module-content','public-content','crowdfunding','commercial-requests','projects','security','integrations'];
+type Tab = 'overview'|'v4-governance'|'crm'|'finance'|'ai-center'|'commercial-ops'|'capital-vault'|'partners-hub'|'monitoring'|'users'|'audit'|'ecosystems'|'modules'|'module-content'|'public-content'|'crowdfunding'|'commercial-requests'|'projects'|'security'|'integrations';
+const ADMIN_TABS:Tab[]=['overview','v4-governance','crm','finance','ai-center','commercial-ops','capital-vault','partners-hub','monitoring','users','audit','ecosystems','modules','module-content','public-content','crowdfunding','commercial-requests','projects','security','integrations'];
 type NavigationItem = {id:Tab;label:string;icon:LucideIcon;visible:boolean};
 type NavigationGroup = {label:string;items:NavigationItem[]};
 
@@ -548,6 +549,7 @@ export default function AdminControlCenter() {
         {id:'commercial-ops',label:fr?'Devis PDF, Sourcing & Logistique':'PDF Quotes, Sourcing & Logistics',icon:ShoppingCart,visible:true},
         {id:'capital-vault',label:fr?'Data Room, NDA & Paiements':'Data Room, NDA & Payments',icon:KeyRound,visible:true},
         {id:'partners-hub',label:fr?'Partenaires & Hub Holding':'Partners & Holding Hub',icon:Globe2,visible:true},
+        {id:'monitoring',label:fr?'Suivi & Redevabilité':'Project Monitoring',icon:Activity,visible:true},
       ]
     },
     {
@@ -576,7 +578,7 @@ export default function AdminControlCenter() {
     items:group.items.filter(item=>item.visible&&item.label.toLocaleLowerCase().includes(normalizedSearch))
   })).filter(group=>group.items.length>0);
   const activeTitle:Record<Tab,string>={
-    overview:t.overview,'v4-governance':fr?'Gouvernance V4 & Data Room':'V4 Governance & Data Room',crm:shell.crm,finance:shell.finance,'ai-center':t.ai,'commercial-ops':fr?'Devis PDF, Sourcing & Logistique':'PDF Quotes, Sourcing & Logistics','capital-vault':fr?'Data Room, NDA & Paiements':'Data Room, NDA & Payments','partners-hub':fr?'Partenaires & Hub Holding':'Partners & Holding Hub',users:t.users,audit:t.audit,ecosystems:t.ecosystems,modules:t.modules,'module-content':fr?'Dossiers des modules':'Module dossiers','public-content':fr?'Catalogue public & contenus':'Public catalogue & content',crowdfunding:'Crowdfunding','commercial-requests':fr?'Demandes commerciales':'Commercial requests',projects:t.projects,security:fr?'Sécurité & protection':'Security & protection',integrations:shell.integrations
+    overview:t.overview,'v4-governance':fr?'Gouvernance V4 & Data Room':'V4 Governance & Data Room',crm:shell.crm,finance:shell.finance,'ai-center':t.ai,'commercial-ops':fr?'Devis PDF, Sourcing & Logistique':'PDF Quotes, Sourcing & Logistics','capital-vault':fr?'Data Room, NDA & Paiements':'Data Room, NDA & Payments','partners-hub':fr?'Partenaires & Hub Holding':'Partners & Holding Hub','monitoring':fr?'Suivi & Redevabilité':'Project Monitoring',users:t.users,audit:t.audit,ecosystems:t.ecosystems,modules:t.modules,'module-content':fr?'Dossiers des modules':'Module dossiers','public-content':fr?'Catalogue public & contenus':'Public catalogue & content',crowdfunding:'Crowdfunding','commercial-requests':fr?'Demandes commerciales':'Commercial requests',projects:t.projects,security:fr?'Sécurité & protection':'Security & protection',integrations:shell.integrations
   };
 
   function navigateTo(next:Tab) {
@@ -689,6 +691,7 @@ export default function AdminControlCenter() {
           {tab==='commercial-ops'&&<AdminCommercialOpsSuite locale={locale}/>}
           {tab==='capital-vault'&&<AdminCapitalLegalVault locale={locale}/>}
           {tab==='partners-hub'&&<AdminEcosystemPartnersHub locale={locale}/>}
+          {tab==='monitoring'&&<AdminProjectMonitoringPanel locale={locale}/>}
           {tab==='security'&&canReadSecurity&&<AdminSecurityCenter locale={locale}/>}
           {tab==='users'&&canReadDirectory&&<AdminUserManager locale={locale} canManageRoles={hasRole('super_admin')}/>}
           {tab==='ecosystems'&&canReadEcosystems&&<AdminEcosystemManager locale={locale} canManage={canManageEcosystems}/>}

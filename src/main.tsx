@@ -24,6 +24,7 @@ import PublicServicesPage from './components/PublicServices';
 const EcosystemHubPage = lazy(() => import('./pages/EcosystemHubPage'));
 const AdminControlCenter = lazy(() => import('./pages/AdminControlCenter'));
 const LegalPage = lazy(() => import('./pages/LegalPage'));
+const PartnersPage = lazy(() => import('./pages/PartnersPage'));
 
 function RouteLoading() {
   const { locale } = useLanguage();
@@ -164,7 +165,7 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
             <Route path="global-trade" element={<DivisionPage trade />} />
             <Route path="equipmall" element={<ContentPage kind="equipmall" />} />
             <Route path="solutions" element={<PublicServicesPage />} />
-            <Route path="partners" element={<ContentPage kind="partners" />} />
+            <Route path="partners" element={<Suspense fallback={<RouteLoading />}><PartnersPage /></Suspense>} />
             <Route path="news" element={<NewsPage />} />
             <Route path="contact" element={<Contact />} />
             <Route path="search" element={<SearchPage />} />
