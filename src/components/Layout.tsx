@@ -216,6 +216,7 @@ export default function Layout() {
             <span>NIF : {HORIZONXPERT_CONTACT.nif}</span>
             <a href={`mailto:${HORIZONXPERT_CONTACT.email}`}>{HORIZONXPERT_CONTACT.email}</a>
             <a href={`tel:${HORIZONXPERT_CONTACT.phones[0].tel}`}>{HORIZONXPERT_CONTACT.phones[0].label}</a>
+            <a href={`tel:${HORIZONXPERT_CONTACT.phones[1].tel}`}>{HORIZONXPERT_CONTACT.phones[1].label}</a>
           </div>
         </div>
         <div
