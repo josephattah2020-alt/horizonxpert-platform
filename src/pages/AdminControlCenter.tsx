@@ -46,6 +46,7 @@ import AdminIntegrationHub from '../components/AdminIntegrationHub';
 import AdminV4GovernancePanel from '../components/AdminV4GovernancePanel';
 import HxCorporateConsoleLevel1 from '../components/HxCorporateConsoleLevel1';
 import HxPortalAdminLevel2 from '../components/HxPortalAdminLevel2';
+import HxCrowdfundingPitchEngine from '../components/HxCrowdfundingPitchEngine';
 import AdminGroupCrmPanel from '../components/AdminGroupCrmPanel';
 import AdminFinanceBiPanel from '../components/AdminFinanceBiPanel';
 import AdminAiCenterPanel from '../components/AdminAiCenterPanel';
@@ -104,8 +105,8 @@ type AuditEntry = {
   created_at:string;
 };
 
-type Tab = 'overview'|'corporate-l1'|'portal-l2'|'v4-governance'|'crm'|'finance'|'ai-center'|'commercial-ops'|'capital-vault'|'partners-hub'|'monitoring'|'users'|'audit'|'ecosystems'|'modules'|'module-content'|'public-content'|'crowdfunding'|'commercial-requests'|'projects'|'security'|'integrations';
-const ADMIN_TABS:Tab[]=['overview','corporate-l1','portal-l2','v4-governance','crm','finance','ai-center','commercial-ops','capital-vault','partners-hub','monitoring','users','audit','ecosystems','modules','module-content','public-content','crowdfunding','commercial-requests','projects','security','integrations'];
+type Tab = 'overview'|'corporate-l1'|'portal-l2'|'crowdfunding-studio'|'v4-governance'|'crm'|'finance'|'ai-center'|'commercial-ops'|'capital-vault'|'partners-hub'|'monitoring'|'users'|'audit'|'ecosystems'|'modules'|'module-content'|'public-content'|'crowdfunding'|'commercial-requests'|'projects'|'security'|'integrations';
+const ADMIN_TABS:Tab[]=['overview','corporate-l1','portal-l2','crowdfunding-studio','v4-governance','crm','finance','ai-center','commercial-ops','capital-vault','partners-hub','monitoring','users','audit','ecosystems','modules','module-content','public-content','crowdfunding','commercial-requests','projects','security','integrations'];
 type NavigationItem = {id:Tab;label:string;icon:LucideIcon;visible:boolean};
 type NavigationGroup = {label:string;items:NavigationItem[]};
 
@@ -543,6 +544,7 @@ export default function AdminControlCenter() {
       items: [
         { id: 'corporate-l1', label: locale === 'fr' ? 'Niveau 1 · Console Corporate' : 'Level 1 · Corporate Console', icon: ShieldCheck, visible: true },
         { id: 'portal-l2', label: locale === 'fr' ? 'Niveau 2 · Admin Portail' : 'Level 2 · Portal Admin', icon: Globe2, visible: true },
+        { id: 'crowdfunding-studio', label: locale === 'fr' ? 'Studio Crowdfunding & Pitch IA' : 'Crowdfunding & AI Pitch Studio', icon: Globe2, visible: true },
       ],
     },
     {
@@ -587,6 +589,7 @@ export default function AdminControlCenter() {
     items:group.items.filter(item=>item.visible&&item.label.toLocaleLowerCase().includes(normalizedSearch))
   })).filter(group=>group.items.length>0);
   const activeTitle:Record<Tab,string>={
+    'crowdfunding-studio': 'Studio Crowdfunding, PDF & Pitch IA',
     'corporate-l1': 'Console Corporate · Niveau 1',
     'portal-l2': 'Admin Portail · Niveau 2',
     overview:t.overview,'v4-governance':fr?'Gouvernance V4 & Data Room':'V4 Governance & Data Room',crm:shell.crm,finance:shell.finance,'ai-center':t.ai,'commercial-ops':fr?'Devis PDF, Sourcing & Logistique':'PDF Quotes, Sourcing & Logistics','capital-vault':fr?'Data Room, NDA & Paiements':'Data Room, NDA & Payments','partners-hub':fr?'Partenaires & Hub Holding':'Partners & Holding Hub','monitoring':fr?'Suivi & Redevabilité':'Project Monitoring',users:t.users,audit:t.audit,ecosystems:t.ecosystems,modules:t.modules,'module-content':fr?'Dossiers des modules':'Module dossiers','public-content':fr?'Catalogue public & contenus':'Public catalogue & content',crowdfunding:'Crowdfunding','commercial-requests':fr?'Demandes commerciales':'Commercial requests',projects:t.projects,security:fr?'Sécurité & protection':'Security & protection',integrations:shell.integrations
@@ -695,8 +698,9 @@ export default function AdminControlCenter() {
             onNavigate={next=>navigateTo(next)}
           />}
 
-          {tab==='corporate-l1'&&<HxCorporateConsoleLevel1 locale={locale}/>}
+          {tab==='corporate-l1'&&<HxCorporateConsoleLevel1 locale={locale} onOpenPortalTab={(nextTab) => setTab(nextTab as Tab)}/>}
           {tab==='portal-l2'&&<HxPortalAdminLevel2 locale={locale} onOpenPortalTab={(nextTab) => setTab(nextTab as Tab)}/>}
+          {tab==='crowdfunding-studio'&&<HxCrowdfundingPitchEngine/>}
           {tab==='v4-governance'&&<AdminV4GovernancePanel locale={locale}/>}
           {tab==='crm'&&(canReadCommercialRequests||canReadDirectory)&&<AdminGroupCrmPanel locale={locale}/>}
           {tab==='finance'&&(canReadFinance||canReadProjects)&&<AdminFinanceBiPanel locale={locale}/>}

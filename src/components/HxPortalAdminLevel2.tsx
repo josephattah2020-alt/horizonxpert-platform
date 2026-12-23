@@ -1,295 +1,471 @@
-import { useState } from 'react';
-import { Briefcase, Download, FileText, Globe, Handshake, Megaphone } from 'lucide-react';
+import { useEffect, useState, type FormEvent } from 'react';
+import {
+  Briefcase,
+  Check,
+  Download,
+  Edit3,
+  Eye,
+  EyeOff,
+  FileText,
+  Flame,
+  Handshake,
+  Megaphone,
+  Plug,
+  Plus,
+  Trash2,
+  X,
+} from 'lucide-react';
+import { supabase } from '../lib/supabase';
+const getSb = () => { if (!supabase) throw new Error('offline'); return supabase; };
 
-interface PortalAnnouncement {
+interface Props {
+  locale: string;
+  onOpenPortalTab?: (nextTab: string) => void;
+}
+
+interface AnnouncementItem {
   id: string;
   title: string;
-  category: 'Institutionnel' | 'Services' | 'Investissements' | 'Partenariats' | 'Actualités';
+  category: string;
   summary: string;
-  published: boolean;
-  updatedAt: string;
+  is_published: boolean;
+  updated_at: string;
 }
 
-const PORTAL_STORAGE_KEY = 'hx_l2_portal_announcements_v5_5';
+const LS_KEY = 'hx_v6_portal_announcements';
 
-function loadAnnouncements(): PortalAnnouncement[] {
-  try {
-    const raw = localStorage.getItem(PORTAL_STORAGE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed)) return parsed;
-    }
-  } catch {
-    // ignore
-  }
-  return [
-    {
-      id: 'ann-hx-1',
-      title: 'HORIZONXPERT — Portail Institutionnel & Services (Togo & Mali)',
-      category: 'Institutionnel',
-      summary: 'Présentation officielle de la maison mère HORIZONXPERT (Lomé) et de SEFA GLOBAL SERVICES (Bamako), reliant les écosystèmes autonomes EQUIPMALL et NENYO.',
-      published: true,
-      updatedAt: '2026-12-23',
-    },
-  ];
-}
+const DEFAULT_SEED: AnnouncementItem[] = [
+  {
+    id: 'seed-hx-portal-1',
+    title: 'HORIZONXPERT — Portail Institutionnel & Services (Togo & Mali)',
+    category: 'Institutionnel',
+    summary:
+      'Présentation officielle de la maison mère HORIZONXPERT (Lomé) et de SEFA GLOBAL SERVICES (Bamako), reliant les écosystèmes autonomes EQUIPMALL et NENYO.',
+    is_published: true,
+    updated_at: '2026-12-23',
+  },
+];
 
-export default function HxPortalAdminLevel2({
-  locale = 'fr',
-  onOpenPortalTab,
-}: {
-  locale?: string;
-  onOpenPortalTab?: (tab: string) => void;
-}) {
-  const isFr = locale !== 'en';
-  const [items, setItems] = useState<PortalAnnouncement[]>(loadAnnouncements);
+export default function HxPortalAdminLevel2({ locale, onOpenPortalTab }: Props) {
+  const fr = locale !== 'en';
+  const [items, setItems] = useState<AnnouncementItem[]>(DEFAULT_SEED);
   const [title, setTitle] = useState('');
-  const [category, setCategory] = useState<PortalAnnouncement['category']>('Actualités');
+  const [category, setCategory] = useState('Actualités');
   const [summary, setSummary] = useState('');
-  const [toast, setToast] = useState('');
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [editTitle, setEditTitle] = useState('');
+  const [editCategory, setEditCategory] = useState('Actualités');
+  const [editSummary, setEditSummary] = useState('');
+  const [feedback, setFeedback] = useState('');
 
-  const persist = (next: PortalAnnouncement[]) => {
+  useEffect(() => {
+    let mounted = true;
+    (async () => {
+      try {
+        const { data, error } = await getSb()
+          .from('hx_portal_announcements')
+          .select('*')
+          .order('updated_at', { ascending: false });
+        if (!error && data && data.length > 0 && mounted) {
+          setItems(data as AnnouncementItem[]);
+          return;
+        }
+      } catch {
+        // fallback localStorage
+      }
+      try {
+        const saved = localStorage.getItem(LS_KEY);
+        if (saved && mounted) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) setItems(parsed);
+        }
+      } catch {
+        // ignore
+      }
+    })();
+    return () => {
+      mounted = false;
+    };
+  }, []);
+
+  const syncLocal = (next: AnnouncementItem[]) => {
     setItems(next);
     try {
-      localStorage.setItem(PORTAL_STORAGE_KEY, JSON.stringify(next));
+      localStorage.setItem(LS_KEY, JSON.stringify(next));
     } catch {
       // ignore
     }
   };
 
-  const addItem = () => {
-    if (!title.trim() || !summary.trim()) {
-      setToast(isFr ? 'Renseignez le titre et le résumé avant de publier.' : 'Fill title and summary first.');
-      return;
+  const handleAdd = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!title.trim() || !summary.trim()) return;
+    const nowIso = new Date().toISOString();
+    const payload = {
+      title: title.trim(),
+      category,
+      summary: summary.trim(),
+      is_published: true,
+      updated_at: nowIso,
+    };
+    try {
+      const { data, error } = await getSb()
+        .from('hx_portal_announcements')
+        .insert(payload)
+        .select('*')
+        .single();
+      if (!error && data) {
+        syncLocal([data as AnnouncementItem, ...items]);
+        setTitle('');
+        setSummary('');
+        setFeedback('Contenu publié et synchronisé avec Supabase.');
+        return;
+      }
+    } catch {
+      // fallback
     }
-    const next: PortalAnnouncement[] = [
-      {
-        id: `ann-${Date.now()}`,
-        title: title.trim(),
-        category,
-        summary: summary.trim(),
-        published: true,
-        updatedAt: new Date().toISOString().slice(0, 10),
-      },
-      ...items,
-    ];
-    persist(next);
+    const localItem: AnnouncementItem = {
+      id: `local-${Date.now()}`,
+      ...payload,
+      updated_at: nowIso.slice(0, 10),
+    };
+    syncLocal([localItem, ...items]);
     setTitle('');
     setSummary('');
-    setToast(isFr ? 'Contenu Portail Niveau 2 enregistré.' : 'Level 2 Portal content saved.');
+    setFeedback('Contenu enregistré (local — exécutez le SQL V6.0 pour activer la sync Supabase).');
   };
 
-  const togglePublish = (id: string) => {
-    persist(items.map((it) => (it.id === id ? { ...it, published: !it.published } : it)));
+  const startEdit = (item: AnnouncementItem) => {
+    setEditingId(item.id);
+    setEditTitle(item.title);
+    setEditCategory(item.category);
+    setEditSummary(item.summary);
   };
 
-  const downloadPortalSitemap = () => {
-    const origin = 'https://horizonxpert-portal.phattah6.workers.dev';
-    const today = new Date().toISOString().slice(0, 10);
-    const urls = ['/', '/about', '/divisions', '/solutions', '/projects', '/ecosystems', '/invest', '/partners', '/news', '/contact', '/mentions-legales', '/confidentialite'];
-    const xml = [
-      '<?xml version="1.0" encoding="UTF-8"?>',
-      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-      ...urls.map((u) => `  <url><loc>${origin}${u}</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq></url>`),
-      '</urlset>',
-    ].join('\n');
+  const saveEdit = async (id: string) => {
+    if (!editTitle.trim() || !editSummary.trim()) return;
+    const nowIso = new Date().toISOString();
+    try {
+      if (!id.startsWith('local-') && !id.startsWith('seed-')) {
+        await getSb()
+          .from('hx_portal_announcements')
+          .update({
+            title: editTitle.trim(),
+            category: editCategory,
+            summary: editSummary.trim(),
+            updated_at: nowIso,
+          })
+          .eq('id', id);
+      }
+    } catch {
+      // ignore
+    }
+    syncLocal(
+      items.map((it) =>
+        it.id === id
+          ? { ...it, title: editTitle.trim(), category: editCategory, summary: editSummary.trim(), updated_at: nowIso.slice(0, 10) }
+          : it
+      )
+    );
+    setEditingId(null);
+    setFeedback('Publication modifiée avec succès.');
+  };
+
+  const togglePublish = async (item: AnnouncementItem) => {
+    const nextState = !item.is_published;
+    try {
+      if (!item.id.startsWith('local-') && !item.id.startsWith('seed-')) {
+        await getSb()
+          .from('hx_portal_announcements')
+          .update({ is_published: nextState, updated_at: new Date().toISOString() })
+          .eq('id', item.id);
+      }
+    } catch {
+      // ignore
+    }
+    syncLocal(items.map((it) => (it.id === item.id ? { ...it, is_published: nextState } : it)));
+    setFeedback(nextState ? 'Contenu repassé en Publié.' : 'Contenu mis en Brouillon (masqué du public).');
+  };
+
+  const deleteItem = async (id: string) => {
+    try {
+      if (!id.startsWith('local-') && !id.startsWith('seed-')) {
+        await getSb().from('hx_portal_announcements').delete().eq('id', id);
+      }
+    } catch {
+      // ignore
+    }
+    syncLocal(items.filter((it) => it.id !== id));
+    setFeedback('Publication supprimée.');
+  };
+
+  const downloadSitemap = () => {
+    const urls = [
+      '/',
+      '/about',
+      '/services',
+      '/projects',
+      '/crowdfunding',
+      '/investment',
+      '/partners',
+      '/news',
+      '/ecosystem',
+      '/contact',
+      '/legal',
+    ];
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
+      .map(
+        (u) =>
+          `  <url><loc>https://horizonxpert-portal.phattah6.workers.dev${u}</loc><lastmod>${new Date()
+            .toISOString()
+            .slice(0, 10)}</lastmod><priority>${u === '/' ? '1.0' : '0.8'}</priority></url>`
+      )
+      .join('\n')}\n</urlset>`;
     const blob = new Blob([xml], { type: 'application/xml;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'horizonxpert-portal-sitemap.xml';
-    document.body.appendChild(a);
+    a.download = 'sitemap-horizonxpert-portal.xml';
     a.click();
-    document.body.removeChild(a);
-    setTimeout(() => URL.revokeObjectURL(url), 1500);
-    setToast(isFr ? 'Sitemap XML institutionnel HORIZONXPERT téléchargé.' : 'HORIZONXPERT Sitemap XML downloaded.');
+    URL.revokeObjectURL(url);
+    setFeedback('Sitemap XML institutionnel HORIZONXPERT téléchargé.');
   };
+
+  const shortcuts = [
+    { id: 'public-content', label: 'Pages & Contenus Publics', icon: FileText },
+    { id: 'projects', label: 'Projets & Divisions', icon: Briefcase },
+    { id: 'crowdfunding-studio', label: 'Studio Crowdfunding, PDF & Pitch IA (V6.0)', icon: Flame },
+    { id: 'crowdfunding', label: 'Campagnes Crowdfunding Live', icon: Handshake },
+    { id: 'partners-hub', label: 'Partenariats & Demandes', icon: Megaphone },
+    { id: 'integrations', label: 'Intégrations & API (Google / Analytics / Paiements)', icon: Plug },
+  ];
 
   return (
     <div style={{ display: 'grid', gap: 16 }}>
-      <div
-        style={{
-          background: 'linear-gradient(135deg, #064e3b 0%, #0f766e 60%, #0e7490 100%)',
-          color: '#ffffff',
-          borderRadius: 16,
-          padding: 20,
-          borderBottom: '3px solid #f59e0b',
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12, fontWeight: 800, letterSpacing: 0.8, opacity: 0.9 }}>
-          <Globe size={16} />
-          {isFr ? 'NIVEAU 2 · ADMIN PORTAIL INSTITUTIONNEL HORIZONXPERT' : 'LEVEL 2 · HORIZONXPERT PORTAL ADMIN'}
-        </div>
-        <h2 style={{ margin: '8px 0 6px', fontSize: 22, fontWeight: 900 }}>
-          {isFr ? 'Pages Institutionnelles, Services, Projets, Investissements & Actualités' : 'Institutional Pages, Services, Projects, Investments & News'}
-        </h2>
-        <p style={{ margin: 0, fontSize: 13.5, opacity: 0.92, lineHeight: 1.5 }}>
-          {isFr
-            ? 'Pilotage éditorial et opérationnel du portail public horizonxpert-portal.phattah6.workers.dev, strictement séparé de la Console Corporate (N1) et des consoles autonomes EQUIPMALL (N3A) et NENYO (N3B).'
-            : 'Editorial and operational management of the public HorizonXpert portal, strictly separated from Corporate Console (L1) and autonomous EQUIPMALL/NENYO consoles.'}
-        </p>
-      </div>
-
-      {/* Accès rapides aux modules éditoriaux du Portail */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: 10 }}>
-        {[
-          { tab: 'public-content', label: 'Pages & Contenus Publics', icon: FileText },
-          { tab: 'projects', label: 'Projets & Divisions', icon: Briefcase },
-          { tab: 'crowdfunding', label: 'Investissements & Financement', icon: Handshake },
-          { tab: 'commercial-requests', label: 'Partenariats & Demandes', icon: Megaphone },
-        ].map((btn) => {
-          const Icon = btn.icon;
+      {/* Raccourcis de contrôle direct vers tous les modules publiés */}
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 10 }}>
+        {shortcuts.map((sc) => {
+          const Icon = sc.icon;
           return (
             <button
-              key={btn.tab}
+              key={sc.id}
               type="button"
-              onClick={() => onOpenPortalTab?.(btn.tab)}
+              onClick={() => onOpenPortalTab?.(sc.id)}
               style={{
                 display: 'flex',
                 alignItems: 'center',
                 gap: 10,
-                padding: '12px 14px',
-                borderRadius: 12,
-                border: '1px solid #cbd5e1',
-                background: '#ffffff',
+                padding: '13px 15px',
+                borderRadius: 14,
+                background: sc.id === 'crowdfunding-studio' ? '#fff7ed' : '#ffffff',
+                border: sc.id === 'crowdfunding-studio' ? '2px solid #ea580c' : '1px solid #e2e8f0',
                 color: '#0f172a',
-                fontWeight: 800,
-                fontSize: 13,
+                fontWeight: 700,
+                fontSize: 14,
                 cursor: 'pointer',
                 textAlign: 'left',
               }}
             >
-              <Icon size={17} color="#0f766e" />
-              <span>{btn.label}</span>
+              <Icon size={18} color={sc.id === 'crowdfunding-studio' ? '#ea580c' : '#0f766e'} />
+              <span>{sc.label}</span>
             </button>
           );
         })}
       </div>
 
-      {/* Publication rapide Actualités / Communiqués / Partenariats */}
-      <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: 14, padding: 16 }}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 10, marginBottom: 12 }}>
-          <h3 style={{ margin: 0, fontSize: 16, fontWeight: 900, color: '#0f172a' }}>
-            {isFr ? 'Gestion des Communiqués, Services & Actualités Portail' : 'Portal Announcements, Services & News'}
+      {/* Gestion CRUD complète des communiqués, services & actualités */}
+      <div style={{ background: '#ffffff', borderRadius: 18, padding: 18, border: '1px solid #e2e8f0' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10, marginBottom: 14 }}>
+          <h3 style={{ margin: 0, fontSize: 19, fontWeight: 800, color: '#0f172a' }}>
+            {fr ? 'Contrôle Complet des Publications Portail (Niveau 2)' : 'Full Portal Publishing Control (Level 2)'}
           </h3>
           <button
             type="button"
-            onClick={downloadPortalSitemap}
+            onClick={downloadSitemap}
             style={{
               display: 'inline-flex',
               alignItems: 'center',
+              gap: 8,
+              background: '#0f766e',
+              color: '#ffffff',
+              border: 'none',
+              borderRadius: 10,
+              padding: '9px 14px',
+              fontWeight: 700,
+              fontSize: 13,
+              cursor: 'pointer',
+            }}
+          >
+            <Download size={15} /> Sitemap XML (SEO Google)
+          </button>
+        </div>
+
+        {feedback && (
+          <div style={{ marginBottom: 12, padding: '10px 12px', borderRadius: 10, background: '#ecfdf5', color: '#065f46', fontSize: 13, fontWeight: 600 }}>
+            {feedback}
+          </div>
+        )}
+
+        <form onSubmit={handleAdd} style={{ display: 'grid', gap: 10, marginBottom: 18 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: 10 }}>
+            <input
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              placeholder="Titre de la page, service, communiqué ou actualité"
+              style={{ padding: '10px 12px', borderRadius: 10, border: '1px solid #cbd5e1', fontSize: 14 }}
+            />
+            <select
+              value={category}
+              onChange={(e) => setCategory(e.target.value)}
+              style={{ padding: '10px 12px', borderRadius: 10, border: '1px solid #cbd5e1', fontSize: 14, background: '#ffffff' }}
+            >
+              <option value="Actualités">Actualités</option>
+              <option value="Institutionnel">Institutionnel</option>
+              <option value="Services">Services</option>
+              <option value="Projets">Projets</option>
+              <option value="Partenariats">Partenariats</option>
+            </select>
+          </div>
+          <textarea
+            value={summary}
+            onChange={(e) => setSummary(e.target.value)}
+            rows={3}
+            placeholder="Résumé éditorial officiel (sans données privées des filiales)"
+            style={{ padding: '10px 12px', borderRadius: 10, border: '1px solid #cbd5e1', fontSize: 14, fontFamily: 'inherit' }}
+          />
+          <button
+            type="submit"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
               gap: 6,
               background: '#0f766e',
               color: '#ffffff',
               border: 'none',
-              borderRadius: 8,
-              padding: '7px 12px',
-              fontSize: 12,
-              fontWeight: 800,
+              borderRadius: 10,
+              padding: '11px 16px',
+              fontWeight: 700,
+              fontSize: 14,
               cursor: 'pointer',
+              justifySelf: 'start',
             }}
           >
-            <Download size={14} /> Sitemap XML (SEO Google)
+            <Plus size={16} /> Enregistrer & Publier dans le Portail Niveau 2
           </button>
-        </div>
+        </form>
 
-        {toast && (
-          <div style={{ background: '#ecfdf5', border: '1px solid #a7f3d0', color: '#065f46', padding: '8px 12px', borderRadius: 10, fontSize: 12.5, fontWeight: 700, marginBottom: 10 }}>
-            {toast}
-          </div>
-        )}
-
-        <div style={{ display: 'grid', gap: 10, marginBottom: 14 }}>
-          <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: 8 }}>
-            <input
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              placeholder="Titre de la page, service, partenariat ou actualité"
-              style={{ padding: 9, borderRadius: 8, border: '1px solid #cbd5e1', fontSize: 13 }}
-            />
-            <select
-              value={category}
-              onChange={(e) => setCategory(e.target.value as PortalAnnouncement['category'])}
-              style={{ padding: 9, borderRadius: 8, border: '1px solid #cbd5e1', fontSize: 13 }}
-            >
-              <option value="Institutionnel">Institutionnel</option>
-              <option value="Services">Services</option>
-              <option value="Investissements">Investissements</option>
-              <option value="Partenariats">Partenariats</option>
-              <option value="Actualités">Actualités</option>
-            </select>
-          </div>
-          <textarea
-            rows={2}
-            value={summary}
-            onChange={(e) => setSummary(e.target.value)}
-            placeholder="Résumé éditorial officiel (sans données privées des filiales)"
-            style={{ padding: 9, borderRadius: 8, border: '1px solid #cbd5e1', fontSize: 13 }}
-          />
-          <div>
-            <button
-              type="button"
-              onClick={addItem}
-              style={{
-                background: '#0f766e',
-                color: '#ffffff',
-                border: 'none',
-                borderRadius: 8,
-                padding: '9px 16px',
-                fontWeight: 800,
-                fontSize: 12.5,
-                cursor: 'pointer',
-              }}
-            >
-              + Enregistrer dans le Portail Niveau 2
-            </button>
-          </div>
-        </div>
-
-        <div style={{ display: 'grid', gap: 8 }}>
-          {items.map((it) => (
-            <div
-              key={it.id}
-              style={{
-                border: '1px solid #e2e8f0',
-                borderRadius: 10,
-                padding: 12,
-                background: '#f8fafc',
-                display: 'flex',
-                flexWrap: 'wrap',
-                justifyContent: 'space-between',
-                gap: 10,
-                alignItems: 'center',
-              }}
-            >
-              <div style={{ flex: 1, minWidth: 220 }}>
-                <div style={{ fontWeight: 800, fontSize: 13.5, color: '#0f172a' }}>
-                  {it.title}{' '}
-                  <span style={{ fontSize: 11, fontWeight: 800, color: '#0f766e', background: '#ccfbf1', padding: '2px 7px', borderRadius: 999 }}>
-                    {it.category}
-                  </span>
-                </div>
-                <div style={{ fontSize: 12.5, color: '#475569', marginTop: 4 }}>{it.summary}</div>
-                <div style={{ fontSize: 11.5, color: '#64748b', marginTop: 3 }}>Mis à jour le {it.updatedAt}</div>
-              </div>
-              <button
-                type="button"
-                onClick={() => togglePublish(it.id)}
+        <div style={{ display: 'grid', gap: 12 }}>
+          {items.map((item) => {
+            const isEditing = editingId === item.id;
+            return (
+              <div
+                key={item.id}
                 style={{
-                  background: it.published ? '#dcfce7' : '#f1f5f9',
-                  color: it.published ? '#166534' : '#475569',
-                  border: '1px solid #cbd5e1',
-                  borderRadius: 999,
-                  padding: '5px 12px',
-                  fontSize: 11.5,
-                  fontWeight: 800,
-                  cursor: 'pointer',
+                  border: '1px solid #e2e8f0',
+                  borderRadius: 14,
+                  padding: 14,
+                  background: item.is_published ? '#ffffff' : '#f8fafc',
                 }}
               >
-                {it.published ? 'Publié' : 'Brouillon'}
-              </button>
-            </div>
-          ))}
+                {isEditing ? (
+                  <div style={{ display: 'grid', gap: 8 }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: 8 }}>
+                      <input
+                        value={editTitle}
+                        onChange={(e) => setEditTitle(e.target.value)}
+                        style={{ padding: '8px 10px', borderRadius: 8, border: '1px solid #94a3b8', fontSize: 14, fontWeight: 700 }}
+                      />
+                      <select
+                        value={editCategory}
+                        onChange={(e) => setEditCategory(e.target.value)}
+                        style={{ padding: '8px 10px', borderRadius: 8, border: '1px solid #94a3b8', fontSize: 13 }}
+                      >
+                        <option value="Actualités">Actualités</option>
+                        <option value="Institutionnel">Institutionnel</option>
+                        <option value="Services">Services</option>
+                        <option value="Projets">Projets</option>
+                        <option value="Partenariats">Partenariats</option>
+                      </select>
+                    </div>
+                    <textarea
+                      value={editSummary}
+                      onChange={(e) => setEditSummary(e.target.value)}
+                      rows={3}
+                      style={{ padding: '8px 10px', borderRadius: 8, border: '1px solid #94a3b8', fontSize: 13, fontFamily: 'inherit' }}
+                    />
+                    <div style={{ display: 'flex', gap: 8 }}>
+                      <button
+                        type="button"
+                        onClick={() => saveEdit(item.id)}
+                        style={{ display: 'inline-flex', alignItems: 'center', gap: 5, background: '#0f766e', color: '#fff', border: 'none', borderRadius: 8, padding: '7px 12px', fontSize: 12, fontWeight: 700, cursor: 'pointer' }}
+                      >
+                        <Check size={14} /> Enregistrer
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setEditingId(null)}
+                        style={{ display: 'inline-flex', alignItems: 'center', gap: 5, background: '#e2e8f0', color: '#0f172a', border: 'none', borderRadius: 8, padding: '7px 12px', fontSize: 12, fontWeight: 700, cursor: 'pointer' }}
+                      >
+                        <X size={14} /> Annuler
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  <>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8, flexWrap: 'wrap' }}>
+                      <div style={{ fontWeight: 800, fontSize: 15, color: '#0f172a' }}>
+                        {item.title}{' '}
+                        <span style={{ fontSize: 11, fontWeight: 700, padding: '2px 8px', borderRadius: 999, background: '#ccfbf1', color: '#0f766e', marginLeft: 4 }}>
+                          {item.category}
+                        </span>
+                      </div>
+                      <span
+                        style={{
+                          fontSize: 11,
+                          fontWeight: 700,
+                          padding: '3px 9px',
+                          borderRadius: 999,
+                          background: item.is_published ? '#dcfce7' : '#e2e8f0',
+                          color: item.is_published ? '#166534' : '#475569',
+                        }}
+                      >
+                        {item.is_published ? 'Publié' : 'Brouillon'}
+                      </span>
+                    </div>
+                    <p style={{ margin: '8px 0', fontSize: 13.5, color: '#475569', lineHeight: 1.5 }}>{item.summary}</p>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginTop: 10 }}>
+                      <span style={{ fontSize: 12, color: '#64748b' }}>Mis à jour le {String(item.updated_at).slice(0, 10)}</span>
+                      <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                        <button
+                          type="button"
+                          onClick={() => startEdit(item)}
+                          style={{ display: 'inline-flex', alignItems: 'center', gap: 4, background: '#eff6ff', color: '#1d4ed8', border: '1px solid #bfdbfe', borderRadius: 8, padding: '5px 10px', fontSize: 12, fontWeight: 700, cursor: 'pointer' }}
+                        >
+                          <Edit3 size={13} /> Modifier
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => togglePublish(item)}
+                          style={{ display: 'inline-flex', alignItems: 'center', gap: 4, background: '#f8fafc', color: '#334155', border: '1px solid #cbd5e1', borderRadius: 8, padding: '5px 10px', fontSize: 12, fontWeight: 700, cursor: 'pointer' }}
+                        >
+                          {item.is_published ? <EyeOff size={13} /> : <Eye size={13} />}
+                          {item.is_published ? 'Dépublier' : 'Publier'}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => deleteItem(item.id)}
+                          style={{ display: 'inline-flex', alignItems: 'center', gap: 4, background: '#fef2f2', color: '#b91c1c', border: '1px solid #fecaca', borderRadius: 8, padding: '5px 10px', fontSize: 12, fontWeight: 700, cursor: 'pointer' }}
+                        >
+                          <Trash2 size={13} /> Supprimer
+                        </button>
+                      </div>
+                    </div>
+                  </>
+                )}
+              </div>
+            );
+          })}
         </div>
       </div>
     </div>
