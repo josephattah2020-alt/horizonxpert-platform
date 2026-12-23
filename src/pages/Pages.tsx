@@ -1,9 +1,9 @@
+import AboutEnterpriseV63 from '../components/AboutEnterpriseV63';
+import { DivisionsPageV63, DivisionDetailPageV63 } from '../components/PillarsV63Views';
 import { lazy, Suspense, useState, type FormEvent } from 'react';
-import { Link, useParams } from 'react-router-dom';
-import { ArrowUpRight, ArrowLeft, ArrowRight, Check, Globe2, MapPin, Phone, Mail, MessageCircle, ShieldCheck } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowUpRight, ArrowLeft, ArrowRight, Globe2, MapPin, Phone, Mail, MessageCircle } from 'lucide-react';
 import { useLanguage } from '../lib/Language';
-import { divisions, imageUrl } from '../lib/content';
-import { getV4Copy } from '../lib/v4I18n';
 import type { PageKind } from '../lib/hxTranslations';
 import { HORIZONXPERT_CONTACT } from '../lib/contact';
 import { ECOSYSTEM_URLS } from '../lib/ecosystems';
@@ -14,192 +14,10 @@ const UserAccount = lazy(() => import('../components/UserAccount'));
 export function ContentPage({ kind }: { kind: PageKind }) {
   const { t, locale } = useLanguage();
   const fr = locale === 'fr';
-  const copy = getV4Copy(locale);
 
   // PAGE L'ENTREPRISE (Section 7 du document d'audit V4.2.0)
   if (kind === 'about') {
-    const commitments = fr
-      ? [
-          ['Clarté', 'Définir précisément le périmètre de chaque intervention.'],
-          ['Transparence', 'Communiquer le niveau réel de disponibilité et de maturité des offres et projets.'],
-          ['Responsabilité', 'Ne prendre aucun engagement au nom d’un fournisseur ou partenaire sans mandat.'],
-          ['Qualité', 'Privilégier la conformité des spécifications, la traçabilité des échanges et la formalisation des conditions.'],
-          ['Progressivité', 'Développer les activités selon les ressources, les compétences et les partenariats mobilisés.'],
-        ]
-      : [
-          ['Clarity', 'Clearly define the scope of every engagement.'],
-          ['Transparency', 'Communicate the true availability and maturity level of offerings and projects.'],
-          ['Accountability', 'Make no commitment on behalf of a supplier or partner without a mandate.'],
-          ['Quality', 'Prioritize specification compliance, traceable exchanges and written terms.'],
-          ['Phased growth', 'Scale activities in line with mobilized resources, skills and partnerships.'],
-        ];
-
-    return (
-      <>
-        <section className="hx-v4-hero" style={{ padding: '56px 0 48px' }}>
-          <div className="container">
-            <div className="hx-v4-hero-eyebrow">
-              <span className="hx-gold-line" />
-              {fr ? 'QUI SOMMES-NOUS' : 'ABOUT HORIZONXPERT'}
-            </div>
-            <h1 style={{ maxWidth: 820 }}>
-              {fr
-                ? 'Une entreprise togolaise tournée vers les échanges, les solutions et les partenariats.'
-                : 'A Togolese enterprise dedicated to trade, solutions and lasting partnerships.'}
-            </h1>
-            <p className="hx-v4-hero-lead" style={{ marginBottom: 0 }}>
-              {fr
-                ? 'HORIZONXPERT est une entreprise de commerce et de services multisectoriels enregistrée en République togolaise en 2025. Établie à Lomé, elle développe une approche intégrée autour du sourcing, de l’approvisionnement, du négoce, de la représentation commerciale et de services professionnels.'
-                : 'HORIZONXPERT is a multisector commerce and services company registered in the Togolese Republic in 2025. Based in Lomé, it develops an integrated approach spanning sourcing, procurement, trading, commercial representation and professional services.'}
-            </p>
-          </div>
-        </section>
-
-        <section className="section">
-          <div className="container" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(290px,1fr))', gap: 20 }}>
-            <article className="hx-v4-card">
-              <span style={{ fontSize: 12, fontWeight: 800, color: '#087A5B', textTransform: 'uppercase' }}>
-                {fr ? 'Notre mission' : 'Our mission'}
-              </span>
-              <p>
-                {fr
-                  ? 'Faciliter les échanges entre les besoins des organisations et les ressources disponibles, en apportant une démarche structurée de recherche, de qualification, de coordination et de développement de partenariats.'
-                  : 'Facilitate exchanges between organizational needs and available resources through structured sourcing, qualification, coordination and partnerships.'}
-              </p>
-            </article>
-            <article className="hx-v4-card">
-              <span style={{ fontSize: 12, fontWeight: 800, color: '#087A5B', textTransform: 'uppercase' }}>
-                {fr ? 'Notre vision' : 'Our vision'}
-              </span>
-              <p>
-                {fr
-                  ? 'Construire depuis le Togo une entreprise multisectorielle crédible, capable de relier progressivement les marchés locaux, régionaux et internationaux grâce à des activités maîtrisées, des projets documentés et des collaborations durables.'
-                  : 'Build a credible multisector company from Togo connecting local, regional and international markets through disciplined operations and documented projects.'}
-              </p>
-            </article>
-            <article className="hx-v4-card">
-              <span style={{ fontSize: 12, fontWeight: 800, color: '#087A5B', textTransform: 'uppercase' }}>
-                {fr ? 'Notre modèle d’intervention' : 'Our operating model'}
-              </span>
-              <p>
-                {fr
-                  ? 'HORIZONXPERT peut intervenir directement sur les activités relevant de son périmètre ou coordonner une opération avec des fournisseurs et prestataires indépendants. La nature de l’intervention, les responsabilités, les délais, les coûts et les garanties sont définis au cas par cas dans les documents contractuels.'
-                  : 'HORIZONXPERT operates directly within its scope or coordinates operations with independent suppliers and service providers under written contractual terms.'}
-              </p>
-            </article>
-          </div>
-        </section>
-
-        <section className="section hx-v4-ivory">
-          <div className="container">
-            <span className="eyebrow">
-              <span className="hx-gold-line" />
-              {fr ? 'NOS ENGAGEMENTS' : 'OUR COMMITMENTS'}
-            </span>
-            <h2 style={{ margin: '8px 0 22px' }}>{fr ? 'Cinq principes directeurs.' : 'Five guiding principles.'}</h2>
-            <div className="hx-v4-grid">
-              {commitments.map(([title, desc]) => (
-                <article key={title} className="hx-v4-card">
-                  <strong style={{ color: '#071B3A', fontSize: 16, display: 'inline-flex', alignItems: 'center', gap: 8 }}>
-                    <Check size={17} color="#087A5B" /> {title}
-                  </strong>
-                  <p>{desc}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="section hx-founder hx-founder--compact" aria-labelledby="hx-founder-heading">
-          <div className="container hx-founder-grid">
-            <div className="hx-founder-portrait">
-              <img src="/portrait-fondateur-horizonxpert.webp" loading="lazy" alt="Sefa Kossi Joseph ATTAH — Fondateur de HORIZONXPERT" />
-            </div>
-            <div className="hx-founder-copy">
-              <span className="eyebrow">{fr ? 'MOT DU FONDATEUR' : 'FOUNDER’S NOTE'}</span>
-              <h2 id="hx-founder-heading">{fr ? 'Avancer par étapes, avec rigueur et transparence.' : 'Advancing step by step, with discipline and transparency.'}</h2>
-              <p className="hx-founder-lead">
-                {fr
-                  ? '« J’ai créé HORIZONXPERT avec la conviction que de nombreuses opportunités économiques peuvent être mieux structurées lorsque les besoins, les ressources et les compétences sont mis en relation de manière claire. Notre ambition est de bâtir une entreprise rigoureuse, ouverte aux collaborations et attentive aux réalités du terrain. »'
-                  : '“I founded HORIZONXPERT with the conviction that many economic opportunities can be better structured when needs, resources and skills are connected clearly. Our ambition is to build a disciplined company open to collaboration and grounded in market realities.”'}
-              </p>
-              <div className="hx-founder-signature">
-                <strong>Sefa Kossi Joseph ATTAH</strong>
-                <span>{fr ? 'Fondateur · HORIZONXPERT' : 'Founder · HORIZONXPERT'}</span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="section hx-v4-ivory">
-          <div className="container">
-            <div className="hx-v4-card" style={{ borderLeft: '4px solid #C8943E' }}>
-              <span style={{ fontSize: 12, fontWeight: 800, color: '#071B3A', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
-                <ShieldCheck size={14} style={{ verticalAlign: 'middle', marginRight: 6, color: '#087A5B' }} />
-                {fr ? 'Repères juridiques officiels' : 'Official legal details'}
-              </span>
-              <p style={{ margin: 0 }}>
-                <strong>Dénomination :</strong> HORIZONXPERT · <strong>Pays d’enregistrement :</strong> République togolaise ·{' '}
-                <strong>Année :</strong> 2025 · <strong>RCCM :</strong> {HORIZONXPERT_CONTACT.rccm} · <strong>NIF :</strong>{' '}
-                {HORIZONXPERT_CONTACT.nif} · <strong>Siège :</strong> {HORIZONXPERT_CONTACT.address}.
-              </p>
-            </div>
-          </div>
-        </section>
-      </>
-    );
-  }
-
-  // PAGE PARTENAIRES (Section 11 du document d'audit V4.2.0)
-  if (kind === 'partners') {
-    return (
-      <>
-        <section className="hx-v4-hero" style={{ padding: '56px 0 48px' }}>
-          <div className="container">
-            <div className="hx-v4-hero-eyebrow">
-              <span className="hx-gold-line" />
-              HORIZONXPERT · {fr ? 'PARTENAIRES' : 'PARTNERS'}
-            </div>
-            <h1>{fr ? 'Construisons des collaborations utiles et clairement définies.' : 'Building practical, clearly defined collaborations.'}</h1>
-            <p className="hx-v4-hero-lead" style={{ marginBottom: 0 }}>
-              {fr
-                ? 'HORIZONXPERT souhaite développer des relations professionnelles avec des acteurs capables d’apporter des produits, des compétences, des capacités opérationnelles, des débouchés ou des ressources. Cette page présente des catégories de collaboration recherchées ; elle ne constitue pas une liste de partenaires déjà engagés.'
-                : 'HORIZONXPERT seeks professional relationships with actors bringing products, expertise, operational capacity, outlets or resources. This page presents collaboration categories sought, not a list of signed partners.'}
-            </p>
-          </div>
-        </section>
-
-        <section className="section">
-          <div className="container">
-            <div className="hx-v4-grid">
-              {copy.partnerCategories.map((cat) => (
-                <article key={cat.title} className="hx-v4-card">
-                  <h3>{cat.title}</h3>
-                  <p>{cat.text}</p>
-                  <div className="hx-v4-card-footer">
-                    <Link to={`/contact?topic=${encodeURIComponent('Partenariat : ' + cat.title)}`}>
-                      {fr ? 'Proposer un partenariat' : 'Propose a partnership'} <ArrowUpRight size={14} />
-                    </Link>
-                  </div>
-                </article>
-              ))}
-            </div>
-            <div className="hx-v4-card" style={{ marginTop: 28, background: '#F7F5EF' }}>
-              <p style={{ margin: 0 }}>
-                {fr
-                  ? 'Toute proposition est examinée selon sa pertinence, les références disponibles, les capacités réelles, les responsabilités et les conditions contractuelles. Aucun logo de partenaire ne sera publié sans autorisation.'
-                  : 'Every proposal is reviewed based on relevance, references, actual capacity, responsibilities and contractual terms. No partner logo is published without authorization.'}
-              </p>
-              <div>
-                <Link to="/contact?topic=Proposition%20de%20partenariat" className="button">
-                  {fr ? 'Proposer un partenariat' : 'Propose a partnership'} <ArrowUpRight size={16} />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
-      </>
-    );
+    return <AboutEnterpriseV63 />;
   }
 
   const page = t.pages[kind];
@@ -251,108 +69,11 @@ export function ContentPage({ kind }: { kind: PageKind }) {
 
 // PAGE ACTIVITÉS (Section 8 du document d'audit V4.2.0)
 export function DivisionsPage() {
-  const { locale } = useLanguage();
-  const fr = locale === 'fr';
-  const copy = getV4Copy(locale);
-
-  return (
-    <>
-      <section className="hx-v4-hero" style={{ padding: '56px 0 48px' }}>
-        <div className="container">
-          <div className="hx-v4-hero-eyebrow">
-            <span className="hx-gold-line" />
-            HORIZONXPERT · {copy.sections.pillarsEyebrow}
-          </div>
-          <h1>{copy.sections.pillarsTitle}</h1>
-          <p className="hx-v4-hero-lead" style={{ marginBottom: 0 }}>
-            {copy.sections.pillarsLead}
-          </p>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container">
-          <div className="hx-v4-grid">
-            {copy.sixPillars.map((pillar) => (
-              <article key={pillar.slug} className="hx-v4-card">
-                <span style={{ fontSize: 12, fontWeight: 800, color: '#087A5B', letterSpacing: '0.08em' }}>
-                  {pillar.code} · {copy.pillarPrefix}
-                </span>
-                <h3>{pillar.title}</h3>
-                <p>{pillar.desc}</p>
-                <p style={{ fontSize: 12.5, color: '#5C6B80', background: '#F7F5EF', padding: '10px 12px', borderRadius: 8 }}>
-                  {copy.availabilityFormula}
-                </p>
-                <div className="hx-v4-card-footer">
-                  <Link to={`/divisions/${pillar.slug}`}>
-                    {fr ? 'Détails du pôle' : 'Pillar details'} <ArrowUpRight size={14} />
-                  </Link>
-                  <Link to={`/contact?topic=${encodeURIComponent(pillar.title)}`}>
-                    {fr ? 'Présenter un besoin' : 'Submit need'} <ArrowUpRight size={14} />
-                  </Link>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-    </>
-  );
+  return <DivisionsPageV63 />;
 }
 
 export function DivisionPage({ trade = false }: { trade?: boolean }) {
-  const { slug } = useParams();
-  const { t, locale } = useLanguage();
-  const fr = locale === 'fr';
-  const copy = getV4Copy(locale);
-  const requestedSlug = trade ? 'global-trade' : slug === 'materials' ? 'equipment' : slug;
-  const index = divisions.findIndex((division) => division.slug === requestedSlug);
-  if (index < 0) return <NotFound />;
-  const division = divisions[index];
-  const pillar = copy.sixPillars[index];
-
-  return (
-    <>
-      <section className="division-detail">
-        <img src={imageUrl(division.image, 1800)} alt="" />
-        <div className="container">
-          <Link className="back-link" to="/divisions">
-            <ArrowLeft size={15} />
-            {copy.nav.activities}
-          </Link>
-          <span className="eyebrow">HORIZONXPERT / {pillar.code}</span>
-          <h1>{pillar.title}</h1>
-          <p>{pillar.desc}</p>
-        </div>
-      </section>
-      <section className="section">
-        <div className="container detail-grid">
-          <div>
-            <span className="eyebrow">{copy.sections.pillarsEyebrow}</span>
-            <h2>{pillar.title}</h2>
-            <p>{copy.availabilityFormula}</p>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 16 }}>
-              <Link to={'/contact?topic=' + encodeURIComponent('Pôle : ' + pillar.title)} className="button">
-                {fr ? 'Présenter mon besoin' : 'Submit my requirement'}
-                <ArrowUpRight size={17} />
-              </Link>
-              <Link to="/projects" className="button button-ghost">
-                {fr ? 'Voir les projets associés' : 'View related projects'}
-              </Link>
-            </div>
-          </div>
-          <div className="detail-list">
-            {t.divisionSpecifics[index].map((item) => (
-              <div key={item}>
-                <Check size={20} />
-                <h3>{item}</h3>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-    </>
-  );
+  return <DivisionDetailPageV63 trade={trade} />;
 }
 
 export function Workspace({ admin = false }: { admin?: boolean }) {

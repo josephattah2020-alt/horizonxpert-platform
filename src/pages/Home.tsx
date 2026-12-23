@@ -1,3 +1,4 @@
+import { PILLARS_V63 } from '../data/pillarsV63';
 import { Link } from 'react-router-dom';
 import {
   ArrowUpRight,
@@ -36,7 +37,7 @@ export function DivisionCards() {
         return (
           <Link to={'/divisions/' + pillar.slug} className="division-card" key={pillar.slug} style={{ height: '100%' }}>
             <div className="division-image">
-              <img src={imageUrl(division.image, 640)} alt="" loading="lazy" />
+              <img src={PILLARS_V63[index]?.image || imageUrl(division.image, 640)} alt={pillar.title} loading="lazy" />
               <span className="division-number">{pillar.code}</span>
               <span className="image-arrow">
                 <ArrowUpRight size={19} />
@@ -143,6 +144,46 @@ export default function Home() {
                 {copy.whatWeDo.promiseText}
               </p>
               <div style={{ fontSize: 13, color: '#C8943E', fontWeight: 700 }}>{copy.heroSignature}</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+            <section className="section">
+        <div className="container">
+          <div className="hx63-home-identity">
+            <img
+              className="hx63-home-founder-thumb"
+              src="/portrait-fondateur-horizonxpert.webp"
+              onError={(e) => {
+                (e.currentTarget as HTMLImageElement).src = '/portrait-fondateur-horizonxpert.png';
+              }}
+              alt="ATTAH Sefa Kossi Joseph — Fondateur HORIZONXPERT"
+              loading="lazy"
+            />
+            <div>
+              <span className="eyebrow">
+                <span className="hx-gold-line" />
+                {locale === 'fr' ? 'MIVAVO · GENÈSE & FONDATEUR' : 'MIVAVO · GENESIS & FOUNDER'}
+              </span>
+              <h2 style={{ margin: '6px 0 8px' }}>
+                {locale === 'fr'
+                  ? 'Une vision claire, une genèse terrain (2018–2026) et un fondateur engagé.'
+                  : 'A clear MIVAVO framework, field genesis (2018–2026) and committed founder.'}
+              </h2>
+              <p style={{ color: '#34445A', lineHeight: 1.65, margin: '0 0 14px' }}>
+                {locale === 'fr'
+                  ? 'Portée par ATTAH Sefa Kossi Joseph (DEUG 2 Économie Internationale, Alumni TEF-PNUD & GAIN–AFREXIMBANK, incubateur CUBE), HORIZONXPERT réunit commerce, approvisionnement, agro-industrie et services professionnels depuis Lomé.'
+                  : 'Led by ATTAH Sefa Kossi Joseph (International Economics, TEF-UNDP & GAIN–AFREXIMBANK Alumni, CUBE Incubator), HORIZONXPERT unites trade, procurement, agro-industry and professional services from Lomé.'}
+              </p>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+                <Link to="/about#mivavo" className="button">
+                  {locale === 'fr' ? 'Découvrir notre MIVAVO' : 'Read our MIVAVO'} <ArrowUpRight size={15} />
+                </Link>
+                <Link to="/about#fondateur" className="button button-ghost">
+                  {locale === 'fr' ? 'Genèse & Parcours du fondateur' : 'Genesis & Founder Bio'}
+                </Link>
+              </div>
             </div>
           </div>
         </div>

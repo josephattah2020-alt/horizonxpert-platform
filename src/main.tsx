@@ -8,6 +8,7 @@ import './hx-horizontal-rails.css';
 import './hx-v3-overhaul.css';
 import './hx-v4-design-system.css';
 import './hx-v61-ux.css';
+import './hx-v63-editorial.css';
 import Layout from './components/Layout';
 import HorizonXpertSplash from './components/HorizonXpertSplash';
 import Home from './pages/Home';
