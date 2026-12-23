@@ -59,6 +59,25 @@ export function DivisionCards() {
   );
 }
 
+const PROJECT_COVERS_V64: Record<string, string> = {
+  equipmall: '/visuals/pole-02-equipements-industrie.webp',
+  nenyo: '/visuals/nenyo-territorial-lome.webp',
+  agro: '/visuals/pole-03-agro-industrie.webp',
+  sourcing: '/visuals/pole-01-commerce-sourcing.webp',
+  digital: '/visuals/pole-04-conseil-numerique.webp',
+  distribution: '/visuals/pole-06-representation-distribution.webp',
+};
+function getProjectCoverV64(slug: string, idx: number): string {
+  const key = slug.toLowerCase();
+  if (key.includes('equipmall')) return PROJECT_COVERS_V64.equipmall;
+  if (key.includes('nenyo') || key.includes('territor')) return PROJECT_COVERS_V64.nenyo;
+  if (key.includes('agro') || key.includes('agri')) return PROJECT_COVERS_V64.agro;
+  if (key.includes('sourc') || key.includes('trade') || key.includes('comm')) return PROJECT_COVERS_V64.sourcing;
+  if (key.includes('digit') || key.includes('ia')) return PROJECT_COVERS_V64.digital;
+  const fallback = Object.values(PROJECT_COVERS_V64);
+  return fallback[idx % fallback.length];
+}
+
 export default function Home() {
   const { locale } = useLanguage();
   const copy = getV4Copy(locale);
@@ -256,10 +275,14 @@ export default function Home() {
           </div>
 
           <HxHorizontalRail itemCount={V4_BASELINE_PROJECTS.length} cardMinWidth={290}>
-            {V4_BASELINE_PROJECTS.map((project) => {
+            {V4_BASELINE_PROJECTS.map((project, pIdx) => {
               const loc = localizeProject(project, locale);
               return (
-                <article className="hx-v4-card" key={project.slug}>
+                <article className="hx-v4-card" key={project.slug} style={{ padding: 0, overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
+                  <div style={{ aspectRatio: '16 / 9', overflow: 'hidden', background: '#071B3A' }}>
+                    <img src={getProjectCoverV64(project.slug, pIdx)} alt={loc.title} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+                  </div>
+                  <div style={{ padding: '16px 18px 18px', display: 'flex', flexDirection: 'column', gap: 8, flex: 1 }}>
                   <div className="hx-v4-card-meta">
                     <span className={`hx-v4-badge hx-v4-badge--${project.status}`}>
                       {getStatusLabel(project.status, locale)}
@@ -271,10 +294,11 @@ export default function Home() {
                   </small>
                   <h3>{loc.title}</h3>
                   <p>{loc.summary}</p>
-                  <div className="hx-v4-card-footer">
+                  <div className="hx-v4-card-footer" style={{ marginTop: 'auto' }}>
                     <Link to={`/invest?project=${encodeURIComponent(project.slug)}`}>
                       {copy.sections.requestDossier} <ArrowUpRight size={14} />
                     </Link>
+                  </div>
                   </div>
                 </article>
               );

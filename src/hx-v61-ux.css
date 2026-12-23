@@ -309,3 +309,15 @@ html, body, #root, main {
     padding-bottom: 96px !important;
   }
 }
+
+/* V6.4_SLIDE_NAV_SAFE */
+.hx61-slide-nav {
+  padding-right: 64px !important;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.hx61-share-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

@@ -831,7 +831,7 @@ export default function LiveCrowdfundingModule(_props: { onSelectForAi?: (c: { t
             <div style={{ background: '#f1f5f9', border: '1px solid #cbd5e1', borderRadius: 14, padding: 14 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginBottom: 10 }}>
                 <strong style={{ fontSize: 13, color: '#071b3a', display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                  <Share2 size={14} /> Partager cette campagne (liens UTM trackés GTM)
+                  <Share2 size={14} /> Partager cette campagne
                 </strong>
                 {copyMsg && <span style={{ fontSize: 12, fontWeight: 700, color: '#087a5b' }}>{copyMsg}</span>}
               </div>
@@ -849,7 +849,7 @@ export default function LiveCrowdfundingModule(_props: { onSelectForAi?: (c: { t
                   X / Twitter
                 </a>
                 <button type="button" className="hx61-share-btn" onClick={() => copyUtmLink('google_ads')}>
-                  <Copy size={13} /> Copier lien Google / SEO
+                  <Copy size={13} /> Copier le lien de partage
                 </button>
               </div>
             </div>
