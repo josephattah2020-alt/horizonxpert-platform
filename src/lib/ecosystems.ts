@@ -61,10 +61,10 @@ export const ECOSYSTEM_DIRECTORY: EcosystemDirectoryItem[] = [
       pt: 'PLATAFORMA DE EQUIPAMENTOS E MATERIAIS PROFISSIONAIS',
     },
     status: {
-      fr: 'En ligne · Cloudflare',
-      en: 'Live · Cloudflare',
-      es: 'En línea · Cloudflare',
-      pt: 'Online · Cloudflare',
+      fr: 'En ligne · Actif',
+      en: 'Live · Active',
+      es: 'En línea · Activo',
+      pt: 'Online · Ativo',
     },
     description: {
       fr: 'EQUIPMALL est une marketplace multisectorielle conçue pour faciliter la découverte de produits, la recherche de fournisseurs et la mise en relation autour des équipements, machines, matériaux, outillage et services professionnels.',
@@ -93,10 +93,10 @@ export const ECOSYSTEM_DIRECTORY: EcosystemDirectoryItem[] = [
       pt: 'ECOSSISTEMA DIGITAL TERRITORIAL',
     },
     status: {
-      fr: 'En ligne · Cloudflare',
-      en: 'Live · Cloudflare',
-      es: 'En línea · Cloudflare',
-      pt: 'Online · Cloudflare',
+      fr: 'En ligne · Actif',
+      en: 'Live · Active',
+      es: 'En línea · Activo',
+      pt: 'Online · Ativo',
     },
     description: {
       fr: 'NENYO est un écosystème numérique autonome visant à organiser des services, des informations, des marchés locaux et des opportunités à l’échelle territoriale. Il ne constitue pas un service public officiel sans convention correspondante.',

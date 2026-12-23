@@ -43,7 +43,7 @@ export default function EcosystemCards({ compact = false }: { compact?: boolean 
     fr: {
       offers: 'offres vérifiées',
       liveOffers: 'offres',
-      distinctApi: 'Plateforme distincte · API live sur demande',
+      distinctApi: 'Plateforme officielle active',
       languages: 'langues',
       footerTag: 'PORTAIL / ÉCOSYSTÈME',
     },
