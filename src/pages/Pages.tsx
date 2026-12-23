@@ -113,7 +113,7 @@ export function ContentPage({ kind }: { kind: PageKind }) {
         <section className="section hx-founder hx-founder--compact" aria-labelledby="hx-founder-heading">
           <div className="container hx-founder-grid">
             <div className="hx-founder-portrait">
-              <img src="/portrait-fondateur-horizonxpert.png" loading="lazy" alt="Sefa Kossi Joseph ATTAH — Fondateur de HORIZONXPERT" />
+              <img src="/portrait-fondateur-horizonxpert.webp" loading="lazy" alt="Sefa Kossi Joseph ATTAH — Fondateur de HORIZONXPERT" />
             </div>
             <div className="hx-founder-copy">
               <span className="eyebrow">{fr ? 'MOT DU FONDATEUR' : 'FOUNDER’S NOTE'}</span>
