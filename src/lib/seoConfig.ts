@@ -33,11 +33,11 @@ export const ROUTE_SEO_CONFIG: Record<string, RouteSeoEntry> = {
     titleFr: 'HORIZONXPERT — Commerce, Sourcing, Équipements, Services Multisectoriels & Projets (Togo & Afrique de l’Ouest)',
     titleEn: 'HORIZONXPERT — Trade, Sourcing, Equipment, Multisector Services & Projects (Togo & West Africa)',
     descriptionFr:
-      'HORIZONXPERT (Lomé, Togo) : entreprise multisectorielle de commerce, sourcing international, équipements industriels et BTP, financement de projets, crowdfunding et plateformes numériques EQUIPMALL & NENYO en Afrique de l’Ouest.',
+      'HORIZONXPERT (Lomé, Togo) : entreprise multisectorielle de commerce, sourcing international, équipements industriels et BTP, production agro-industrielle, location, représentation, conseil et plateformes numériques EQUIPMALL & NENYO en Afrique de l’Ouest.',
     descriptionEn:
-      'HORIZONXPERT (Lomé, Togo): multisector company for international trade, supplier sourcing, industrial and construction equipment, project financing, crowdfunding and digital platforms EQUIPMALL & NENYO in West Africa.',
-    keywordsFr: `${CORE_KEYWORDS_FR}, import export Togo, matériel solaire agricole, financement participatif Afrique, structuration projets, Adidogomé Lomé`,
-    keywordsEn: `${CORE_KEYWORDS_EN}, Togo import export, solar agricultural machinery, Africa crowdfunding, project structuring, Adidogomé Lomé`,
+      'HORIZONXPERT (Lomé, Togo): multisector company for international trade, supplier sourcing, industrial and construction equipment, agro-industrial production, rental, commercial representation, consulting and digital platforms EQUIPMALL & NENYO in West Africa.',
+    keywordsFr: `${CORE_KEYWORDS_FR}, import export Togo, matériel solaire agricole, financement participatif Afrique, structuration projets, Avédji Wessomé Lomé`,
+    keywordsEn: `${CORE_KEYWORDS_EN}, Togo import export, solar agricultural machinery, Africa crowdfunding, project structuring, Avédji Wessomé Lomé`,
   },
   '/about': {
     path: '/about',
