@@ -1,692 +1,979 @@
-import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import {
-  AlertTriangle,
-  ArrowUpRight,
   CheckCircle2,
-  Clock,
+  ChevronLeft,
+  ChevronRight,
   Copy,
   ExternalLink,
+  Flame,
   HeartHandshake,
-  PlayCircle,
+  Play,
   Share2,
+  ShieldAlert,
   ShieldCheck,
   Sparkles,
-  UsersRound,
+  Square,
+  TrendingUp,
+  Users,
+  Video,
+  Volume2,
 } from 'lucide-react';
-import { Link } from 'react-router-dom';
-import { useLanguage } from '../lib/Language';
-import { pick4, resolveCoreLang } from '../lib/v4I18n';
-import { ECOSYSTEM_URLS } from '../lib/ecosystems';
 import { supabase } from '../lib/supabase';
-import HxHorizontalRail from './HxHorizontalRail';
+import { useLanguage } from '../lib/Language';
+import { ECOSYSTEM_URLS } from '../lib/ecosystems';
 
-export type FundingTypeKey =
-  | 'don'
-  | 'recompense'
-  | 'precommande'
-  | 'sponsoring'
-  | 'subvention'
-  | 'nature'
-  | 'pret'
-  | 'capital';
-
-const FUNDING_TYPES: Array<{ key: FundingTypeKey; fr: string; en: string; regulated?: boolean }> = [
-  { key: 'don', fr: 'Don (sans contrepartie financière)', en: 'Donation (no financial return)' },
-  { key: 'recompense', fr: 'Récompense (contrepartie non financière)', en: 'Reward (non-financial perk)' },
-  { key: 'precommande', fr: 'Précommande (produit / équipement à livrer)', en: 'Pre-order (product / service delivery)' },
-  { key: 'sponsoring', fr: 'Sponsoring (visibilité / partenariat)', en: 'Sponsoring (visibility / contract)' },
-  { key: 'subvention', fr: 'Subvention (organisme / fondation)', en: 'Grant (institution / foundation)' },
-  { key: 'nature', fr: 'Contribution en nature (matériel, expertise)', en: 'In-kind contribution (equipment, expertise)' },
-  { key: 'pret', fr: 'Prêt remboursable (encadré par contrat)', en: 'Loan (regulated contract)', regulated: true },
-  { key: 'capital', fr: 'Investissement en capital (encadré)', en: 'Equity investment (regulated)', regulated: true },
-];
-
-export interface LiveCampaign {
+interface RewardTier {
   id: string;
+  amount: number;
+  title: string;
+  perk: string;
+}
+
+interface AllocationRow {
+  label: string;
+  pct: number;
+}
+
+interface PitchSlide {
+  num: number;
+  kicker: string;
+  title: string;
+  bullets: string[];
+  narration: string;
+}
+
+interface FaqItem {
+  q: string;
+  a: string;
+}
+
+interface PublicCampaign {
+  id: string;
+  slug: string;
   tag: string;
-  title: Record<'fr' | 'en' | 'es' | 'pt', string>;
-  desc: Record<'fr' | 'en' | 'es' | 'pt', string>;
-  image: string;
-  videoUrl?: string;
+  title: string;
+  subtitle: string;
+  category: string;
+  country: string;
+  currency: string;
+  organizer: string;
   goalXof: number;
-  presetAmountXof: number;
-  pledgedXof: number;
-  collectedConfirmedXof: number;
-  refundedXof: number;
-  backers: number;
+  raisedXof: number;
+  backersCount: number;
   daysLeft: number;
-  isTemplatePreset: boolean;
-  liveSource: 'supabase' | 'baseline';
-  externalUrl?: string;
-  externalLabel?: string;
-  milestones: string[];
+  imageUrl: string;
+  videoUrl: string;
+  summary: string;
+  problemText: string;
+  solutionText: string;
+  pitchScript5min: string;
+  rewards: RewardTier[];
+  allocation: AllocationRow[];
+  slides: PitchSlide[];
+  faqs: FaqItem[];
+  externalUrl: string;
+  externalLabel: string;
+  source: 'pitch_decks' | 'campaigns' | 'verified_v315';
 }
 
-function resolveVideoEmbed(raw?: string): { kind: 'iframe' | 'video'; src: string } | null {
-  const u = (raw || '').trim();
-  if (!u) return null;
-  const yt = u.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
-  if (yt) return { kind: 'iframe', src: `https://www.youtube.com/embed/${yt[1]}` };
-  const vm = u.match(/vimeo\.com\/(?:video\/)?(\d+)/);
-  if (vm) return { kind: 'iframe', src: `https://player.vimeo.com/video/${vm[1]}` };
-  if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(u)) return { kind: 'video', src: u };
-  return null;
+const EQUIPMALL_V315_CAMPAIGN: PublicCampaign = {
+  id: 'equipmall-mall-hybride-lome-2027',
+  slug: 'equipmall-mall-hybride-lome-2027',
+  tag: 'PILOTE LOMÉ 2027 · PLAN INTÉGRAL v3.15',
+  title: 'EQUIPMALL — Le mall hybride de l’équipement en Afrique',
+  subtitle:
+    'Showroom pilote R+1 (128 m² utiles à Avédji Wessomé, Lomé) + Stock propre sélectif (35 M FCFA) + Plateforme numérique P0 pensée pour 54 pays + Garantie opposable & SAV + Programme Énergie Autonome.',
+  category: 'Commerce B2B & Équipement',
+  country: 'Lomé, Togo (UEMOA)',
+  currency: 'FCFA',
+  organizer: 'HORIZONXPERT · ATTAH Sefa Kossi Joseph (RCCM TG-LFW-01-2025-A10-00914 / NIF 1002020014)',
+  goalXof: 88000000,
+  raisedXof: 1000000,
+  backersCount: 1,
+  daysLeft: 90,
+  imageUrl: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1000&q=80',
+  videoUrl: '',
+  summary:
+    'Programme d’investissement du pilote Scénario A : 88 000 000 FCFA (Édition révisée v3.15, Novembre 2026). Qualification transparente : 1 000 000 FCFA d’apport personnel promoteur engagé (500 000 FCFA disponibles + 500 000 FCFA à mobiliser). Les apports en capital associés (22 800 000 FCFA, portant les fonds propres visés à 27,0 % > plancher prêteurs 20 %), le crédit senior (55 400 000 FCFA, 120 mois, différé 24 mois, taux réf. 7,5 %) et la ligne de montée en charge (8 800 000 FCFA, 84 mois, différé 12 mois) sont RECHERCHÉS et NON ACQUIS à ce jour. Ouverture commerciale visée : Mois 7 (2027).',
+  problemText:
+    'En Afrique de l’Ouest, les ménages, PME, hôtels-restaurants, unités agroalimentaires et institutions peinent à identifier un fournisseur fiable, comparer des coûts rendus transparents (fret, TEC CEDEAO), obtenir une facture et une garantie opposable, puis sécuriser la livraison, l’installation et le service après-vente.',
+  solutionText:
+    'EQUIPMALL combine trois fonctions complémentaires : (1) vente directe sur un stock propre sélectif de 35 M FCFA exposé dans un showroom pilote R+1 à Avédji Wessomé (RDC 48 m² + R+1 80 m² = 128 m² utiles sur parcelle 300 m², ossature prévue pour R+2), (2) intermédiation et plateforme numérique P0 conçue pour 54 pays (catalogue, RFQ, passeport équipement) sans immobiliser un stock exhaustif, et (3) services de cycle de vie (garantie opposable, techniciens SAV agréés, Programme Énergie Autonome).',
+  pitchScript5min:
+    'Bonjour, je suis Sefa Kossi Joseph Attah, fondateur d’HORIZONXPERT et promoteur d’EQUIPMALL : le mall hybride de l’équipement en Afrique. Depuis 2018 entre le Mali et le Togo, avec SEFA GLOBAL SERVICES puis HORIZONXPERT, nous répondons à un blocage concret : trouver un équipement fiable, à coût rendu transparent, livré et garanti avec un vrai service après-vente. EQUIPMALL réunit un showroom pilote R+1 de 128 mètres carrés utiles à Avédji Wessomé à Lomé, un stock initial en pleine propriété de 35 millions de francs CFA, une plateforme numérique P0 pensée pour 54 pays africains, une garantie opposable avec SAV et notre Programme Énergie Autonome. Notre traction terrain est documentée : 621 contacts qualifiés en 50 jours lors de l’étude CUBE 2023, 41 demandes qualifiées au registre, 73 millions livrés à la mine SEMOS au Mali, ainsi que des références comme ALIMA et Biomédicalis. Le programme d’investissement du pilote Scénario A s’élève exactement à 88 millions de francs CFA, dont 35 millions de stock initial et 32 millions de travaux R+1. En toute transparence : mon apport engagé est de 1 million de francs CFA ; nous recherchons 22,8 millions de capital associés après transformation en SAS et 64,2 millions de crédits, aucun de ces financements recherchés n’étant encore acquis. Sur le plan arbitré 2027–2036, sans jamais confondre GMV et chiffre d’affaires, EQUIPMALL vise 52,27 millions de chiffre d’affaires sur 6 mois en 2027 jusqu’à 317,91 millions en 2036, un DSCR minimum de 1,61, une VAN de plus 21,44 millions à 12 pour cent, un TRI de 16,7 pour cent et 20 emplois directs dès l’ouverture jusqu’à 42 à 60 en 2036. Merci pour votre intérêt.',
+  rewards: [
+    {
+      id: 'tier-soutien-pionnier',
+      amount: 50000,
+      title: 'Soutien Pionnier EQUIPMALL (Don avec contrepartie)',
+      perk: 'Inscription au Mur des Pionniers du showroom Avédji Wessomé + invitation à l’inauguration (Mois 7) + bon d’achat 25 000 FCFA sur le catalogue EQUIPMALL.',
+    },
+    {
+      id: 'tier-precommande-pro',
+      amount: 250000,
+      title: 'Précommande Équipement & Énergie Autonome',
+      perk: 'Avoir intégral de 250 000 FCFA utilisable sur un équipement pro, électroménager ou kit Énergie Autonome + priorité livraison & diagnostic SAV gratuit 12 mois.',
+    },
+    {
+      id: 'tier-sponsor-b2b',
+      amount: 1000000,
+      title: 'Partenaire Vitrine & Sponsoring B2B (Marque / Fournisseur)',
+      perk: 'Espace de démonstration 6 mois au showroom R+1 (128 m² utiles) + mise en avant prioritaire sur la plateforme EQUIPMALL (non dilutif).',
+    },
+    {
+      id: 'tier-eoi-investisseur',
+      amount: 5000000,
+      title: 'Manifestation d’Intérêt Investisseur / Associé (Placement privé SAS)',
+      perk: 'Accès Data Room complète (Plan Intégral v3.15 de 127 pages, modèle 2027–2036, proformas 2026) pour discussion bilatérale sur l’enveloppe de 22,8 M FCFA recherchée après passage en SAS.',
+    },
+  ],
+  allocation: [
+    { label: 'Stock initial en pleine propriété (35 000 000 FCFA — 70 % pro, 20 % électroménager, 10 % nouvelles marques)', pct: 39.8 },
+    { label: 'Travaux & aménagement Showroom R+1 Avédji Wessomé (32 000 000 FCFA)', pct: 36.4 },
+    { label: 'Trésorerie de démarrage & réserve imprévus (10 000 000 FCFA)', pct: 11.4 },
+    { label: 'Numérique, plateforme P0 & informatique (6 000 000 FCFA)', pct: 6.8 },
+    { label: 'Mobilier, études techniques & lancement (5 000 000 FCFA)', pct: 5.7 },
+  ],
+  slides: [
+    {
+      num: 1,
+      kicker: 'VISION & IDENTITÉ',
+      title: 'EQUIPMALL : Le mall hybride de l’équipement en Afrique',
+      bullets: [
+        'Porté par HORIZONXPERT (Lomé, RCCM TG-LFW-01-2025-A10-00914) et adossé à SEFA GLOBAL SERVICES (Bamako, 2019)',
+        'Marque EQUIPMALL déposée OAPI couvrant 17 pays africains',
+        'Showroom pilote R+1 à Avédji Wessomé (128 m² utiles, parcelle 300 m², ossature R+2) + plateforme P0 pensée pour 54 pays',
+      ],
+      narration:
+        'EQUIPMALL est le mall hybride de l’équipement en Afrique, porté par HORIZONXPERT à Lomé avec une marque déposée OAPI dans 17 pays, associant un showroom pilote R+1 de 128 mètres carrés utiles et une plateforme numérique pensée pour 54 pays.',
+    },
+    {
+      num: 2,
+      kicker: 'TRACTION DOCUMENTÉE (2018–2026)',
+      title: 'Une demande terrain validée avant même l’ouverture',
+      bullets: [
+        '621 contacts qualifiés en 50 jours (étude CUBE 2023 Mali / Togo) et 41 demandes qualifiées au registre',
+        'Références B2B : SEMOS mines Mali (73 000 000 FCFA), ONG ALIMA, Biomédicalis, factures LKA (1,8 M) & Ouadiour (1,7 M)',
+        'Proformas 2026 à coût rendu : restaurant Lomé (42 / 75,8 / 109 M FCFA), agroalimentaire (9,6 à 24 M), électricité-plomberie (8 M)',
+      ],
+      narration:
+        'La demande est documentée depuis 2018 : 621 contacts qualifiés en 50 jours lors de l’étude CUBE 2023, 41 demandes qualifiées, 73 millions livrés à la mine SEMOS au Mali et des proformas 2026 à coût rendu jusqu’à 109 millions.',
+    },
+    {
+      num: 3,
+      kicker: 'MODÈLE & DIFFÉRENCIATION',
+      title: 'Stock sélectif, Garantie opposable & Programme Énergie Autonome',
+      bullets: [
+        'Stock propre sélectif de 35 M FCFA (70 % pro 24,5 M, 20 % électroménager 7 M, 10 % nouvelles marques 3,5 M)',
+        'Sourcing à coût rendu (fret, TEC CEDEAO), marges cibles affichées 8–22 %, garantie opposable et techniciens SAV agréés',
+        '5 segments adressés : ménages, PME/pro, institutions & marchés publics, revendeurs/grossistes et programmes employés (B2E)',
+      ],
+      narration:
+        'EQUIPMALL réunit un stock propre sélectif de 35 millions de francs CFA, un sourcing à coût rendu transparent, une garantie opposable servie par des techniciens agréés et un Programme Énergie Autonome.',
+    },
+    {
+      num: 4,
+      kicker: 'PROGRAMME PILOTE (SCÉNARIO A)',
+      title: '88 000 000 FCFA structurés en 4 lignes transparentes',
+      bullets: [
+        'Emplois : Stock 35 M (39,8 %) · Travaux R+1 32 M (36,4 %) · Trésorerie 10 M (11,4 %) · Numérique 6 M (6,8 %) · Mobilier & lancement 5 M (5,7 %)',
+        'Fonds propres visés 27,0 % (> plancher 20 %) : 1 M FCFA promoteur engagé + 22,8 M FCFA capital associés (recherché, non acquis)',
+        'Dette sollicitée (non acquise) : Crédit senior 55,4 M (120 mois, différé 24 mois, 7,5 %) + Ligne 8,8 M (84 mois, différé 12 mois)',
+      ],
+      narration:
+        'Le programme pilote Scénario A s’élève à 88 millions de francs CFA, avec 27 pour cent de fonds propres visés : 1 million engagé par le promoteur, 22,8 millions de capital recherchés et 64,2 millions de crédits sollicités.',
+    },
+    {
+      num: 5,
+      kicker: 'TRAJECTOIRE FINANCIÈRE & IMPACT (2027–2036)',
+      title: 'Rentabilité prouvée, DSCR 1,61 et 20 à 60 emplois directs',
+      bullets: [
+        'CA arbitré (GMV jamais comptée en CA) : 52,27 M FCFA (2027, 6 mois) → 237,59 M (2031) → 317,91 M FCFA (2036)',
+        'EBITDA : 7,33 M FCFA (2027) → 45,52 M FCFA (2036) · Résultat net 2031 : 13,93 M FCFA',
+        'DSCR min 1,61 en 2029 (covenant 1,30) · VAN (12 %) +21,44 M FCFA · TRI 16,7 % · 20 emplois salariés en 2027 (dont 5 tech) → 42–60 en 2036',
+      ],
+      narration:
+        'Sur le plan arbitré 2027 à 2036 sans jamais confondre GMV et chiffre d’affaires, EQUIPMALL vise 52,27 millions en 2027 jusqu’à 317,91 millions en 2036, un DSCR minimum de 1,61, un TRI de 16,7 pour cent et 20 à 60 emplois directs.',
+    },
+    {
+      num: 6,
+      kicker: 'GOUVERNANCE & CONDITIONS SUSPENSIVES',
+      title: 'Discipline juridique avant tout décaissement',
+      bullets: [
+        'Transformation d’HORIZONXPERT en SAS avec pacte d’associés obligatoire avant toute entrée au capital',
+        'Sécurisation foncière écrite & convention notariée 20 ans (Avédji Wessomé) ou replis B/C/D/locatif avant travaux',
+        'Garanties proposées : convention notariée 20 ans, nantissement du stock (35 M), assurances · Contact : +228 92 36 67 89',
+      ],
+      narration:
+        'Avant tout décaissement, trois conditions suspensives protègent les partenaires : passage d’HORIZONXPERT en SAS avec pacte d’associés, sécurisation foncière notariée du site pilote et offres fermes de crédit.',
+    },
+  ],
+  faqs: [
+    {
+      q: 'Les financements de 22,8 M FCFA (capital) et 64,2 M FCFA (crédits) sont-ils déjà acquis ?',
+      a: 'Non. Conformément à la grille de qualification du Plan Intégral v3.15, seul l’apport personnel du promoteur (1 000 000 FCFA : 500 000 disponibles + 500 000 à mobiliser) est engagé. Les apports en capital (22,8 M) et crédits (55,4 M + 8,8 M) sont recherchés et non acquis à ce jour.',
+    },
+    {
+      q: 'Quelles sont les conditions suspensives avant travaux et entrée en capital ?',
+      a: '(1) Transformation d’HORIZONXPERT en SAS avec pacte d’associés avant toute entrée au capital ; (2) Accord écrit et convention notariée 20 ans sur la parcelle d’Avédji Wessomé (ou activation d’un plan de repli B/C/D/locatif) avant tout travaux ; (3) Offres fermes de crédit.',
+    },
+    {
+      q: 'Les précommandes et soutiens ici constituent-ils un appel public à l’épargne (UEMOA) ?',
+      a: 'Non. Les dons avec contreparties, précommandes d’équipements et parrainages vitrine B2B sont des opérations commerciales ou de mécénat sans émission de titres. Toute prise de participation en capital (cible 22,8 M FCFA) se traite uniquement en placement privé bilatéral après création de la SAS.',
+    },
+    {
+      q: 'Quelle est la formation et l’expérience du promoteur ?',
+      a: 'ATTAH Sefa Kossi Joseph exerce l’intermédiation d’équipements depuis 2018 (SEFA GLOBAL SERVICES au Mali dès 2019, EQUIPEMENTAFRIQUE, HORIZONXPERT au Togo). Parcours : DEUG 2, Van Duyse Entrepreneurial Leadership Institute, FAIEJ, FETAPH-ANPE, TEF-PNUD, AgauRà8 CUBE et GAIN (AFREXIMBANK).',
+    },
+  ],
+  externalUrl: ECOSYSTEM_URLS.equipmall,
+  externalLabel: 'Ouvrir EQUIPMALL Live',
+  source: 'verified_v315',
+};
+
+function fmtXof(n: number): string {
+  return `${Math.round(n || 0).toLocaleString('fr-FR')} FCFA`;
 }
 
-const BASELINE_CAMPAIGNS: LiveCampaign[] = [
-  {
-    id: 'equipmall-marketplace',
-    tag: 'MODÈLE PRÉCONFIGURÉ · EQUIPMALL',
-    title: {
-      fr: 'EQUIPMALL — Déploiement Marketplace & Logistique Afrique de l’Ouest',
-      en: 'EQUIPMALL — West Africa B2B Marketplace & Logistics Rollout',
-      es: 'EQUIPMALL — Despliegue Marketplace y Logística África Occidental',
-      pt: 'EQUIPMALL — Implementação Marketplace e Logística África Ocidental',
-    },
-    desc: {
-      fr: 'Modèle de campagne adaptable : intégration des fournisseurs vérifiés, suivi logistique B2B/B2C et paiements Mobile Money sur EQUIPMALL.',
-      en: 'Adaptable campaign template: verified supplier onboarding, B2B/B2C logistics tracking and Mobile Money payments on EQUIPMALL.',
-      es: 'Modelo de campaña adaptable: incorporación de proveedores verificados, logística B2B/B2C y pagos Mobile Money en EQUIPMALL.',
-      pt: 'Modelo de campanha adaptável: fornecedores verificados, logística B2B/B2C e pagamentos Mobile Money na EQUIPMALL.',
-    },
-    image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1000&q=80',
-    videoUrl: '',
-    goalXof: 25000000,
-    presetAmountXof: 6450000,
-    pledgedXof: 0,
-    collectedConfirmedXof: 0,
-    refundedXof: 0,
-    backers: 0,
-    daysLeft: 45,
-    isTemplatePreset: true,
-    liveSource: 'baseline',
-    externalUrl: ECOSYSTEM_URLS.equipmall,
-    externalLabel: 'EQUIPMALL Live',
-    milestones: ['Connecteurs FedaPay / CinetPay vérifiés', 'Réseau fournisseurs Lomé–Cotonou–Abidjan', 'Centre logistique & transit'],
-  },
-  {
-    id: 'nenyo-ecosystem',
-    tag: 'MODÈLE PRÉCONFIGURÉ · NENYO',
-    title: {
-      fr: 'NENYO — Écosystème Numérique Territorial & Marchés Locaux',
-      en: 'NENYO — Territorial Digital Ecosystem & Local Marketplaces',
-      es: 'NENYO — Ecosistema Digital Territorial y Mercados Locales',
-      pt: 'NENYO — Ecossistema Digital Territorial e Mercados Locais',
-    },
-    desc: {
-      fr: 'Modèle de campagne adaptable : déploiement des services numériques territoriaux et partenariats techniques de la plateforme NENYO.',
-      en: 'Adaptable campaign template: territorial digital services and technical partnerships for NENYO.',
-      es: 'Modelo de campaña adaptable: servicios digitales territoriales y alianzas técnicas para NENYO.',
-      pt: 'Modelo de campanha adaptável: serviços digitais territoriais e parcerias técnicas para NENYO.',
-    },
-    image: 'https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1000&q=80',
-    videoUrl: '',
-    goalXof: 15000000,
-    presetAmountXof: 3100000,
-    pledgedXof: 0,
-    collectedConfirmedXof: 0,
-    refundedXof: 0,
-    backers: 0,
-    daysLeft: 52,
-    isTemplatePreset: true,
-    liveSource: 'baseline',
-    externalUrl: ECOSYSTEM_URLS.nenyo,
-    externalLabel: 'NENYO Live',
-    milestones: ['Architecture cloud & IA', 'Intégrations partenaires territoriaux', 'Déploiement pilote'],
-  },
-  {
-    id: 'equipmall-machinery',
-    tag: 'MODÈLE PRÉCONFIGURÉ · INDUSTRIE & BTP',
-    title: {
-      fr: 'Centrale d’Achat Machines, Solaire & Équipements Pro',
-      en: 'Industrial Machinery, Solar & Pro Equipment Hub',
-      es: 'Central de Compra de Maquinaria, Solar y Equipos Pro',
-      pt: 'Central de Compra de Máquinas, Solar e Equipamentos Pro',
-    },
-    desc: {
-      fr: 'Modèle de campagne adaptable : stock pilote d’équipements agricoles, BTP et solaires disponibles au Togo avec garantie et SAV.',
-      en: 'Adaptable campaign template: pilot stock of agricultural, construction and solar equipment in Togo with warranty and service.',
-      es: 'Modelo de campaña adaptable: stock piloto de equipos agrícolas, BTP y solares disponibles en Togo.',
-      pt: 'Modelo de campanha adaptável: stock piloto de equipamentos agrícolas, BTP e solares disponíveis no Togo.',
-    },
-    image: 'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1000&q=80',
-    videoUrl: '',
-    goalXof: 40000000,
-    presetAmountXof: 9200000,
-    pledgedXof: 0,
-    collectedConfirmedXof: 0,
-    refundedXof: 0,
-    backers: 0,
-    daysLeft: 60,
-    isTemplatePreset: true,
-    liveSource: 'baseline',
-    externalUrl: ECOSYSTEM_URLS.equipmall,
-    externalLabel: 'EQUIPMALL Live',
-    milestones: ['Showroom Lomé', 'Importation groupée sécurisée', 'Service après-vente & garantie'],
-  },
-];
+function getEmbedUrl(raw: string): string {
+  const url = (raw || '').trim();
+  if (!url) return '';
+  const yt = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([A-Za-z0-9_-]{6,})/);
+  if (yt) return `https://www.youtube.com/embed/${yt[1]}`;
+  const vm = url.match(/vimeo\.com\/(\d+)/);
+  if (vm) return `https://player.vimeo.com/video/${vm[1]}`;
+  return url;
+}
 
-const TIERS = [
-  { amount: 25000, label: 'Soutien Pionnier' },
-  { amount: 100000, label: 'Pack Visibilité' },
-  { amount: 500000, label: 'Partenaire Projet' },
-  { amount: 2500000, label: 'Co-Financement Structuré' },
-];
-
-export default function LiveCrowdfundingModule({
-  onSelectForAi,
-}: {
-  onSelectForAi?: (c: { title: string; budgetXof: number; summary: string }) => void;
-}) {
+export default function LiveCrowdfundingModule(_props: { onSelectForAi?: (c: { title: string; sector?: string; summary?: string; budgetXof?: number }) => void }) {
   const { locale } = useLanguage();
-  const lang = resolveCoreLang(locale);
-  const fr = lang === 'fr';
-  const [campaigns, setCampaigns] = useState<LiveCampaign[]>(BASELINE_CAMPAIGNS);
-  const [selectedId, setSelectedId] = useState<string>(BASELINE_CAMPAIGNS[0].id);
-  const [fundingType, setFundingType] = useState<FundingTypeKey>('don');
-  const [amount, setAmount] = useState<number>(100000);
-  const [donorName, setDonorName] = useState('');
-  const [donorEmail, setDonorEmail] = useState('');
-  const [donorPhone, setDonorPhone] = useState('');
-  const [payMethod, setPayMethod] = useState('Engagement / Promesse (validation écrite)');
-  const [customVideoUrl, setCustomVideoUrl] = useState('');
-  const [busy, setBusy] = useState(false);
-  const [statusMsg, setStatusMsg] = useState('');
-  const [copied, setCopied] = useState(false);
+  const fr = locale === 'fr';
 
-  const ui = pick4(locale, {
-    fr: {
-      liveBadge: 'SUPABASE LIVE',
-      presetBadge: 'MODÈLE PRÉCONFIGURÉ',
-      goal: 'Montant cible',
-      preset: 'Modèle préconfiguré',
-      pledged: 'Engagements (promesses)',
-      confirmed: 'Encaissé confirmé',
-      refunded: 'Remboursé',
-      net: 'Solde net mobilisé',
-      backers: 'engagements',
-      daysLeft: 'jours restants',
-      supportTitle: 'Déposer un engagement de financement',
-      namePh: 'Votre nom complet ou organisation',
-      emailPh: 'Votre email (pour reçu et suivi)',
-      phonePh: 'Téléphone / WhatsApp (optionnel)',
-      pledgeBtn: 'Enregistrer mon engagement (en attente)',
-      shareBtn: 'Partager',
-      copied: 'Lien copié !',
-      aiBtn: 'Ouvrir dans Project Intelligence Studio',
-      pledgeOk:
-        'Engagement enregistré en statut « En attente ». Il ne sera comptabilisé en « Encaissé confirmé » qu’après paiement vérifié côté serveur ou validation écrite HORIZONXPERT.',
-      regulatedWarn:
-        'Avertissement réglementaire : les prêts et investissements en capital ne sont pas des dons. Ils exigent une qualification investisseur, une validation juridique et un contrat écrit adapté au pays concerné.',
-    },
-    en: {
-      liveBadge: 'SUPABASE LIVE',
-      presetBadge: 'PRESET TEMPLATE',
-      goal: 'Target amount',
-      preset: 'Preset template value',
-      pledged: 'Pledges (pending)',
-      confirmed: 'Confirmed collected',
-      refunded: 'Refunded',
-      net: 'Net mobilized balance',
-      backers: 'pledges',
-      daysLeft: 'days left',
-      supportTitle: 'Record a funding pledge',
-      namePh: 'Your full name or organization',
-      emailPh: 'Your email (for receipt & updates)',
-      phonePh: 'Phone / WhatsApp (optional)',
-      pledgeBtn: 'Record my funding pledge (pending)',
-      shareBtn: 'Share',
-      copied: 'Link copied!',
-      aiBtn: 'Open in Project Intelligence Studio',
-      pledgeOk:
-        'Pledge recorded as "Pending". Funds are only counted as "Confirmed collected" after verified server payment or written confirmation from HORIZONXPERT.',
-      regulatedWarn:
-        'Regulatory notice: loans and equity investments are not donations. They require investor qualification, legal validation, and a formal written contract.',
-    },
-    es: {
-      liveBadge: 'SUPABASE EN VIVO',
-      presetBadge: 'MODELO PRECONFIGURADO',
-      goal: 'Monto objetivo',
-      preset: 'Valor modelo',
-      pledged: 'Compromisos (pendientes)',
-      confirmed: 'Cobrado confirmado',
-      refunded: 'Reembolsado',
-      net: 'Saldo neto movilizado',
-      backers: 'compromisos',
-      daysLeft: 'días restantes',
-      supportTitle: 'Registrar un compromiso de financiación',
-      namePh: 'Nombre completo u organización',
-      emailPh: 'Correo electrónico',
-      phonePh: 'Teléfono / WhatsApp',
-      pledgeBtn: 'Registrar compromiso (pendiente)',
-      shareBtn: 'Compartir',
-      copied: '¡Enlace copiado!',
-      aiBtn: 'Abrir en Project Intelligence Studio',
-      pledgeOk:
-        'Compromiso registrado como "Pendiente". Solo pasa a "Cobrado confirmado" tras verificación del pago en servidor o confirmación escrita.',
-      regulatedWarn:
-        'Aviso regulatorio: préstamos e inversiones en capital no son donaciones y requieren validación jurídica y contrato escrito.',
-    },
-    pt: {
-      liveBadge: 'SUPABASE AO VIVO',
-      presetBadge: 'MODELO PRÉ-CONFIGURADO',
-      goal: 'Meta de captação',
-      preset: 'Valor modelo',
-      pledged: 'Compromissos (pendentes)',
-      confirmed: 'Recebido confirmado',
-      refunded: 'Reembolsado',
-      net: 'Saldo líquido mobilizado',
-      backers: 'compromissos',
-      daysLeft: 'dias restantes',
-      supportTitle: 'Registrar compromisso de financiamento',
-      namePh: 'Nome completo ou organização',
-      emailPh: 'E-mail',
-      phonePh: 'Telefone / WhatsApp',
-      pledgeBtn: 'Registrar compromisso (pendente)',
-      shareBtn: 'Partilhar',
-      copied: 'Link copiado!',
-      aiBtn: 'Abrir no Project Intelligence Studio',
-      pledgeOk:
-        'Compromisso registado como "Pendente". Só conta como "Recebido confirmado" após confirmação no servidor ou validação escrita.',
-      regulatedWarn:
-        'Aviso regulatório: empréstimos e investimentos em capital não são doações e exigem validação jurídica e contrato escrito.',
-    },
-  });
+  const [campaigns, setCampaigns] = useState<PublicCampaign[]>([EQUIPMALL_V315_CAMPAIGN]);
+  const [selectedId, setSelectedId] = useState<string>(EQUIPMALL_V315_CAMPAIGN.id);
+  const [activeTab, setActiveTab] = useState<'overview' | 'finance' | 'traction' | 'rewards' | 'faq'>('overview');
+  const [slideIdx, setSlideIdx] = useState<number>(0);
+  const [speaking, setSpeaking] = useState<boolean>(false);
+
+  // Formulaire de contribution / précommande / manifestation d'intérêt
+  const [selectedTierId, setSelectedTierId] = useState<string>(EQUIPMALL_V315_CAMPAIGN.rewards[0].id);
+  const [pledgeType, setPledgeType] = useState<string>('precommande');
+  const [amount, setAmount] = useState<string>('250000');
+  const [donorName, setDonorName] = useState<string>('');
+  const [donorEmail, setDonorEmail] = useState<string>('');
+  const [donorPhone, setDonorPhone] = useState<string>('');
+  const [note, setNote] = useState<string>('');
+  const [submitting, setSubmitting] = useState<boolean>(false);
+  const [feedback, setFeedback] = useState<string>('');
+  const [copyMsg, setCopyMsg] = useState<string>('');
+
+  const detailRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    if (!supabase) return;
-    void supabase
-      .from('hx_crowdfunding_campaigns')
-      .select('*')
-      .eq('status', 'active')
-      .order('created_at', { ascending: false })
-      .then(({ data }) => {
-        if (!data?.length) return;
-        const live: LiveCampaign[] = data.map((r: any) => ({
-          id: String(r.id),
-          tag: String(r.tag || 'HORIZONXPERT · LIVE'),
-          title: {
-            fr: r.title_fr || r.id,
-            en: r.title_en || r.title_fr || r.id,
-            es: r.title_en || r.title_fr || r.id,
-            pt: r.title_en || r.title_fr || r.id,
-          },
-          desc: {
-            fr: r.desc_fr || '',
-            en: r.desc_en || r.desc_fr || '',
-            es: r.desc_en || r.desc_fr || '',
-            pt: r.desc_en || r.desc_fr || '',
-          },
-          image: r.image_url || BASELINE_CAMPAIGNS[0].image,
-          videoUrl: r.video_pitch_url || r.video_url || '',
-          goalXof: Math.max(1, Number(r.goal_xof) || 1000000),
-          presetAmountXof: Number(r.preset_amount_xof) || 0,
-          pledgedXof: Number(r.pledged_xof) || 0,
-          collectedConfirmedXof: Number(r.collected_confirmed_xof ?? r.raised_xof) || 0,
-          refundedXof: Number(r.refunded_xof) || 0,
-          backers: Number(r.backers_count) || 0,
-          daysLeft: Number(r.days_left) || 30,
-          isTemplatePreset: Boolean(r.is_template_preset),
-          liveSource: 'supabase',
-          externalUrl: String(r.id).includes('nenyo') ? ECOSYSTEM_URLS.nenyo : ECOSYSTEM_URLS.equipmall,
-          externalLabel: String(r.id).includes('nenyo') ? 'NENYO Live' : 'EQUIPMALL Live',
-          milestones: ['Gouvernance transparente', 'Exécution par jalons', 'Suivi & redevabilité'],
-        }));
-        setCampaigns(live);
-        setSelectedId(live[0].id);
-      });
-  }, []);
+    let active = true;
+    async function loadPublicCampaigns() {
+      const sb = supabase;
+      if (!sb) return;
+      const merged: PublicCampaign[] = [];
+      const seenSlugs = new Set<string>();
 
-  const active = useMemo(() => campaigns.find((c) => c.id === selectedId) || campaigns[0], [campaigns, selectedId]);
-  const netMobilized = Math.max(0, active.collectedConfirmedXof - active.refundedXof);
-  const confirmedPct = Math.min(100, Math.round((netMobilized / active.goalXof) * 100));
-  const selectedTypeObj = FUNDING_TYPES.find((t) => t.key === fundingType) || FUNDING_TYPES[0];
-  const embedVideo = resolveVideoEmbed(customVideoUrl || active.videoUrl);
-  const shareUrl = `${typeof window !== 'undefined' ? window.location.origin : 'https://horizonxpert-portal.phattah6.workers.dev'}/crowdfunding?project=${active.id}`;
+      // 1. Priorité aux Pitch Decks publiés (V6.0)
+      const { data: decks } = await sb
+        .from('hx_crowdfunding_pitch_decks')
+        .select('*')
+        .eq('is_published', true)
+        .order('updated_at', { ascending: false });
 
-  async function handlePledge(e: FormEvent) {
-    e.preventDefault();
-    if (!donorName.trim() || !donorEmail.trim()) return;
-    setBusy(true);
-    setStatusMsg('');
-    try {
-      const insertV5 = await supabase?.from('hx_v5_funding_pledges').insert({
-        campaign_id: active.id,
-        campaign_title: active.title[lang],
-        contributor_name: donorName.trim(),
-        contributor_email: donorEmail.trim(),
-        contributor_phone: donorPhone.trim(),
-        funding_type: fundingType,
-        payment_channel: payMethod,
-        amount_xof: Number(amount),
-        pledge_status: 'engagement_en_attente',
-        note: `Type: ${selectedTypeObj.fr} · Canal: ${payMethod}`,
-      });
-      if (insertV5?.error) {
-        await supabase?.from('hx_v4_dataroom_requests').insert({
-          full_name: donorName.trim(),
-          organization: `Funding Hub (${selectedTypeObj.fr})`,
-          email: donorEmail.trim(),
-          phone: donorPhone.trim(),
-          financing_instrument: fundingType,
-          requested_documents: [active.id],
-          project_slug: active.id,
-          message: `Engagement en attente : ${amount.toLocaleString('fr-FR')} FCFA · ${selectedTypeObj.fr} · ${payMethod}`,
-          status: 'pending',
-        });
+      if (decks && decks.length > 0) {
+        for (const d of decks as any[]) {
+          const slug = String(d.slug || d.id);
+          seenSlugs.add(slug);
+          const isEquipmall = slug.includes('equipmall');
+          merged.push({
+            id: String(d.id || slug),
+            slug,
+            tag: isEquipmall ? 'PILOTE LOMÉ 2027 · PLAN INTÉGRAL v3.15' : String(d.category || 'HORIZONXPERT LIVE'),
+            title: String(d.title || EQUIPMALL_V315_CAMPAIGN.title),
+            subtitle: String(d.subtitle || EQUIPMALL_V315_CAMPAIGN.subtitle),
+            category: String(d.category || 'Projet HORIZONXPERT'),
+            country: String(d.country || 'Togo (UEMOA)'),
+            currency: String(d.currency || 'FCFA'),
+            organizer: String(d.organizer_name || EQUIPMALL_V315_CAMPAIGN.organizer),
+            goalXof: Number(d.goal_amount) || 88000000,
+            raisedXof: Number(d.raised_amount) || 0,
+            backersCount: Number(d.backers_count) || 0,
+            daysLeft: Number(d.days_left) || 60,
+            imageUrl: String(d.cover_image_url || EQUIPMALL_V315_CAMPAIGN.imageUrl),
+            videoUrl: String(d.video_url || ''),
+            summary: String(d.summary || EQUIPMALL_V315_CAMPAIGN.summary),
+            problemText: String(d.problem_text || EQUIPMALL_V315_CAMPAIGN.problemText),
+            solutionText: String(d.solution_text || EQUIPMALL_V315_CAMPAIGN.solutionText),
+            pitchScript5min: String(d.pitch_script_5min || EQUIPMALL_V315_CAMPAIGN.pitchScript5min),
+            rewards: Array.isArray(d.rewards_json) && d.rewards_json.length ? d.rewards_json : EQUIPMALL_V315_CAMPAIGN.rewards,
+            allocation: Array.isArray(d.allocation_json) && d.allocation_json.length ? d.allocation_json : EQUIPMALL_V315_CAMPAIGN.allocation,
+            slides: Array.isArray(d.slides_json) && d.slides_json.length ? d.slides_json : EQUIPMALL_V315_CAMPAIGN.slides,
+            faqs: Array.isArray(d.faq_json) && d.faq_json.length ? d.faq_json : EQUIPMALL_V315_CAMPAIGN.faqs,
+            externalUrl: slug.includes('nenyo') ? ECOSYSTEM_URLS.nenyo : ECOSYSTEM_URLS.equipmall,
+            externalLabel: slug.includes('nenyo') ? 'Ouvrir NENYO Live' : 'Ouvrir EQUIPMALL Live',
+            source: 'pitch_decks',
+          });
+        }
       }
-    } catch {
-      // keep UI responsive
+
+      // 2. Compléter avec les autres campagnes actives de hx_crowdfunding_campaigns (hors doublon EQUIPMALL)
+      const { data: legacy } = await sb
+        .from('hx_crowdfunding_campaigns')
+        .select('*')
+        .eq('status', 'active')
+        .order('created_at', { ascending: false });
+
+      if (legacy && legacy.length > 0) {
+        for (const r of legacy as any[]) {
+          const rid = String(r.id || '');
+          const isEq = rid.includes('equipmall');
+          if (isEq && Array.from(seenSlugs).some((s) => s.includes('equipmall'))) continue;
+          if (seenSlugs.has(rid)) continue;
+          seenSlugs.add(rid);
+          merged.push({
+            id: rid,
+            slug: rid,
+            tag: String(r.tag || 'CAMPAGNE LIVE'),
+            title: String(fr ? r.title_fr || rid : r.title_en || r.title_fr || rid),
+            subtitle: String(fr ? r.desc_fr || '' : r.desc_en || r.desc_fr || ''),
+            category: rid.includes('nenyo') ? 'OS Territorial' : 'Écosystème HORIZONXPERT',
+            country: 'Togo · Afrique de l’Ouest',
+            currency: 'FCFA',
+            organizer: 'HORIZONXPERT · Lomé',
+            goalXof: Number(r.goal_xof) || 10000000,
+            raisedXof: Number(r.raised_xof) || 0,
+            backersCount: Number(r.backers_count) || 0,
+            daysLeft: Number(r.days_left) || 45,
+            imageUrl: String(r.image_url || EQUIPMALL_V315_CAMPAIGN.imageUrl),
+            videoUrl: String(r.video_url || ''),
+            summary: String(fr ? r.desc_fr || '' : r.desc_en || r.desc_fr || ''),
+            problemText: EQUIPMALL_V315_CAMPAIGN.problemText,
+            solutionText: String(fr ? r.desc_fr || '' : r.desc_en || r.desc_fr || ''),
+            pitchScript5min: String(fr ? r.desc_fr || '' : r.desc_en || r.desc_fr || ''),
+            rewards: EQUIPMALL_V315_CAMPAIGN.rewards,
+            allocation: EQUIPMALL_V315_CAMPAIGN.allocation,
+            slides: EQUIPMALL_V315_CAMPAIGN.slides,
+            faqs: EQUIPMALL_V315_CAMPAIGN.faqs,
+            externalUrl: rid.includes('nenyo') ? ECOSYSTEM_URLS.nenyo : ECOSYSTEM_URLS.equipmall,
+            externalLabel: rid.includes('nenyo') ? 'Ouvrir NENYO Live' : 'Ouvrir EQUIPMALL Live',
+            source: 'campaigns',
+          });
+        }
+      }
+
+      if (active && merged.length > 0) {
+        setCampaigns(merged);
+        setSelectedId(merged[0].id);
+      }
     }
-    // Increment ONLY pledgedXof (Engagements en attente), NEVER collectedConfirmedXof!
-    setCampaigns((prev) =>
-      prev.map((c) =>
-        c.id === active.id ? { ...c, pledgedXof: c.pledgedXof + Number(amount), backers: c.backers + 1 } : c
-      )
-    );
-    setBusy(false);
-    setStatusMsg(ui.pledgeOk);
-    setDonorName('');
-    setDonorEmail('');
-    setDonorPhone('');
+    void loadPublicCampaigns();
+    return () => {
+      active = false;
+      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    };
+  }, [fr]);
+
+  const current = useMemo(
+    () => campaigns.find((c) => c.id === selectedId) || campaigns[0] || EQUIPMALL_V315_CAMPAIGN,
+    [campaigns, selectedId]
+  );
+
+  const pct = Math.min(100, Math.round((current.raisedXof / Math.max(1, current.goalXof)) * 1000) / 10);
+  const remaining = Math.max(0, current.goalXof - current.raisedXof);
+  const currentSlide = current.slides[slideIdx] || current.slides[0];
+  const embedVideo = getEmbedUrl(current.videoUrl);
+
+  const shareBaseUrl =
+    typeof window !== 'undefined'
+      ? `${window.location.origin}/projects?campaign=${encodeURIComponent(current.slug)}`
+      : `https://horizonxpert-portal.phattah6.workers.dev/projects?campaign=${encodeURIComponent(current.slug)}`;
+
+  function trackGtm(eventName: string, channel: string) {
+    try {
+      const w = window as unknown as { dataLayer?: Array<Record<string, unknown>> };
+      w.dataLayer = w.dataLayer || [];
+      w.dataLayer.push({
+        event: eventName,
+        campaign_slug: current.slug,
+        campaign_title: current.title,
+        channel,
+      });
+    } catch {
+      // ignore
+    }
   }
 
-  function copyLink() {
-    if (navigator.clipboard) {
-      void navigator.clipboard.writeText(shareUrl);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+  function selectCampaign(c: PublicCampaign) {
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      setSpeaking(false);
+    }
+    setSelectedId(c.id);
+    setSlideIdx(0);
+    setActiveTab('overview');
+    if (c.rewards[0]) {
+      setSelectedTierId(c.rewards[0].id);
+      setAmount(String(c.rewards[0].amount));
+    }
+    detailRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function toggleVoicePitch() {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+    if (speaking) {
+      window.speechSynthesis.cancel();
+      setSpeaking(false);
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const text = currentSlide?.narration || current.pitchScript5min;
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = fr ? 'fr-FR' : 'en-US';
+    utter.rate = 0.98;
+    utter.onend = () => setSpeaking(false);
+    utter.onerror = () => setSpeaking(false);
+    setSpeaking(true);
+    window.speechSynthesis.speak(utter);
+  }
+
+  function copyUtmLink(source: string) {
+    const utm = `${shareBaseUrl}&utm_source=${source}&utm_medium=social&utm_campaign=${encodeURIComponent(current.slug)}`;
+    void navigator.clipboard?.writeText(utm);
+    trackGtm('hx_campaign_share_copy', source);
+    setCopyMsg(`Lien UTM (${source}) copié !`);
+    setTimeout(() => setCopyMsg(''), 2500);
+  }
+
+  async function submitPledge(e: FormEvent) {
+    e.preventDefault();
+    if (!donorName.trim() || !donorEmail.trim()) {
+      setFeedback('Veuillez renseigner votre nom complet et votre email.');
+      return;
+    }
+    setSubmitting(true);
+    setFeedback('');
+    const numAmount = Math.max(1000, Number(amount) || 0);
+    const sb = supabase;
+    try {
+      if (sb) {
+        const res = await sb.from('hx_v5_funding_pledges').insert({
+          campaign_id: current.slug,
+          pledge_type: pledgeType,
+          amount_xof: numAmount,
+          contributor_name: donorName.trim(),
+          contributor_email: donorEmail.trim(),
+          contributor_phone: donorPhone.trim(),
+          notes: note.trim(),
+          status: 'pending_verification',
+        });
+        if (res.error) {
+          await sb.from('hx_v4_dataroom_requests').insert({
+            project_slug: current.slug,
+            full_name: donorName.trim(),
+            email: donorEmail.trim(),
+            phone: donorPhone.trim(),
+            organization: pledgeType,
+            message: `Engagement ${fmtXof(numAmount)} (${pledgeType}) — ${note.trim()}`,
+          });
+        }
+      }
+      trackGtm('hx_crowdfunding_pledge_submit', pledgeType);
+      setFeedback(
+        `Engagement enregistré (${fmtXof(numAmount)}) en statut "En attente de validation". L’équipe HORIZONXPERT vous contactera sur ${donorEmail.trim()} pour confirmation écrite et suivi.`
+      );
+      setDonorName('');
+      setDonorEmail('');
+      setDonorPhone('');
+      setNote('');
+    } catch {
+      setFeedback('Enregistrement temporairement indisponible. Contact direct : horizonxpert1@gmail.com / +228 92 36 67 89.');
+    } finally {
+      setSubmitting(false);
     }
   }
+
+  const shareText = encodeURIComponent(
+    `${current.title} — Objectif ${fmtXof(current.goalXof)} (Pilote Lomé 2027 · HORIZONXPERT)`
+  );
+  const waHref = `https://wa.me/?text=${shareText}%20${encodeURIComponent(`${shareBaseUrl}&utm_source=whatsapp&utm_medium=social`)}`;
+  const fbHref = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(`${shareBaseUrl}&utm_source=facebook&utm_medium=social`)}`;
+  const liHref = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(`${shareBaseUrl}&utm_source=linkedin&utm_medium=social`)}`;
+  const xHref = `https://twitter.com/intent/tweet?text=${shareText}&url=${encodeURIComponent(`${shareBaseUrl}&utm_source=x&utm_medium=social`)}`;
 
   return (
-    <div style={{ display: 'grid', gap: 24, width: '100%', maxWidth: '100%', minWidth: 0 }}>
-      <HxHorizontalRail itemCount={campaigns.length}>
-        {campaigns.map((camp) => {
-          const net = Math.max(0, camp.collectedConfirmedXof - camp.refundedXof);
-          const p = Math.min(100, Math.round((net / camp.goalXof) * 100));
-          const isSel = camp.id === active.id;
-          return (
-            <article
-              key={camp.id}
-              onClick={() => setSelectedId(camp.id)}
-              style={{
-                cursor: 'pointer',
-                background: '#fff',
-                borderRadius: 18,
-                overflow: 'hidden',
-                border: isSel ? '2px solid #087A5B' : '1px solid #E4E8ED',
-                boxShadow: isSel ? '0 14px 32px rgba(7,27,58,.12)' : '0 4px 12px rgba(7,27,58,.05)',
-                width: '100%',
-                display: 'grid',
-              }}
-            >
-              <div style={{ position: 'relative', height: 155, overflow: 'hidden' }}>
-                <img src={camp.image} alt={camp.title[lang]} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                <span
-                  style={{
-                    position: 'absolute',
-                    top: 10,
-                    left: 10,
-                    background: camp.isTemplatePreset ? '#C8943E' : '#087A5B',
-                    color: '#fff',
-                    fontSize: 11,
-                    fontWeight: 800,
-                    padding: '4px 10px',
-                    borderRadius: 999,
-                  }}
-                >
-                  {camp.isTemplatePreset ? ui.presetBadge : ui.liveBadge}
-                </span>
-              </div>
-              <div style={{ padding: 16, display: 'grid', gap: 8 }}>
-                <strong style={{ color: '#071B3A', fontSize: 15.5, lineHeight: 1.3 }}>{camp.title[lang]}</strong>
-                <div style={{ height: 7, background: '#E4E8ED', borderRadius: 999, overflow: 'hidden' }}>
-                  <div style={{ width: `${p}%`, height: '100%', background: '#087A5B' }} />
-                </div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12.5, color: '#34445A' }}>
-                  <span>{ui.confirmed} : <strong>{net.toLocaleString('fr-FR')}</strong></span>
-                  <span>{ui.goal} : {camp.goalXof.toLocaleString('fr-FR')} FCFA</span>
-                </div>
-              </div>
-            </article>
-          );
-        })}
-      </HxHorizontalRail>
-
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
-          gap: 20,
-          background: '#fff',
-          border: '1px solid #E4E8ED',
-          borderRadius: 20,
-          padding: 'clamp(14px, 3vw, 24px)',
-          width: '100%',
-          maxWidth: '100%',
-          minWidth: 0,
-          boxSizing: 'border-box',
-        }}
-      >
-        <div style={{ display: 'grid', gap: 16, alignContent: 'start', minWidth: 0 }}>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
-            <span style={{ background: active.isTemplatePreset ? '#fef3c7' : '#d1fae5', color: '#071B3A', padding: '4px 10px', borderRadius: 999, fontSize: 11.5, fontWeight: 800 }}>
-              {active.tag}
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 22, width: '100%', maxWidth: '100%' }}>
+      {/* 1. RAIL HORIZONTAL GLISSABLE DES CAMPAGNES CLIQUABLES (STYLE GOFUNDME / ULULE) */}
+      <div>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginBottom: 10 }}>
+          <div>
+            <span style={{ fontSize: 11.5, fontWeight: 800, color: '#087a5b', letterSpacing: '0.07em', textTransform: 'uppercase' }}>
+              CAMPAGNES OUVERTES · GLISSER & CLIQUER
             </span>
-            <span style={{ fontSize: 12.5, color: '#34445A', display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-              <Clock size={14} /> {active.daysLeft} {ui.daysLeft}
-            </span>
+            <h2 style={{ margin: '2px 0 0', fontSize: 'clamp(1.2rem, 2.5vw, 1.55rem)', color: '#071b3a' }}>
+              Projets financés & dossiers investisseurs en direct
+            </h2>
           </div>
-
-          <h2 style={{ color: '#071B3A', margin: 0, fontSize: 'clamp(1.35rem, 2.6vw, 1.85rem)' }}>{active.title[lang]}</h2>
-          <p style={{ color: '#34445A', margin: 0, lineHeight: 1.6 }}>{active.desc[lang]}</p>
-
-          {/* Vidéo de présentation Pitch intégrée */}
-          <div style={{ background: '#071B3A', borderRadius: 16, overflow: 'hidden', border: '1px solid #E4E8ED' }}>
-            <div style={{ padding: '10px 14px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
-              <span style={{ color: '#C8943E', fontSize: 12, fontWeight: 800, display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                <PlayCircle size={15} /> {fr ? 'VIDÉO DE PRÉSENTATION PITCH' : 'PITCH PRESENTATION VIDEO'}
-              </span>
-              <input
-                type="url"
-                value={customVideoUrl}
-                onChange={(e) => setCustomVideoUrl(e.target.value)}
-                placeholder={fr ? 'Coller lien YouTube / Vimeo / MP4…' : 'Paste YouTube / Vimeo / MP4 URL…'}
-                style={{ padding: '7px 10px', borderRadius: 8, border: 0, fontSize: 12.5, width: '100%', maxWidth: '100%', minWidth: 0, boxSizing: 'border-box', color: '#071B3A' }}
-              />
-            </div>
-            {embedVideo ? (
-              embedVideo.kind === 'iframe' ? (
-                <iframe
-                  src={embedVideo.src}
-                  title="Vidéo de présentation du projet"
-                  style={{ width: '100%', aspectRatio: '16 / 9', border: 0, display: 'block' }}
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                />
-              ) : (
-                <video src={embedVideo.src} controls style={{ width: '100%', maxHeight: 340, display: 'block', background: '#000' }} />
-              )
-            ) : (
-              <div style={{ position: 'relative' }}>
-                <img src={active.image} alt={active.title[lang]} style={{ width: '100%', height: 220, objectFit: 'cover', opacity: 0.72, display: 'block' }} />
-                <div style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', textAlign: 'center', padding: 16, color: '#fff' }}>
-                  <div style={{ background: 'rgba(7,27,58,.82)', padding: '10px 16px', borderRadius: 12, maxWidth: 380, fontSize: 13 }}>
-                    {fr
-                      ? 'Ajoutez le lien YouTube, Vimeo ou MP4 de votre pitch vidéo ci-dessus (ou dans Admin → Crowdfunding) pour l’afficher ici en direct.'
-                      : 'Add your YouTube, Vimeo or MP4 pitch video link above (or in Admin → Crowdfunding) to play it here.'}
-                  </div>
-                </div>
-              </div>
-            )}
-          </div>
-
-          {/* Jauge visuelle segmentée : Confirmé (vert) + Promesses en attente (or) + Reste à mobiliser */}
-          <div style={{ background: '#FFFFFF', border: '1px solid #E4E8ED', borderRadius: 12, padding: '12px 14px' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8, fontSize: 12, fontWeight: 700, marginBottom: 8 }}>
-              <span style={{ color: '#087A5B' }}>● {ui.confirmed}: {confirmedPct}%</span>
-              <span style={{ color: '#C8943E' }}>● {ui.pledged}: {active.goalXof > 0 ? Math.min(100, Math.round((active.pledgedXof / active.goalXof) * 100)) : 0}%</span>
-              <span style={{ color: '#536578' }}>{fr ? 'Reste' : 'Remaining'}: {Math.max(0, active.goalXof - netMobilized).toLocaleString('fr-FR')} FCFA</span>
-            </div>
-            <div style={{ height: 12, background: '#EDF1F5', borderRadius: 999, overflow: 'hidden', display: 'flex' }}>
-              <div style={{ width: `${confirmedPct}%`, background: '#087A5B', height: '100%', transition: 'width .35s ease' }} />
-              <div style={{ width: `${Math.min(100 - confirmedPct, active.goalXof > 0 ? Math.round((active.pledgedXof / active.goalXof) * 100) : 0)}%`, background: '#C8943E', height: '100%', transition: 'width .35s ease' }} />
-            </div>
-          </div>
-
-          {/* 6 compteurs comptables stricts */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: 10 }}>
-            {[
-              { label: ui.goal, val: active.goalXof, color: '#071B3A' },
-              { label: ui.preset, val: active.presetAmountXof, color: '#64748b' },
-              { label: ui.pledged, val: active.pledgedXof, color: '#C8943E' },
-              { label: ui.confirmed, val: active.collectedConfirmedXof, color: '#087A5B' },
-              { label: ui.refunded, val: active.refundedXof, color: '#b91c1c' },
-              { label: `${ui.net} (${confirmedPct}%)`, val: netMobilized, color: '#087A5B' },
-            ].map((m) => (
-              <div key={m.label} style={{ background: '#F7F5EF', border: '1px solid #E4E8ED', borderRadius: 12, padding: 11 }}>
-                <div style={{ fontSize: 11.5, color: '#34445A', fontWeight: 700 }}>{m.label}</div>
-                <div style={{ fontSize: 16, fontWeight: 800, color: m.color, marginTop: 4 }}>{m.val.toLocaleString('fr-FR')} FCFA</div>
-              </div>
-            ))}
-          </div>
-
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-            {active.externalUrl && (
-              <a className="button button-small" href={active.externalUrl} target="_blank" rel="noreferrer">
-                {active.externalLabel} <ExternalLink size={14} />
-              </a>
-            )}
-            {onSelectForAi && (
-              <button
-                type="button"
-                className="button button-small button-champagne"
-                onClick={() => onSelectForAi({ title: active.title[lang], budgetXof: active.goalXof, summary: active.desc[lang] })}
-              >
-                <Sparkles size={14} /> {ui.aiBtn}
-              </button>
-            )}
-            <button type="button" className="button button-small button-ghost" onClick={copyLink}>
-              <Copy size={14} /> {copied ? ui.copied : ui.shareBtn}
-            </button>
-            <a
-              className="button button-small button-ghost"
-              href={`https://wa.me/?text=${encodeURIComponent(`${active.title[lang]} — ${shareUrl}`)}`}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <Share2 size={14} /> WhatsApp
-            </a>
-          </div>
+          <span style={{ fontSize: 12, color: '#475569', fontWeight: 600 }}>
+            {campaigns.length} {campaigns.length > 1 ? 'campagnes actives' : 'campagne phare active'} · Glisser ↔
+          </span>
         </div>
 
-        {/* Formulaire d'engagement honnête + 8 types de financement */}
-        <form onSubmit={handlePledge} style={{ background: '#F7F5EF', border: '1px solid #E4E8ED', borderRadius: 18, padding: 'clamp(14px, 3vw, 20px)', display: 'grid', gap: 12, alignContent: 'start', minWidth: 0, boxSizing: 'border-box' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <h3 style={{ color: '#071B3A', margin: 0, display: 'inline-flex', alignItems: 'center', gap: 8 }}>
-              <HeartHandshake size={18} color="#087A5B" /> {ui.supportTitle}
-            </h3>
-            <span style={{ fontSize: 12, color: '#34445A', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-              <UsersRound size={14} /> {active.backers} {ui.backers}
-            </span>
-          </div>
-
-          <label style={{ display: 'grid', gap: 5, fontSize: 13, fontWeight: 700, color: '#071B3A' }}>
-            {fr ? 'Type de financement (8 catégories officielles)' : 'Funding type (8 official types)'}
-            <select
-              value={fundingType}
-              onChange={(e) => setFundingType(e.target.value as FundingTypeKey)}
-              style={{ padding: '10px 12px', borderRadius: 10, border: '1px solid #cbd5e1', background: '#fff' }}
-            >
-              {FUNDING_TYPES.map((ft) => (
-                <option key={ft.key} value={ft.key}>
-                  {fr ? ft.fr : ft.en}
-                </option>
-              ))}
-            </select>
-          </label>
-
-          {selectedTypeObj.regulated && (
-            <div style={{ background: '#fef3c7', borderLeft: '4px solid #C8943E', padding: '10px 12px', borderRadius: 8, fontSize: 12.5, color: '#071B3A', display: 'flex', gap: 8 }}>
-              <AlertTriangle size={16} color="#b45309" style={{ flexShrink: 0, marginTop: 2 }} />
-              <span>{ui.regulatedWarn}</span>
-            </div>
-          )}
-
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-            {TIERS.map((tier) => (
-              <button
-                key={tier.amount}
-                type="button"
-                className={amount === tier.amount ? 'button button-small' : 'button button-small button-ghost'}
-                onClick={() => setAmount(tier.amount)}
+        <div className="hx61-rail" role="list">
+          {campaigns.map((c) => {
+            const cPct = Math.min(100, Math.round((c.raisedXof / Math.max(1, c.goalXof)) * 1000) / 10);
+            const isSel = c.id === current.id;
+            return (
+              <article
+                key={c.id}
+                role="listitem"
+                onClick={() => selectCampaign(c)}
+                className={`hx61-rail-card hx61-crowd-card ${isSel ? 'is-selected' : ''}`}
               >
-                {tier.amount.toLocaleString('fr-FR')} FCFA
-              </button>
-            ))}
-          </div>
+                <div className="hx61-crowd-cover">
+                  <img src={c.imageUrl} alt={c.title} loading="lazy" />
+                  <span className="hx61-crowd-badge">{c.tag}</span>
+                </div>
+                <div style={{ padding: 14, display: 'flex', flexDirection: 'column', gap: 10, flex: 1 }}>
+                  <div style={{ fontSize: 11.5, fontWeight: 700, color: '#c8943e', textTransform: 'uppercase' }}>
+                    {c.category} · {c.country}
+                  </div>
+                  <h3 style={{ margin: 0, fontSize: 15.5, lineHeight: 1.3, color: '#071b3a' }}>{c.title}</h3>
+                  <div className="hx61-progress-track">
+                    <div className="hx61-progress-fill" style={{ width: `${Math.max(cPct, 2)}%` }} />
+                  </div>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12.5, color: '#334155' }}>
+                    <span>
+                      <strong style={{ color: '#087a5b' }}>{fmtXof(c.raisedXof)}</strong> engagés
+                    </span>
+                    <span>
+                      Objectif <strong>{fmtXof(c.goalXof)}</strong>
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    className="hx61-btn-primary"
+                    style={{ marginTop: 'auto', padding: '9px 12px', fontSize: 13 }}
+                    onClick={(ev) => {
+                      ev.stopPropagation();
+                      selectCampaign(c);
+                    }}
+                  >
+                    <Flame size={14} /> Voir le dossier & Contribuer
+                  </button>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </div>
 
-          <input
-            type="number"
-            min={5000}
-            step={5000}
-            value={amount}
-            onChange={(e) => setAmount(Number(e.target.value))}
-            placeholder="Montant (FCFA)"
-            required
-            style={{ padding: '10px 12px', borderRadius: 10, border: '1px solid #cbd5e1', background: '#fff' }}
-          />
-          <input
-            required
-            value={donorName}
-            onChange={(e) => setDonorName(e.target.value)}
-            placeholder={ui.namePh}
-            style={{ padding: '10px 12px', borderRadius: 10, border: '1px solid #cbd5e1', background: '#fff' }}
-          />
-          <input
-            type="email"
-            required
-            value={donorEmail}
-            onChange={(e) => setDonorEmail(e.target.value)}
-            placeholder={ui.emailPh}
-            style={{ padding: '10px 12px', borderRadius: 10, border: '1px solid #cbd5e1', background: '#fff' }}
-          />
-          <input
-            value={donorPhone}
-            onChange={(e) => setDonorPhone(e.target.value)}
-            placeholder={ui.phonePh}
-            style={{ padding: '10px 12px', borderRadius: 10, border: '1px solid #cbd5e1', background: '#fff' }}
-          />
-          <select
-            value={payMethod}
-            onChange={(e) => setPayMethod(e.target.value)}
-            style={{ padding: '10px 12px', borderRadius: 10, border: '1px solid #cbd5e1', background: '#fff' }}
-          >
-            <option>Engagement / Promesse (validation écrite)</option>
-            <option>Mobile Money TMoney / Flooz (via FedaPay / CinetPay après validation)</option>
-            <option>Virement bancaire UEMOA / International</option>
-            <option>Apport en nature / Équipement</option>
-          </select>
-
-          <button type="submit" className="button" disabled={busy}>
-            {ui.pledgeBtn} <ArrowUpRight size={16} />
-          </button>
-
-          {statusMsg && (
-            <div style={{ background: '#ecfdf5', border: '1px solid #10b981', color: '#065f46', padding: 12, borderRadius: 10, fontSize: 13, display: 'flex', gap: 8 }}>
-              <CheckCircle2 size={17} style={{ flexShrink: 0 }} /> <span>{statusMsg}</span>
-            </div>
-          )}
-
-          <div style={{ fontSize: 12, color: '#34445A', display: 'flex', gap: 6, alignItems: 'center' }}>
-            <ShieldCheck size={15} color="#087A5B" />
-            <span>
-              {fr ? 'Besoin d’un dossier investisseur complet ?' : 'Need a full investor dossier?'}{' '}
-              <Link to="/invest" style={{ color: '#087A5B', fontWeight: 700 }}>Data Room →</Link>
+      {/* 2. PAGE CAMPAGNE COMPLÈTE TYPE GOFUNDME / ULULE (ZERO DÉBORDEMENT MOBILE) */}
+      <div ref={detailRef} className="hx61-detail-shell">
+        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 10, marginBottom: 14 }}>
+          <div>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: '#ecfdf5', color: '#047857', fontSize: 11.5, fontWeight: 800, padding: '4px 10px', borderRadius: 999 }}>
+              <ShieldCheck size={13} /> {current.tag}
             </span>
+            <h2 style={{ margin: '8px 0 4px', fontSize: 'clamp(1.25rem, 2.8vw, 1.75rem)', color: '#071b3a', lineHeight: 1.25 }}>
+              {current.title}
+            </h2>
+            <p style={{ margin: 0, fontSize: 13.5, color: '#475569' }}>{current.subtitle}</p>
           </div>
-        </form>
+          <a
+            href={current.externalUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hx61-btn-emerald"
+            style={{ textDecoration: 'none' }}
+          >
+            {current.externalLabel} <ExternalLink size={14} />
+          </a>
+        </div>
+
+        <div className="hx61-detail-grid">
+          {/* COLONNE GAUCHE : PITCH DIAPORAMA + VOIX + ONGLETS COMPACTS */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 16, minWidth: 0 }}>
+            {/* LECTEUR VIDÉO OU DIAPORAMA NARRÉ 6 SLIDES */}
+            <div style={{ background: '#071b3a', color: '#ffffff', borderRadius: 16, padding: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
+                <span style={{ fontSize: 11.5, fontWeight: 800, color: '#fbbf24', display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                  <Video size={14} /> {embedVideo ? 'VIDÉO PITCH OFFICIELLE' : `PITCH DIAPORAMA INTERACTIF · SLIDE ${slideIdx + 1}/${current.slides.length}`}
+                </span>
+                <button
+                  type="button"
+                  onClick={toggleVoicePitch}
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 6,
+                    padding: '6px 12px',
+                    borderRadius: 999,
+                    border: 0,
+                    background: speaking ? '#dc2626' : '#087a5b',
+                    color: '#fff',
+                    fontWeight: 700,
+                    fontSize: 12,
+                    cursor: 'pointer',
+                  }}
+                >
+                  {speaking ? <Square size={12} /> : <Volume2 size={13} />}
+                  {speaking ? 'Arrêter la voix' : 'Écouter le pitch (Voix IA)'}
+                </button>
+              </div>
+
+              {embedVideo ? (
+                <div style={{ position: 'relative', paddingTop: '56.25%', borderRadius: 12, overflow: 'hidden', background: '#000' }}>
+                  <iframe
+                    src={embedVideo}
+                    title={current.title}
+                    style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', border: 0 }}
+                    allowFullScreen
+                  />
+                </div>
+              ) : (
+                currentSlide && (
+                  <div style={{ background: 'rgba(255,255,255,0.07)', border: '1px solid rgba(255,255,255,0.14)', borderRadius: 12, padding: 16 }}>
+                    <div style={{ fontSize: 11, fontWeight: 800, color: '#fbbf24', letterSpacing: '0.06em' }}>{currentSlide.kicker}</div>
+                    <h3 style={{ margin: '4px 0 10px', fontSize: 17, color: '#ffffff' }}>{currentSlide.title}</h3>
+                    <ul style={{ margin: 0, paddingLeft: 18, display: 'flex', flexDirection: 'column', gap: 6, fontSize: 13.5, color: '#e2e8f0', lineHeight: 1.5 }}>
+                      {currentSlide.bullets.map((b, i) => (
+                        <li key={i}>{b}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )
+              )}
+
+              {!embedVideo && current.slides.length > 1 && (
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+                  <button
+                    type="button"
+                    onClick={() => setSlideIdx((i) => (i === 0 ? current.slides.length - 1 : i - 1))}
+                    style={{ display: 'inline-flex', alignItems: 'center', gap: 4, padding: '6px 10px', borderRadius: 8, border: '1px solid rgba(255,255,255,0.22)', background: 'transparent', color: '#fff', fontSize: 12, cursor: 'pointer' }}
+                  >
+                    <ChevronLeft size={14} /> Précédent
+                  </button>
+                  <div style={{ display: 'flex', gap: 6 }}>
+                    {current.slides.map((s, idx) => (
+                      <button
+                        key={s.num}
+                        type="button"
+                        aria-label={`Slide ${idx + 1}`}
+                        onClick={() => setSlideIdx(idx)}
+                        style={{
+                          width: idx === slideIdx ? 22 : 8,
+                          height: 8,
+                          borderRadius: 999,
+                          border: 0,
+                          background: idx === slideIdx ? '#fbbf24' : 'rgba(255,255,255,0.32)',
+                          cursor: 'pointer',
+                          transition: 'all 0.18s',
+                        }}
+                      />
+                    ))}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setSlideIdx((i) => (i + 1) % current.slides.length)}
+                    style={{ display: 'inline-flex', alignItems: 'center', gap: 4, padding: '6px 10px', borderRadius: 8, border: '1px solid rgba(255,255,255,0.22)', background: 'transparent', color: '#fff', fontSize: 12, cursor: 'pointer' }}
+                  >
+                    Suivant <ChevronRight size={14} />
+                  </button>
+                </div>
+              )}
+            </div>
+
+            {/* BARRE D'ONGLETS GLISSABLE HORIZONTALEMENT (ÉVITE LE MUR VERTICAL) */}
+            <div className="hx61-tabs-rail" role="tablist">
+              {[
+                { id: 'overview', label: 'Présentation & Modèle' },
+                { id: 'finance', label: 'Budget 88 M & Finances' },
+                { id: 'traction', label: 'Traction & Preuves' },
+                { id: 'rewards', label: 'Paliers & Contreparties' },
+                { id: 'faq', label: 'Conditions & FAQ' },
+              ].map((t) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeTab === t.id}
+                  className={`hx61-tab-btn ${activeTab === t.id ? 'is-active' : ''}`}
+                  onClick={() => setActiveTab(t.id as typeof activeTab)}
+                >
+                  {t.label}
+                </button>
+              ))}
+            </div>
+
+            {/* CONTENU DE L'ONGLET ACTIF */}
+            <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: 14, padding: 16, fontSize: 13.8, lineHeight: 1.65, color: '#1e293b' }}>
+              {activeTab === 'overview' && (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+                  <div>
+                    <strong style={{ color: '#071b3a' }}>Synthèse & qualification financière</strong>
+                    <p style={{ margin: '4px 0 0' }}>{current.summary}</p>
+                  </div>
+                  <div>
+                    <strong style={{ color: '#071b3a' }}>Problématique résolue</strong>
+                    <p style={{ margin: '4px 0 0' }}>{current.problemText}</p>
+                  </div>
+                  <div>
+                    <strong style={{ color: '#071b3a' }}>Solution EQUIPMALL</strong>
+                    <p style={{ margin: '4px 0 0' }}>{current.solutionText}</p>
+                  </div>
+                  <div style={{ fontSize: 12.5, color: '#475569', borderTop: '1px solid #e2e8f0', paddingTop: 10 }}>
+                    <strong>Porteur :</strong> {current.organizer}
+                  </div>
+                </div>
+              )}
+
+              {activeTab === 'finance' && (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+                  <div className="hx61-kpi-grid">
+                    <div className="hx61-kpi-box">
+                      <small style={{ color: '#64748b' }}>Programme Pilote</small>
+                      <div style={{ fontWeight: 800, color: '#071b3a', fontSize: 15 }}>88 000 000 FCFA</div>
+                    </div>
+                    <div className="hx61-kpi-box">
+                      <small style={{ color: '#64748b' }}>CA visé 2027 → 2036</small>
+                      <div style={{ fontWeight: 800, color: '#087a5b', fontSize: 15 }}>52,27 M → 317,91 M</div>
+                    </div>
+                    <div className="hx61-kpi-box">
+                      <small style={{ color: '#64748b' }}>DSCR min (2029)</small>
+                      <div style={{ fontWeight: 800, color: '#071b3a', fontSize: 15 }}>1,61 (covenant 1,30)</div>
+                    </div>
+                    <div className="hx61-kpi-box">
+                      <small style={{ color: '#64748b' }}>VAN (12 %) / TRI</small>
+                      <div style={{ fontWeight: 800, color: '#087a5b', fontSize: 15 }}>+21,44 M / 16,7 %</div>
+                    </div>
+                  </div>
+                  <div>
+                    <strong style={{ color: '#071b3a', display: 'block', marginBottom: 8 }}>Répartition exacte des 5 emplois (Scénario A)</strong>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                      {current.allocation.map((row, idx) => (
+                        <div key={idx}>
+                          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12.5, marginBottom: 3 }}>
+                            <span>{row.label}</span>
+                            <strong>{row.pct} %</strong>
+                          </div>
+                          <div className="hx61-progress-track">
+                            <div className="hx61-progress-fill" style={{ width: `${Math.min(100, row.pct)}%` }} />
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                  <div style={{ background: '#fffbeb', border: '1px solid #fde68a', borderRadius: 10, padding: 10, fontSize: 12.5, color: '#92400e' }}>
+                    <strong>Qualification stricte :</strong> Apport promoteur engagé 1 000 000 FCFA (500 000 disponibles + 500 000 à mobiliser). Capital associés recherché 22,8 M FCFA (fonds propres visés 27,0 %), crédit senior sollicité 55,4 M FCFA (120 mois, différé 24 mois, 7,5 %) et ligne montée en charge 8,8 M FCFA — <strong>recherchés, non acquis</strong>. La GMV n’est jamais comptabilisée en chiffre d’affaires.
+                  </div>
+                </div>
+              )}
+
+              {activeTab === 'traction' && (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                  <strong style={{ color: '#071b3a' }}>Preuves terrain documentées (2018–2026)</strong>
+                  <ul style={{ margin: 0, paddingLeft: 18, display: 'flex', flexDirection: 'column', gap: 6 }}>
+                    <li><strong>621 contacts qualifiés en 50 jours</strong> lors de l’étude CUBE 2023 (Mali / Togo) et <strong>41 demandes qualifiées</strong> au registre.</li>
+                    <li><strong>Références B2B réelles :</strong> mine SEMOS au Mali (<strong>73 000 000 FCFA</strong>), ONG ALIMA, Biomédicalis, factures LKA (1,8 M FCFA) et Ouadiour (1,7 M FCFA).</li>
+                    <li><strong>Proformas 2026 à coût rendu :</strong> équipement restaurant Lomé (42 / 75,8 / 109 M FCFA), agroalimentaire (9,6 / 14,6 / 24 M FCFA), électricité-plomberie (8 M FCFA).</li>
+                    <li><strong>Emplois projetés :</strong> 20 emplois directs salariés à l’ouverture (2027, dont 5 numérique & cybersécurité), 32 en 2031, 42 à 60 en 2036.</li>
+                  </ul>
+                </div>
+              )}
+
+              {activeTab === 'rewards' && (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                  <span style={{ fontSize: 12.5, color: '#475569' }}>
+                    Cliquez sur un palier pour pré-remplir le formulaire d’engagement ci-contre :
+                  </span>
+                  {current.rewards.map((tier) => (
+                    <button
+                      key={tier.id}
+                      type="button"
+                      className={`hx61-tier-card ${selectedTierId === tier.id ? 'is-active' : ''}`}
+                      onClick={() => {
+                        setSelectedTierId(tier.id);
+                        setAmount(String(tier.amount));
+                        setPledgeType(tier.amount >= 5000000 ? 'manifestation_interet_sas' : tier.amount >= 250000 ? 'precommande' : 'don_contrepartie');
+                      }}
+                    >
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, marginBottom: 4 }}>
+                        <strong style={{ color: '#071b3a', fontSize: 14 }}>{tier.title}</strong>
+                        <span style={{ background: '#071b3a', color: '#fff', fontSize: 12, fontWeight: 800, padding: '3px 9px', borderRadius: 999, whiteSpace: 'nowrap' }}>
+                          {fmtXof(tier.amount)}
+                        </span>
+                      </div>
+                      <p style={{ margin: 0, fontSize: 12.8, color: '#334155' }}>{tier.perk}</p>
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              {activeTab === 'faq' && (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                  {current.faqs.map((item, idx) => (
+                    <div key={idx} style={{ background: '#fff', border: '1px solid #e2e8f0', borderRadius: 10, padding: 12 }}>
+                      <strong style={{ color: '#071b3a', display: 'block', marginBottom: 4 }}>{item.q}</strong>
+                      <p style={{ margin: 0, fontSize: 13, color: '#334155' }}>{item.a}</p>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* KIT PARTAGE RÉSEAUX SOCIAUX & CAMPAGNES UTM / GTM */}
+            <div style={{ background: '#f1f5f9', border: '1px solid #cbd5e1', borderRadius: 14, padding: 14 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginBottom: 10 }}>
+                <strong style={{ fontSize: 13, color: '#071b3a', display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                  <Share2 size={14} /> Partager cette campagne (liens UTM trackés GTM)
+                </strong>
+                {copyMsg && <span style={{ fontSize: 12, fontWeight: 700, color: '#087a5b' }}>{copyMsg}</span>}
+              </div>
+              <div className="hx61-share-row">
+                <a href={waHref} target="_blank" rel="noopener noreferrer" className="hx61-share-btn" onClick={() => trackGtm('hx_share_click', 'whatsapp')}>
+                  WhatsApp
+                </a>
+                <a href={fbHref} target="_blank" rel="noopener noreferrer" className="hx61-share-btn" onClick={() => trackGtm('hx_share_click', 'facebook')}>
+                  Facebook
+                </a>
+                <a href={liHref} target="_blank" rel="noopener noreferrer" className="hx61-share-btn" onClick={() => trackGtm('hx_share_click', 'linkedin')}>
+                  LinkedIn
+                </a>
+                <a href={xHref} target="_blank" rel="noopener noreferrer" className="hx61-share-btn" onClick={() => trackGtm('hx_share_click', 'x')}>
+                  X / Twitter
+                </a>
+                <button type="button" className="hx61-share-btn" onClick={() => copyUtmLink('google_ads')}>
+                  <Copy size={13} /> Copier lien Google / SEO
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* COLONNE DROITE : COMPTEUR TRANSPARENT + FORMULAIRE D'ENGAGEMENT (100% RESPONSIVE) */}
+          <div style={{ background: '#f8fafc', border: '1px solid #dbe3ed', borderRadius: 16, padding: 16, display: 'flex', flexDirection: 'column', gap: 14, minWidth: 0 }}>
+            <div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 8 }}>
+                <span style={{ fontSize: 22, fontWeight: 900, color: '#087a5b' }}>{fmtXof(current.raisedXof)}</span>
+                <span style={{ fontSize: 12, fontWeight: 700, color: '#475569' }}>{pct} %</span>
+              </div>
+              <div style={{ fontSize: 12.5, color: '#475569', margin: '2px 0 8px' }}>
+                engagés sur un objectif pilote de <strong style={{ color: '#071b3a' }}>{fmtXof(current.goalXof)}</strong>
+              </div>
+              <div className="hx61-progress-track">
+                <div className="hx61-progress-fill" style={{ width: `${Math.max(pct, 2)}%` }} />
+              </div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 10, fontSize: 12.5, color: '#334155' }}>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                  <Users size={13} /> <strong>{current.backersCount}</strong> engagé (promoteur)
+                </span>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                  <TrendingUp size={13} /> Reste : <strong>{fmtXof(remaining)}</strong>
+                </span>
+              </div>
+            </div>
+
+            <form onSubmit={submitPledge} style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              <div style={{ fontWeight: 800, fontSize: 14.5, color: '#071b3a', display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                <HeartHandshake size={16} color="#087a5b" /> Soutenir, précommander ou demander la Data Room
+              </div>
+
+              <select className="hx61-input" value={pledgeType} onChange={(e) => setPledgeType(e.target.value)}>
+                <option value="don_contrepartie">Soutien / Don avec contrepartie (hors APE)</option>
+                <option value="precommande">Précommande d’équipement / Énergie Autonome</option>
+                <option value="sponsoring_b2b">Parrainage Vitrine & Sponsoring B2B</option>
+                <option value="manifestation_interet_sas">Manifestation d’intérêt Capital (Placement privé SAS)</option>
+                <option value="financement_bancaire">Offre / Étude Crédit bancaire ou Leasing</option>
+              </select>
+
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 8 }}>
+                {[50000, 250000, 1000000, 5000000].map((val) => (
+                  <button
+                    key={val}
+                    type="button"
+                    onClick={() => setAmount(String(val))}
+                    style={{
+                      padding: '9px 8px',
+                      borderRadius: 10,
+                      border: Number(amount) === val ? '1.5px solid #071b3a' : '1px solid #cbd5e1',
+                      background: Number(amount) === val ? '#071b3a' : '#ffffff',
+                      color: Number(amount) === val ? '#ffffff' : '#071b3a',
+                      fontWeight: 700,
+                      fontSize: 12.5,
+                      cursor: 'pointer',
+                    }}
+                  >
+                    {val.toLocaleString('fr-FR')} FCFA
+                  </button>
+                ))}
+              </div>
+
+              <input
+                type="number"
+                min={1000}
+                step={1000}
+                className="hx61-input"
+                value={amount}
+                onChange={(e) => setAmount(e.target.value)}
+                placeholder="Montant en FCFA"
+                required
+              />
+              <input
+                type="text"
+                className="hx61-input"
+                value={donorName}
+                onChange={(e) => setDonorName(e.target.value)}
+                placeholder="Votre nom complet ou organisation"
+                required
+              />
+              <input
+                type="email"
+                className="hx61-input"
+                value={donorEmail}
+                onChange={(e) => setDonorEmail(e.target.value)}
+                placeholder="Votre email (pour reçu et suivi)"
+                required
+              />
+              <input
+                type="tel"
+                className="hx61-input"
+                value={donorPhone}
+                onChange={(e) => setDonorPhone(e.target.value)}
+                placeholder="Téléphone / WhatsApp (ex. +228...)"
+              />
+              <textarea
+                rows={2}
+                className="hx61-input"
+                value={note}
+                onChange={(e) => setNote(e.target.value)}
+                placeholder="Message ou équipement souhaité (optionnel)"
+              />
+
+              <button type="submit" disabled={submitting} className="hx61-btn-primary">
+                {submitting ? 'Enregistrement…' : 'Enregistrer mon engagement'}
+              </button>
+
+              {feedback && (
+                <div style={{ background: '#ecfdf5', border: '1px solid #a7f3d0', color: '#065f46', borderRadius: 10, padding: 10, fontSize: 12.5, display: 'flex', gap: 8, alignItems: 'flex-start' }}>
+                  <CheckCircle2 size={16} style={{ flexShrink: 0, marginTop: 2 }} />
+                  <span>{feedback}</span>
+                </div>
+              )}
+
+              <div style={{ fontSize: 11.5, color: '#64748b', display: 'flex', gap: 6, alignItems: 'flex-start', lineHeight: 1.45 }}>
+                <ShieldAlert size={14} style={{ flexShrink: 0, marginTop: 2, color: '#b45309' }} />
+                <span>
+                  Avertissement UEMOA : les engagements enregistrés ici sont des promesses / manifestations d’intérêt sans encaissement automatique. Toute opération en capital ou prêt nécessite un contrat écrit après transformation en SAS.
+                </span>
+              </div>
+            </form>
+          </div>
+        </div>
       </div>
     </div>
   );

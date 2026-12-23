@@ -7,6 +7,7 @@ import './styles.css';
 import './hx-horizontal-rails.css';
 import './hx-v3-overhaul.css';
 import './hx-v4-design-system.css';
+import './hx-v61-ux.css';
 import Layout from './components/Layout';
 import HorizonXpertSplash from './components/HorizonXpertSplash';
 import Home from './pages/Home';
@@ -25,6 +26,7 @@ const EcosystemHubPage = lazy(() => import('./pages/EcosystemHubPage'));
 const AdminControlCenter = lazy(() => import('./pages/AdminControlCenter'));
 const LegalPage = lazy(() => import('./pages/LegalPage'));
 const PartnersPage = lazy(() => import('./pages/PartnersPage'));
+const FaqGuidePage = lazy(() => import('./pages/FaqGuidePage'));
 
 function RouteLoading() {
   const { locale } = useLanguage();
@@ -114,6 +116,8 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
             <Route path="partners" element={<Suspense fallback={<RouteLoading />}><PartnersPage /></Suspense>} />
             <Route path="news" element={<NewsPage />} />
             <Route path="contact" element={<Contact />} />
+            <Route path="faq" element={<Suspense fallback={<RouteLoading />}><FaqGuidePage initialTab="faq" /></Suspense>} />
+            <Route path="guide" element={<Suspense fallback={<RouteLoading />}><FaqGuidePage initialTab="guide" /></Suspense>} />
             <Route path="search" element={<SearchPage />} />
             <Route path="content/:slug" element={<ContentDetail />} />
             <Route path="requests" element={<RequestsPage />} />

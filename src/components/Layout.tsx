@@ -203,6 +203,10 @@ export default function Layout() {
             <Link to="/invest">{copy.nav.investors}</Link>
             <Link to="/news">{copy.nav.news}</Link>
             <Link to="/solutions">{copy.servicesLink}</Link>
+            <Link to="/faq">FAQ</Link>
+            <Link to="/guide">Guide pratique</Link>
+            <a href="https://equipmall-superapp.phattah6.workers.dev/" target="_blank" rel="noopener noreferrer">EQUIPMALL ↗</a>
+            <a href="https://nenyo-sovereign-os.phattah6.workers.dev/" target="_blank" rel="noopener noreferrer">NENYO ↗</a>
             <Link to="/account">{copy.accountFooterLink}</Link>
             <Link to="/admin">{copy.adminFooterLink}</Link>
             <Link to="/contact">

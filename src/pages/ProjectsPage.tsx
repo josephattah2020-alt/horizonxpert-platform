@@ -2,18 +2,17 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowUpRight,
+  BookOpen,
   Compass,
   ExternalLink,
-  Filter,
   Flame,
   FolderKanban,
+  HelpCircle,
   Layers3,
   MapPin,
-  ShieldCheck,
   Sparkles,
 } from 'lucide-react';
 import { useLanguage } from '../lib/Language';
-import { pick4 } from '../lib/v4I18n';
 import { ECOSYSTEM_URLS } from '../lib/ecosystems';
 import {
   V4_BASELINE_PROJECTS,
@@ -25,8 +24,17 @@ import {
   type V4ProjectStatus,
 } from '../lib/v4Portfolio';
 import LiveCrowdfundingModule from '../components/LiveCrowdfundingModule';
-import { ProjectLifecycleDiagram, PortfolioMaturityChart } from '../components/HxVisualShowcase';
+import { PortfolioMaturityChart } from '../components/HxVisualShowcase';
 import AiProjectPitchStudio, { type PitchSeed } from '../components/AiProjectPitchStudio';
+
+const LIFECYCLE_STEPS = [
+  { num: '01', title: 'Cadrage', desc: 'Fiche projet, statut réel et besoins documentés' },
+  { num: '02', title: 'Structuration', desc: 'Plan d’affaires, modèle financier et pitch deck' },
+  { num: '03', title: 'Qualification', desc: 'Vérifications, conformité juridique et NDA' },
+  { num: '04', title: 'Mobilisation', desc: 'Précommandes, sponsoring et échanges investisseurs' },
+  { num: '05', title: 'Exécution', desc: 'Sourcing, livraison équipements et jalons terrain' },
+  { num: '06', title: 'Redevabilité', desc: 'Suivi des décaissements, justificatifs et rapports' },
+];
 
 export default function ProjectsPage() {
   const { locale } = useLanguage();
@@ -35,85 +43,6 @@ export default function ProjectsPage() {
   const [selectedPillar, setSelectedPillar] = useState<string>('all');
   const [viewMode, setViewMode] = useState<'crowdfunding' | 'portfolio' | 'ai_studio'>('crowdfunding');
   const [aiSeed, setAiSeed] = useState<PitchSeed | undefined>(undefined);
-
-  const ui = pick4(locale, {
-    fr: {
-      eyebrow: 'PROJETS, CROWDFUNDING LIVE & STUDIO IA',
-      h1: 'Des projets présentés selon leur maturité réelle, ouverts au financement et structurés par l’IA.',
-      lead: 'Explorez nos campagnes de financement participatif en direct (fonds levés, restant à lever, contributeurs), parcourez le portefeuille par statut ou convertissez votre idée en Business Plan et PowerPoint investisseur.',
-      tabCrowd: 'Crowdfunding Live',
-      tabPortfolio: 'Portefeuille (9 statuts)',
-      tabAi: 'Studio IA · Business Plan & PowerPoint',
-      legendTitle: 'Légende des statuts de maturité',
-      legendText: 'Vert : activité opérationnelle ou en déploiement. Bleu nuit : projet en structuration ou à l’étude. Doré : projet ouvert aux partenaires techniques ou financiers.',
-      allPillars: 'Tous les pôles',
-      resetStatus: 'Réinitialiser le statut',
-      emptyTitle: 'Aucun projet publié à ce stade précis',
-      emptyText: 'Sélectionnez un autre statut ou affichez l’ensemble du portefeuille.',
-      viewAll: 'Voir tous les projets',
-      resourcesLabel: 'Ressources recherchées : ',
-      requestDossier: 'Demander le dossier',
-      openSite: 'Ouvrir le site',
-      pitchWithAi: 'Business Plan / PPT IA',
-    },
-    en: {
-      eyebrow: 'PROJECTS, LIVE CROWDFUNDING & AI STUDIO',
-      h1: 'Projects presented by real maturity, open to live funding and structured with AI.',
-      lead: 'Explore live crowdfunding campaigns (funds raised, remaining target, backers), browse the portfolio by stage, or turn your idea into a full Business Plan and Investor Pitch Deck.',
-      tabCrowd: 'Live Crowdfunding',
-      tabPortfolio: 'Portfolio (9 stages)',
-      tabAi: 'AI Studio · Business Plan & PowerPoint',
-      legendTitle: 'Maturity status legend',
-      legendText: 'Green: operational or deploying activity. Navy: project under structuring or study. Gold: open to technical or financial partners.',
-      allPillars: 'All pillars',
-      resetStatus: 'Reset status filter',
-      emptyTitle: 'No published project at this exact stage',
-      emptyText: 'Select another status or view the complete portfolio.',
-      viewAll: 'View all projects',
-      resourcesLabel: 'Resources sought: ',
-      requestDossier: 'Request dossier',
-      openSite: 'Open live site',
-      pitchWithAi: 'AI Business Plan / PPT',
-    },
-    es: {
-      eyebrow: 'PROYECTOS, CROWDFUNDING EN VIVO Y ESTUDIO IA',
-      h1: 'Proyectos presentados según su madurez real, abiertos a financiación y estructurados con IA.',
-      lead: 'Explore nuestras campañas de crowdfunding en vivo (fondos recaudados, pendiente, colaboradores), filtre la cartera por estado o convierta su idea en un Plan de Negocio y PowerPoint inversor.',
-      tabCrowd: 'Crowdfunding en vivo',
-      tabPortfolio: 'Cartera (9 estados)',
-      tabAi: 'Estudio IA · Plan de Negocio y PowerPoint',
-      legendTitle: 'Leyenda de estados de madurez',
-      legendText: 'Verde: actividad operativa o en despliegue. Azul noche: en estructuración o estudio. Dorado: abierto a socios técnicos o financieros.',
-      allPillars: 'Todos los polos',
-      resetStatus: 'Restablecer estado',
-      emptyTitle: 'Ningún proyecto publicado en esta etapa',
-      emptyText: 'Seleccione otro estado o muestre toda la cartera.',
-      viewAll: 'Ver todos los proyectos',
-      resourcesLabel: 'Recursos buscados: ',
-      requestDossier: 'Solicitar expediente',
-      openSite: 'Abrir sitio',
-      pitchWithAi: 'Plan de Negocio / PPT IA',
-    },
-    pt: {
-      eyebrow: 'PROJETOS, CROWDFUNDING AO VIVO E ESTÚDIO IA',
-      h1: 'Projetos apresentados segundo a sua maturidade real, abertos a financiamento e estruturados com IA.',
-      lead: 'Explore as campanhas de crowdfunding ao vivo (fundos angariados, falta angariar, apoiantes), filtre o portfólio ou transforme a sua ideia num Plano de Negócios e PowerPoint investidor.',
-      tabCrowd: 'Crowdfunding ao vivo',
-      tabPortfolio: 'Portfólio (9 estados)',
-      tabAi: 'Estúdio IA · Plano de Negócios e PowerPoint',
-      legendTitle: 'Legenda dos estados de maturidade',
-      legendText: 'Verde: atividade operacional ou em implementação. Azul-noite: em estruturação ou estudo. Dourado: aberto a parceiros técnicos ou financeiros.',
-      allPillars: 'Todos os polos',
-      resetStatus: 'Repor estado',
-      emptyTitle: 'Nenhum projeto publicado nesta etapa',
-      emptyText: 'Selecione outro estado ou veja todo o portfólio.',
-      viewAll: 'Ver todos os projetos',
-      resourcesLabel: 'Recursos procurados: ',
-      requestDossier: 'Solicitar dossiê',
-      openSite: 'Abrir site',
-      pitchWithAi: 'Plano de Negócios / PPT IA',
-    },
-  });
 
   useEffect(() => {
     let active = true;
@@ -127,230 +56,170 @@ export default function ProjectsPage() {
 
   const pillars = useMemo(() => {
     const map = new Map<string, string>();
-    projects.forEach((p) => {
-      map.set(p.pillarSlug, localizeProject(p, locale).pillar);
-    });
+    projects.forEach((p) => map.set(p.pillarSlug, localizeProject(p, locale).pillar));
     return Array.from(map.entries());
   }, [projects, locale]);
 
-  const filtered = useMemo(() => {
-    return projects.filter((p) => {
-      const okStatus = selectedStatus === 'all' || p.status === selectedStatus;
-      const okPillar = selectedPillar === 'all' || p.pillarSlug === selectedPillar;
-      return okStatus && okPillar;
-    });
-  }, [projects, selectedStatus, selectedPillar]);
+  const filtered = useMemo(
+    () =>
+      projects.filter((p) => {
+        const okStatus = selectedStatus === 'all' || p.status === selectedStatus;
+        const okPillar = selectedPillar === 'all' || p.pillarSlug === selectedPillar;
+        return okStatus && okPillar;
+      }),
+    [projects, selectedStatus, selectedPillar]
+  );
 
   function openInAiStudio(seed: PitchSeed) {
     setAiSeed(seed);
     setViewMode('ai_studio');
-    window.scrollTo({ top: 240, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   return (
-    <div className="hx-projects-page">
-      <section className="hx-v4-hero" style={{ padding: '52px 0 42px' }}>
-        <div className="container">
-          <div className="hx-v4-hero-eyebrow">
-            <span className="hx-gold-line" />
-            HORIZONXPERT · {ui.eyebrow}
-          </div>
-          <h1 style={{ maxWidth: 860 }}>{ui.h1}</h1>
-          <p className="hx-v4-hero-lead" style={{ marginBottom: 20 }}>
-            {ui.lead}
-          </p>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-            <a
-              href={ECOSYSTEM_URLS.equipmall}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="button button-champagne button-small"
+    <div style={{ paddingBottom: 40 }}>
+      {/* HERO COMPACT (FINI LE MUR VERTICAL) */}
+      <section style={{ background: 'linear-gradient(135deg, #071b3a 0%, #0f2c59 100%)', color: '#ffffff', padding: '28px 0 24px' }}>
+        <div className="container" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+          <span style={{ fontSize: 11.5, fontWeight: 800, color: '#fbbf24', letterSpacing: '0.08em' }}>
+            PROJETS, CROWDFUNDING LIVE & STUDIO IA
+          </span>
+          <h1 style={{ margin: 0, fontSize: 'clamp(1.45rem, 3.2vw, 2.2rem)', lineHeight: 1.2, maxWidth: 820 }}>
+            Projets ouverts au soutien, au partenariat et à la co-structuration.
+          </h1>
+          <div className="hx61-tabs-rail" style={{ paddingTop: 4 }}>
+            <button
+              type="button"
+              className={`hx61-tab-btn ${viewMode === 'crowdfunding' ? 'is-active' : ''}`}
+              onClick={() => setViewMode('crowdfunding')}
             >
-              EQUIPMALL (Cloudflare) <ExternalLink size={14} />
-            </a>
-            <a
-              href={ECOSYSTEM_URLS.nenyo}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="button button-small"
-              style={{ background: 'rgba(255,255,255,0.12)', borderColor: 'rgba(255,255,255,0.34)' }}
+              <Flame size={14} /> Crowdfunding Live (EQUIPMALL)
+            </button>
+            <button
+              type="button"
+              className={`hx61-tab-btn ${viewMode === 'portfolio' ? 'is-active' : ''}`}
+              onClick={() => setViewMode('portfolio')}
             >
-              NENYO (Cloudflare) <ExternalLink size={14} />
-            </a>
+              <FolderKanban size={14} /> Portefeuille ({projects.length})
+            </button>
+            <button
+              type="button"
+              className={`hx61-tab-btn ${viewMode === 'ai_studio' ? 'is-active' : ''}`}
+              onClick={() => setViewMode('ai_studio')}
+            >
+              <Sparkles size={14} /> Studio IA · Pitch & BP
+            </button>
+            <Link to="/faq" className="hx61-tab-btn" style={{ textDecoration: 'none' }}>
+              <HelpCircle size={14} /> FAQ
+            </Link>
+            <Link to="/guide" className="hx61-tab-btn" style={{ textDecoration: 'none' }}>
+              <BookOpen size={14} /> Guide pratique
+            </Link>
           </div>
         </div>
       </section>
 
-      <section className="section hx-v4-ivory" style={{ padding: '20px 0' }}>
-        <div className="container" style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-          <button
-            type="button"
-            className={`hx-v4-filter-btn ${viewMode === 'crowdfunding' ? 'is-active' : ''}`}
-            onClick={() => setViewMode('crowdfunding')}
-          >
-            <Flame size={14} style={{ marginRight: 6, verticalAlign: 'middle' }} />
-            {ui.tabCrowd}
-          </button>
-          <button
-            type="button"
-            className={`hx-v4-filter-btn ${viewMode === 'portfolio' ? 'is-active' : ''}`}
-            onClick={() => setViewMode('portfolio')}
-          >
-            <FolderKanban size={14} style={{ marginRight: 6, verticalAlign: 'middle' }} />
-            {ui.tabPortfolio}
-          </button>
-          <button
-            type="button"
-            className={`hx-v4-filter-btn ${viewMode === 'ai_studio' ? 'is-active' : ''}`}
-            onClick={() => setViewMode('ai_studio')}
-          >
-            <Sparkles size={14} style={{ marginRight: 6, verticalAlign: 'middle' }} />
-            {ui.tabAi}
-          </button>
-        </div>
-      </section>
-
-      <section className="section" style={{ padding: '24px 0 0' }}>
+      {/* CONTENU PRINCIPAL IMMÉDIATEMENT ACCESSIBLE */}
+      <section style={{ padding: '22px 0' }}>
         <div className="container">
-          <ProjectLifecycleDiagram />
-          <PortfolioMaturityChart projects={projects} />
-        </div>
-      </section>
+          {viewMode === 'crowdfunding' && <LiveCrowdfundingModule />}
 
-      {viewMode === 'crowdfunding' && (
-        <section className="section">
-          <div className="container">
-            <LiveCrowdfundingModule
-              onSelectForAi={(c) => openInAiStudio({ title: c.title, budgetXof: c.budgetXof, summary: c.summary })}
-            />
-          </div>
-        </section>
-      )}
+          {viewMode === 'ai_studio' && <AiProjectPitchStudio seed={aiSeed} />}
 
-      {viewMode === 'ai_studio' && (
-        <section className="section">
-          <div className="container">
-            <AiProjectPitchStudio key={aiSeed?.title || 'default'} seed={aiSeed} />
-          </div>
-        </section>
-      )}
-
-      {viewMode === 'portfolio' && (
-        <>
-          <section className="section hx-v4-ivory" style={{ padding: '24px 0' }}>
-            <div className="container">
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8, fontSize: 12, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#071B3A' }}>
-                <Compass size={15} color="#087A5B" />
-                {ui.legendTitle}
+          {viewMode === 'portfolio' && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+              <div className="hx61-tabs-rail">
+                <button
+                  type="button"
+                  className={`hx61-tab-btn ${selectedPillar === 'all' ? 'is-active' : ''}`}
+                  onClick={() => setSelectedPillar('all')}
+                >
+                  Tous les pôles
+                </button>
+                {pillars.map(([slug, label]) => (
+                  <button
+                    key={slug}
+                    type="button"
+                    className={`hx61-tab-btn ${selectedPillar === slug ? 'is-active' : ''}`}
+                    onClick={() => setSelectedPillar(slug)}
+                  >
+                    {label}
+                  </button>
+                ))}
               </div>
-              <p style={{ margin: '0 0 12px', fontSize: 13.5, color: '#34445A', lineHeight: 1.55, maxWidth: 860 }}>
-                <ShieldCheck size={14} style={{ verticalAlign: 'middle', marginRight: 6, color: '#087A5B' }} />
-                {ui.legendText}
-              </p>
-              <div style={{ display: 'flex', flexWrap: 'nowrap', overflowX: 'auto', gap: 8, paddingBottom: 6, WebkitOverflowScrolling: 'touch' }}>
+
+              <div className="hx61-tabs-rail">
+                <button
+                  type="button"
+                  className={`hx61-tab-btn ${selectedStatus === 'all' ? 'is-active' : ''}`}
+                  onClick={() => setSelectedStatus('all')}
+                >
+                  Tous les statuts
+                </button>
                 {V4_PROJECT_STATUSES.map((st) => (
                   <button
                     key={st.code}
                     type="button"
-                    onClick={() => setSelectedStatus(selectedStatus === st.code ? 'all' : st.code)}
-                    className={`hx-v4-badge hx-v4-badge--${st.code}`}
-                    style={{
-                      cursor: 'pointer',
-                      outline: selectedStatus === st.code ? '2px solid #071B3A' : 'none',
-                    }}
+                    className={`hx61-tab-btn ${selectedStatus === st.code ? 'is-active' : ''}`}
+                    onClick={() => setSelectedStatus(st.code)}
                   >
-                    <span>{st.order}.</span> {getStatusLabel(st.code, locale)}
+                    {getStatusLabel(st.code, locale)}
                   </button>
                 ))}
               </div>
-            </div>
-          </section>
-
-          <section className="section">
-            <div className="container">
-              <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 14, marginBottom: 22 }}>
-                <div className="hx-v4-filters" style={{ marginBottom: 0 }}>
-                  <button
-                    type="button"
-                    className={`hx-v4-filter-btn ${selectedPillar === 'all' ? 'is-active' : ''}`}
-                    onClick={() => setSelectedPillar('all')}
-                  >
-                    <Filter size={13} style={{ marginRight: 6, verticalAlign: 'middle' }} />
-                    {ui.allPillars} ({projects.length})
-                  </button>
-                  {pillars.map(([slug, label]) => (
-                    <button
-                      key={slug}
-                      type="button"
-                      className={`hx-v4-filter-btn ${selectedPillar === slug ? 'is-active' : ''}`}
-                      onClick={() => setSelectedPillar(slug)}
-                    >
-                      {label}
-                    </button>
-                  ))}
-                </div>
-                {selectedStatus !== 'all' && (
-                  <button type="button" className="hx-v4-filter-btn" onClick={() => setSelectedStatus('all')}>
-                    {ui.resetStatus}
-                  </button>
-                )}
-              </div>
 
               {filtered.length === 0 ? (
-                <div className="hx-v4-card" style={{ textAlign: 'center', padding: 40 }}>
-                  <Layers3 size={28} style={{ margin: '0 auto', color: '#34445A' }} />
-                  <h3>{ui.emptyTitle}</h3>
-                  <p>{ui.emptyText}</p>
-                  <div>
-                    <button
-                      type="button"
-                      className="button"
-                      onClick={() => {
-                        setSelectedStatus('all');
-                        setSelectedPillar('all');
-                      }}
-                    >
-                      {ui.viewAll}
-                    </button>
-                  </div>
+                <div className="hx-v4-card" style={{ textAlign: 'center', padding: 32 }}>
+                  <Layers3 size={26} style={{ margin: '0 auto 8px', color: '#34445a' }} />
+                  <h3>Aucun projet à ce filtre précis</h3>
+                  <button
+                    type="button"
+                    className="hx61-btn-emerald"
+                    onClick={() => {
+                      setSelectedStatus('all');
+                      setSelectedPillar('all');
+                    }}
+                  >
+                    Afficher tous les projets
+                  </button>
                 </div>
               ) : (
-                <div className="hx-v4-grid">
+                <div className="hx61-rail">
                   {filtered.map((project) => {
                     const loc = localizeProject(project, locale);
                     return (
-                      <article className="hx-v4-card" key={project.slug}>
+                      <article className="hx61-rail-card hx-v4-card" key={project.slug} style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                         <div className="hx-v4-card-meta">
                           <span className={`hx-v4-badge hx-v4-badge--${project.status}`}>
                             {getStatusLabel(project.status, locale)}
                           </span>
-                          <span style={{ fontSize: 12, color: '#34445A', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                          <span style={{ fontSize: 12, color: '#34445a', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
                             <MapPin size={12} /> {project.geography}
                           </span>
                         </div>
-                        <small style={{ fontSize: 11.5, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#C8943E' }}>
+                        <small style={{ fontSize: 11.5, fontWeight: 700, textTransform: 'uppercase', color: '#c8943e' }}>
                           {loc.pillar}
                         </small>
-                        <h3>{loc.title}</h3>
-                        <p>{loc.summary}</p>
-                        <div style={{ background: '#F7F5EF', border: '1px solid #E4E8ED', borderRadius: 10, padding: '10px 12px', fontSize: 12.5, color: '#34445A' }}>
-                          <strong style={{ color: '#071B3A' }}>{ui.resourcesLabel}</strong>
+                        <h3 style={{ margin: 0 }}>{loc.title}</h3>
+                        <p style={{ margin: 0, fontSize: 13.5 }}>{loc.summary}</p>
+                        <div style={{ background: '#f7f5ef', border: '1px solid #e4e8ed', borderRadius: 10, padding: '8px 10px', fontSize: 12.5 }}>
+                          <strong>Besoins : </strong>
                           {loc.need}
                         </div>
-                        <div className="hx-v4-card-footer" style={{ flexWrap: 'wrap', gap: 10 }}>
-                          <Link to={`/invest?project=${encodeURIComponent(project.slug)}`}>
-                            {ui.requestDossier} <ArrowUpRight size={14} />
+                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 'auto', paddingTop: 6 }}>
+                          <Link to={`/invest?project=${encodeURIComponent(project.slug)}`} style={{ fontWeight: 700, fontSize: 13 }}>
+                            Demander le dossier <ArrowUpRight size={13} />
                           </Link>
                           <button
                             type="button"
                             onClick={() => openInAiStudio({ title: loc.title, sector: loc.pillar, summary: loc.summary })}
-                            style={{ background: 'transparent', border: 0, color: '#071B3A', fontWeight: 700, fontSize: 13, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 4 }}
+                            style={{ background: 'transparent', border: 0, color: '#071b3a', fontWeight: 700, fontSize: 13, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 4 }}
                           >
-                            <Sparkles size={13} color="#C8943E" /> {ui.pitchWithAi}
+                            <Sparkles size={13} color="#c8943e" /> Pitch IA
                           </button>
                           {project.externalUrl && (
-                            <a href={project.externalUrl} target="_blank" rel="noopener noreferrer" style={{ color: '#087A5B' }}>
-                              {ui.openSite} <ArrowUpRight size={14} />
+                            <a href={project.externalUrl} target="_blank" rel="noopener noreferrer" style={{ color: '#087a5b', fontWeight: 700, fontSize: 13 }}>
+                              Ouvrir <ExternalLink size={12} />
                             </a>
                           )}
                         </div>
@@ -359,10 +228,52 @@ export default function ProjectsPage() {
                   })}
                 </div>
               )}
+
+              <PortfolioMaturityChart projects={projects} />
             </div>
-          </section>
-        </>
-      )}
+          )}
+        </div>
+      </section>
+
+      {/* MÉTHODOLOGIE EN RAIL HORIZONTAL GLISSABLE (AU LIEU D'UN MUR VERTICAL) */}
+      <section style={{ padding: '12px 0 18px' }}>
+        <div className="container">
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginBottom: 10 }}>
+            <span style={{ fontSize: 11.5, fontWeight: 800, color: '#087a5b', display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+              <Compass size={14} /> PARCOURS DE MATURATION EN 6 ÉTAPES (GLISSER ↔)
+            </span>
+            <div style={{ display: 'flex', gap: 10 }}>
+              <a href={ECOSYSTEM_URLS.equipmall} target="_blank" rel="noopener noreferrer" style={{ fontSize: 12.5, fontWeight: 700, color: '#071b3a' }}>
+                EQUIPMALL Live <ExternalLink size={12} />
+              </a>
+              <a href={ECOSYSTEM_URLS.nenyo} target="_blank" rel="noopener noreferrer" style={{ fontSize: 12.5, fontWeight: 700, color: '#087a5b' }}>
+                NENYO Live <ExternalLink size={12} />
+              </a>
+            </div>
+          </div>
+
+          <div className="hx61-rail">
+            {LIFECYCLE_STEPS.map((step) => (
+              <div
+                key={step.num}
+                className="hx61-rail-card"
+                style={{
+                  flex: '0 0 min(240px, 72vw)',
+                  background: '#ffffff',
+                  border: '1px solid #e2e8f0',
+                  borderTop: '3px solid #087a5b',
+                  borderRadius: 14,
+                  padding: 14,
+                }}
+              >
+                <span style={{ fontSize: 11, fontWeight: 800, color: '#087a5b' }}>ÉTAPE {step.num}</span>
+                <h4 style={{ margin: '4px 0 6px', fontSize: 15, color: '#071b3a' }}>{step.title}</h4>
+                <p style={{ margin: 0, fontSize: 12.8, color: '#475569', lineHeight: 1.5 }}>{step.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
