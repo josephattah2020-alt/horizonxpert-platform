@@ -180,12 +180,12 @@ export const PILLARS_V63: PillarDetailV63[] = [
       { step: '04', title: 'Handover & Lifecycle', detail: 'Inspection on delivery, coordinated commissioning and after-sales follow-up.' },
     ],
     proofsFr: [
-      '20 familles d’équipements référencées dans l’architecture EQUIPMALL (marque déposée OAPI couvrant 17 pays).',
+      '20 familles d’équipements référencées dans l’architecture EQUIPMALL (Lomé, Togo et corridors CEDEAO).',
       'Expérience documentée sur des demandes B2B et institutionnelles (base-vie minière, hôpitaux, ONG, ateliers, restauration).',
       'Distinction claire entre articles en stock propre, références sourcées à la commande et prestations partenaires.',
     ],
     proofsEn: [
-      '20 equipment categories structured under the EQUIPMALL architecture (OAPI trademark covering 17 member states).',
+      '20 equipment categories structured under the EQUIPMALL architecture (Lomé, Togo and ECOWAS corridors).',
       'Documented experience across B2B and institutional requests (mining camps, hospitals, NGOs, workshops, hospitality).',
       'Strict distinction between owned stock, sourced-to-order items and partner services.',
     ],

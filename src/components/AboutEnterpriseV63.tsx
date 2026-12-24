@@ -100,8 +100,8 @@ export default function AboutEnterpriseV63() {
         },
         {
           year: '2025',
-          title: 'Création officielle d’HORIZONXPERT (Togo) & Dépôt OAPI',
-          text: 'Immatriculation officielle d’HORIZONXPERT à Lomé (RCCM TG-LFW-01-2025-A10-00914 · NIF 1002020014) en tant qu’entreprise de commerce et de services multisectoriels, accompagnée du dépôt de la marque EQUIPMALL auprès de l’OAPI pour une couverture de 17 États membres.',
+          title: 'Création officielle d’HORIZONXPERT (Togo)',
+          text: 'Immatriculation officielle d’HORIZONXPERT à Lomé (RCCM TG-LFW-01-2025-A10-00914 · NIF 1002020014) en tant qu’entreprise de commerce et de services multisectoriels, structurant ses pôles de commerce et services ainsi que l’écosystème EQUIPMALL.',
         },
         {
           year: '2026',
@@ -127,8 +127,8 @@ export default function AboutEnterpriseV63() {
         },
         {
           year: '2025',
-          title: 'Official Launch of HORIZONXPERT (Togo) & OAPI Trademark',
-          text: 'Registration of HORIZONXPERT in Lomé (RCCM TG-LFW-01-2025-A10-00914 · NIF 1002020014) as a multisector commerce and services enterprise, alongside OAPI registration of the EQUIPMALL brand across 17 countries.',
+          title: 'Official Launch of HORIZONXPERT (Togo)',
+          text: 'Registration of HORIZONXPERT in Lomé (RCCM TG-LFW-01-2025-A10-00914 · NIF 1002020014) as a multisector commerce and services enterprise, structuring its trade and services pillars alongside the EQUIPMALL ecosystem.',
         },
         {
           year: '2026',
@@ -173,7 +173,7 @@ export default function AboutEnterpriseV63() {
         },
         {
           title: 'Structuration & gouvernance de projets',
-          desc: 'Rédaction de plans d’affaires auditables, séparation rigoureuse des entités, protection OAPI et exigence de traçabilité SYSCOHADA.',
+          desc: 'Rédaction de plans d’affaires auditables, séparation rigoureuse des entités, discipline contractuelle et exigence de traçabilité SYSCOHADA.',
         },
       ]
     : [
@@ -191,7 +191,7 @@ export default function AboutEnterpriseV63() {
         },
         {
           title: 'Project Structuring & Governance',
-          desc: 'Bank-grade business planning, entity isolation, OAPI IP protection and SYSCOHADA traceability.',
+          desc: 'Bank-grade business planning, entity isolation, contractual rigor and SYSCOHADA traceability.',
         },
       ];
 
@@ -319,8 +319,8 @@ export default function AboutEnterpriseV63() {
                 </p>
                 <p className="hx63-founder-sub">
                   {fr
-                    ? 'Promoteur de Sefa Global Services (Mali, 2019), initiateur des écosystèmes EQUIPMALL (OAPI) et NENYO.'
-                    : 'Promoter of Sefa Global Services (Mali, 2019), founder of EQUIPMALL (OAPI) and NENYO ecosystems.'}
+                    ? 'Promoteur de Sefa Global Services (Mali, 2019), initiateur des écosystèmes EQUIPMALL et NENYO.'
+                    : 'Promoter of Sefa Global Services (Mali, 2019), founder of EQUIPMALL and NENYO ecosystems.'}
                 </p>
                 <blockquote className="hx63-founder-quote">
                   {fr
@@ -340,6 +340,18 @@ export default function AboutEnterpriseV63() {
                   {fr
                     ? 'Entrepreneur togolais actif dans le commerce, le sourcing et l’intermédiation d’équipements depuis 2018 entre Lomé et Bamako, ATTAH Sefa Kossi Joseph combine une formation en économie internationale, des parcours d’incubation reconnus (CUBE, FAIEJ, TEF-PNUD, GAIN–AFREXIMBANK) et une pratique concrète des corridors d’approvisionnement Chine–Turquie–Émirats–CEDEAO. Sa démarche repose sur la rigueur documentaire, la résilience face aux défis opérationnels et la construction d’entreprises durables au service des économies africaines.'
                     : 'Active in equipment trading and sourcing since 2018 across Lomé and Bamako, ATTAH Sefa Kossi Joseph combines academic training in international economics, recognized entrepreneurship programs (CUBE, FAIEJ, TEF-UNDP, GAIN–AFREXIMBANK) and hands-on mastery of Asia–Middle East–ECOWAS supply corridors.'}
+                </p>
+              </article>
+
+              <article className="hx63-panel hx63-panel--tinted" id="hx63-resilience-story">
+                <span className="hx63-kicker">
+                  <Award size={15} />
+                  {fr ? 'UN PARCOURS DE RÉSILIENCE EN AFRIQUE (DEPUIS 1998)' : 'A JOURNEY OF RESILIENCE IN AFRICA (SINCE 1998)'}
+                </span>
+                <p className="hx63-prose">
+                  {fr
+                    ? 'Atteint d’une déficience auditive bilatérale depuis 1998, ATTAH Sefa Kossi Joseph s’est forgé une voie dans l’entrepreneuriat africain malgré des réalités exigeantes : un monde des affaires dominé par l’oralité, les barrières de communication, l’isolement et le poids des mentalités face au handicap. De cette épreuve est née la signature opérationnelle d’HORIZONXPERT : remplacer l’informel par la rigueur écrite, la traçabilité documentaire, la transparence tarifaire et des plateformes numériques inclusives capables de servir durablement clients et partenaires.'
+                    : 'Living with bilateral hearing loss since 1998, ATTAH Sefa Kossi Joseph forged his path in African entrepreneurship despite formidable realities—an oral business culture, communication barriers, isolation and social misconceptions surrounding disability. From that challenge came HORIZONXPERT’s core operating discipline: replacing informality with written clarity, traceable documentation, transparent pricing and inclusive digital platforms built to serve clients and partners reliably.'}
                 </p>
               </article>
 

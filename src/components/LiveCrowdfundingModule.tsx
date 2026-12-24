@@ -141,11 +141,11 @@ const EQUIPMALL_V315_CAMPAIGN: PublicCampaign = {
       title: 'EQUIPMALL : Le mall hybride de l’équipement en Afrique',
       bullets: [
         'Porté par HORIZONXPERT (Lomé, RCCM TG-LFW-01-2025-A10-00914) et adossé à SEFA GLOBAL SERVICES (Bamako, 2019)',
-        'Marque EQUIPMALL déposée OAPI couvrant 17 pays africains',
+        'Architecture EQUIPMALL pensée pour le Togo et les corridors CEDEAO / ZLECAf',
         'Showroom pilote R+1 à Avédji Wessomé (128 m² utiles, parcelle 300 m², ossature R+2) + plateforme P0 pensée pour 54 pays',
       ],
       narration:
-        'EQUIPMALL est le mall hybride de l’équipement en Afrique, porté par HORIZONXPERT à Lomé avec une marque déposée OAPI dans 17 pays, associant un showroom pilote R+1 de 128 mètres carrés utiles et une plateforme numérique pensée pour 54 pays.',
+        'EQUIPMALL est le mall hybride de l’équipement en Afrique, porté par HORIZONXPERT à Lomé, associant un showroom pilote R+1 de 128 mètres carrés utiles et une plateforme numérique pensée pour 54 pays.',
     },
     {
       num: 2,
