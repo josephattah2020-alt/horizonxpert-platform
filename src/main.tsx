@@ -28,6 +28,8 @@ const AdminControlCenter = lazy(() => import('./pages/AdminControlCenter'));
 const LegalPage = lazy(() => import('./pages/LegalPage'));
 const PartnersPage = lazy(() => import('./pages/PartnersPage'));
 const FaqGuidePage = lazy(() => import('./pages/FaqGuidePage'));
+const FounderStoryPage = lazy(() => import('./pages/FounderStoryPage'));
+const PressKitPage = lazy(() => import('./pages/PressKitPage'));
 
 function RouteLoading() {
   const { locale } = useLanguage();
@@ -65,6 +67,8 @@ function Metadata() {
     upsertMeta('meta[property="og:title"]', 'property', 'og:title', seo.title);
     upsertMeta('meta[property="og:description"]', 'property', 'og:description', seo.description);
     upsertMeta('meta[property="og:locale"]', 'property', 'og:locale', seo.ogLocale);
+    upsertMeta('meta[property="og:image"]', 'property', 'og:image', seo.ogImage);
+    upsertMeta('meta[name="twitter:image"]', 'name', 'twitter:image', seo.ogImage);
 
     upsertMeta('meta[name="twitter:title"]', 'name', 'twitter:title', seo.title);
     upsertMeta('meta[name="twitter:description"]', 'name', 'twitter:description', seo.description);
@@ -105,6 +109,9 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
           >
             <Route index element={<Home />} />
             <Route path="about" element={<ContentPage kind="about" />} />
+            <Route path="founder" element={<Suspense fallback={<RouteLoading />}><FounderStoryPage /></Suspense>} />
+            <Route path="our-story" element={<Suspense fallback={<RouteLoading />}><FounderStoryPage /></Suspense>} />
+            <Route path="press" element={<Suspense fallback={<RouteLoading />}><PressKitPage /></Suspense>} />
             <Route path="divisions" element={<DivisionsPage />} />
             <Route path="projects" element={<ProjectsPage />} />
             <Route path="ecosystems" element={<EcosystemHubPage />} />

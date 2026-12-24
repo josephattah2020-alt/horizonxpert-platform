@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && node scripts/prerender-seo-routes.mjs",
     "preview": "vite preview",
     "audit:v4": "node scripts/audit-v4-quality.mjs",
     "test:integrations": "npm run audit:v4 && npm run test:static",

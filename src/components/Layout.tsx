@@ -195,6 +195,8 @@ export default function Layout() {
           </div>
           <div className="footer-links">
             <Link to="/about">{copy.nav.company}</Link>
+            <Link to="/founder">{locale === 'fr' ? 'Le Fondateur' : 'Founder Story'}</Link>
+            <Link to="/press">{locale === 'fr' ? 'Kit Média' : 'Press Kit'}</Link>
             <Link to="/divisions">{copy.nav.activities}</Link>
             <Link to="/projects">{copy.nav.projects}</Link>
             <Link to="/crowdfunding">{legalLabels.crowdfunding}</Link>

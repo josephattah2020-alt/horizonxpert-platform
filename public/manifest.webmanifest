@@ -1,7 +1,7 @@
 {
   "name": "HorizonXpert — Solutions Multisectorielles",
   "short_name": "HorizonXpert",
-  "description": "Portail groupe multisectoriel : commerce, équipements pro EQUIPMALL, agro-industrie, conseil, crowdfunding et régie média.",
+  "description": "Portail entreprise multisectorielle : commerce, équipements pro EQUIPMALL, agro-industrie, conseil, crowdfunding et régie média.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#071b5a",

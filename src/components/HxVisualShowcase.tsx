@@ -29,7 +29,7 @@ export function EcosystemArchitectureDiagram() {
   const t = pick4(locale, {
     fr: {
       eyebrow: 'ARCHITECTURE INSTITUTIONNELLE & PLATEFORMES',
-      title: 'Un groupe multisectoriel structuré autour de plateformes vivantes et de hubs opérationnels.',
+      title: 'Une entreprise multisectorielle structurée autour de plateformes vivantes et de hubs opérationnels.',
       subtitle: 'Chaque entité combine ancrage terrain en Afrique de l’Ouest, gouvernance rigoureuse et outils numériques dédiés.',
       entities: [
         {

@@ -1,141 +1,229 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://horizonxpert-portal.phattah6.workers.dev/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://horizonxpert-portal.phattah6.workers.dev/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://horizonxpert-portal.phattah6.workers.dev/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://horizonxpert-portal.phattah6.workers.dev/"/>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://horizonxpert-portal.phattah6.workers.dev/about</loc>
-    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://horizonxpert-portal.phattah6.workers.dev/about"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://horizonxpert-portal.phattah6.workers.dev/about?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://horizonxpert-portal.phattah6.workers.dev/about"/>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://horizonxpert-portal.phattah6.workers.dev/founder</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://horizonxpert-portal.phattah6.workers.dev/founder"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://horizonxpert-portal.phattah6.workers.dev/founder?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://horizonxpert-portal.phattah6.workers.dev/founder"/>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://horizonxpert-portal.phattah6.workers.dev/press</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://horizonxpert-portal.phattah6.workers.dev/press"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://horizonxpert-portal.phattah6.workers.dev/press?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://horizonxpert-portal.phattah6.workers.dev/press"/>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://horizonxpert-portal.phattah6.workers.dev/divisions</loc>
-    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://horizonxpert-portal.phattah6.workers.dev/divisions"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://horizonxpert-portal.phattah6.workers.dev/divisions?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://horizonxpert-portal.phattah6.workers.dev/divisions"/>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://horizonxpert-portal.phattah6.workers.dev/projects</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-  </url>
-  <url>
-    <loc>https://horizonxpert-portal.phattah6.workers.dev/crowdfunding</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.95</priority>
-  </url>
-  <url>
-    <loc>https://horizonxpert-portal.phattah6.workers.dev/ecosystems</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://horizonxpert-portal.phattah6.workers.dev/equipmall</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://horizonxpert-portal.phattah6.workers.dev/solutions</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://horizonxpert-portal.phattah6.workers.dev/partners</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://horizonxpert-portal.phattah6.workers.dev/invest</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://horizonxpert-portal.phattah6.workers.dev/news</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://horizonxpert-portal.phattah6.workers.dev/contact</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://horizonxpert-portal.phattah6.workers.dev/mentions-legales</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.4</priority>
-  </url>
-  <url>
-    <loc>https://horizonxpert-portal.phattah6.workers.dev/confidentialite</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.4</priority>
-  </url>
-  <url>
-    <loc>https://horizonxpert-portal.phattah6.workers.dev/cgu</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.4</priority>
-  </url>
-  <url>
-    <loc>https://horizonxpert-portal.phattah6.workers.dev/faq</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://horizonxpert-portal.phattah6.workers.dev/guide</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://horizonxpert-portal.phattah6.workers.dev/divisions/global-trade</loc>
-    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://horizonxpert-portal.phattah6.workers.dev/divisions/global-trade"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://horizonxpert-portal.phattah6.workers.dev/divisions/global-trade?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://horizonxpert-portal.phattah6.workers.dev/divisions/global-trade"/>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://horizonxpert-portal.phattah6.workers.dev/divisions/equipment</loc>
-    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://horizonxpert-portal.phattah6.workers.dev/divisions/equipment"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://horizonxpert-portal.phattah6.workers.dev/divisions/equipment?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://horizonxpert-portal.phattah6.workers.dev/divisions/equipment"/>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://horizonxpert-portal.phattah6.workers.dev/divisions/agriculture</loc>
-    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://horizonxpert-portal.phattah6.workers.dev/divisions/agriculture"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://horizonxpert-portal.phattah6.workers.dev/divisions/agriculture?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://horizonxpert-portal.phattah6.workers.dev/divisions/agriculture"/>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://horizonxpert-portal.phattah6.workers.dev/divisions/digital</loc>
-    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://horizonxpert-portal.phattah6.workers.dev/divisions/digital"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://horizonxpert-portal.phattah6.workers.dev/divisions/digital?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://horizonxpert-portal.phattah6.workers.dev/divisions/digital"/>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://horizonxpert-portal.phattah6.workers.dev/divisions/services</loc>
-    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://horizonxpert-portal.phattah6.workers.dev/divisions/services"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://horizonxpert-portal.phattah6.workers.dev/divisions/services?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://horizonxpert-portal.phattah6.workers.dev/divisions/services"/>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://horizonxpert-portal.phattah6.workers.dev/divisions/logistics</loc>
-    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://horizonxpert-portal.phattah6.workers.dev/divisions/logistics"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://horizonxpert-portal.phattah6.workers.dev/divisions/logistics?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://horizonxpert-portal.phattah6.workers.dev/divisions/logistics"/>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://horizonxpert-portal.phattah6.workers.dev/projects</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://horizonxpert-portal.phattah6.workers.dev/projects"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://horizonxpert-portal.phattah6.workers.dev/projects?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://horizonxpert-portal.phattah6.workers.dev/projects"/>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://horizonxpert-portal.phattah6.workers.dev/crowdfunding</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://horizonxpert-portal.phattah6.workers.dev/crowdfunding"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://horizonxpert-portal.phattah6.workers.dev/crowdfunding?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://horizonxpert-portal.phattah6.workers.dev/crowdfunding"/>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://horizonxpert-portal.phattah6.workers.dev/ecosystems</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://horizonxpert-portal.phattah6.workers.dev/ecosystems"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://horizonxpert-portal.phattah6.workers.dev/ecosystems?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://horizonxpert-portal.phattah6.workers.dev/ecosystems"/>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://horizonxpert-portal.phattah6.workers.dev/equipmall</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://horizonxpert-portal.phattah6.workers.dev/equipmall"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://horizonxpert-portal.phattah6.workers.dev/equipmall?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://horizonxpert-portal.phattah6.workers.dev/equipmall"/>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://horizonxpert-portal.phattah6.workers.dev/solutions</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://horizonxpert-portal.phattah6.workers.dev/solutions"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://horizonxpert-portal.phattah6.workers.dev/solutions?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://horizonxpert-portal.phattah6.workers.dev/solutions"/>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://horizonxpert-portal.phattah6.workers.dev/partners</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://horizonxpert-portal.phattah6.workers.dev/partners"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://horizonxpert-portal.phattah6.workers.dev/partners?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://horizonxpert-portal.phattah6.workers.dev/partners"/>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://horizonxpert-portal.phattah6.workers.dev/invest</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://horizonxpert-portal.phattah6.workers.dev/invest"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://horizonxpert-portal.phattah6.workers.dev/invest?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://horizonxpert-portal.phattah6.workers.dev/invest"/>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://horizonxpert-portal.phattah6.workers.dev/news</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://horizonxpert-portal.phattah6.workers.dev/news"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://horizonxpert-portal.phattah6.workers.dev/news?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://horizonxpert-portal.phattah6.workers.dev/news"/>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://horizonxpert-portal.phattah6.workers.dev/faq</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://horizonxpert-portal.phattah6.workers.dev/faq"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://horizonxpert-portal.phattah6.workers.dev/faq?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://horizonxpert-portal.phattah6.workers.dev/faq"/>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://horizonxpert-portal.phattah6.workers.dev/guide</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://horizonxpert-portal.phattah6.workers.dev/guide"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://horizonxpert-portal.phattah6.workers.dev/guide?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://horizonxpert-portal.phattah6.workers.dev/guide"/>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://horizonxpert-portal.phattah6.workers.dev/contact</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://horizonxpert-portal.phattah6.workers.dev/contact"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://horizonxpert-portal.phattah6.workers.dev/contact?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://horizonxpert-portal.phattah6.workers.dev/contact"/>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://horizonxpert-portal.phattah6.workers.dev/mentions-legales</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://horizonxpert-portal.phattah6.workers.dev/mentions-legales"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://horizonxpert-portal.phattah6.workers.dev/mentions-legales?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://horizonxpert-portal.phattah6.workers.dev/mentions-legales"/>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://horizonxpert-portal.phattah6.workers.dev/confidentialite</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://horizonxpert-portal.phattah6.workers.dev/confidentialite"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://horizonxpert-portal.phattah6.workers.dev/confidentialite?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://horizonxpert-portal.phattah6.workers.dev/confidentialite"/>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://horizonxpert-portal.phattah6.workers.dev/cgu</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://horizonxpert-portal.phattah6.workers.dev/cgu"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://horizonxpert-portal.phattah6.workers.dev/cgu?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://horizonxpert-portal.phattah6.workers.dev/cgu"/>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
   </url>
 </urlset>

@@ -1,12 +1,22 @@
 export const SITE_ORIGIN = 'https://horizonxpert-portal.phattah6.workers.dev';
 export const SITE_NAME = 'HORIZONXPERT';
-export const OG_VERSION = '5.2.0';
+export const OG_VERSION = '6.5.0';
 
 export const OG_IMAGES = {
+  default: `${SITE_ORIGIN}/og/og-facebook-linkedin-1200x630.jpg?v=${OG_VERSION}`,
   facebookLinkedin: `${SITE_ORIGIN}/og/og-facebook-linkedin-1200x630.jpg?v=${OG_VERSION}`,
   twitterX: `${SITE_ORIGIN}/og/og-twitter-x-1200x600.jpg?v=${OG_VERSION}`,
   whatsappSquare: `${SITE_ORIGIN}/og/og-whatsapp-square-800x800.jpg?v=${OG_VERSION}`,
   pinterestVertical: `${SITE_ORIGIN}/og/og-pinterest-vertical-1000x1500.jpg?v=${OG_VERSION}`,
+  founder: `${SITE_ORIGIN}/og/og-founder-1200x630.jpg?v=${OG_VERSION}`,
+  about: `${SITE_ORIGIN}/og/og-about-1200x630.jpg?v=${OG_VERSION}`,
+  ecosystems: `${SITE_ORIGIN}/og/og-ecosystems-1200x630.jpg?v=${OG_VERSION}`,
+  pole01: `${SITE_ORIGIN}/og/og-pole-01-commerce-1200x630.jpg?v=${OG_VERSION}`,
+  pole02: `${SITE_ORIGIN}/og/og-pole-02-equipements-1200x630.jpg?v=${OG_VERSION}`,
+  pole03: `${SITE_ORIGIN}/og/og-pole-03-agro-1200x630.jpg?v=${OG_VERSION}`,
+  pole04: `${SITE_ORIGIN}/og/og-pole-04-conseil-1200x630.jpg?v=${OG_VERSION}`,
+  pole05: `${SITE_ORIGIN}/og/og-pole-05-territorial-1200x630.jpg?v=${OG_VERSION}`,
+  pole06: `${SITE_ORIGIN}/og/og-pole-06-distribution-1200x630.jpg?v=${OG_VERSION}`,
   fallbackPng: `${SITE_ORIGIN}/og-horizonxpert.png?v=${OG_VERSION}`,
 } as const;
 
@@ -18,6 +28,7 @@ export interface RouteSeoEntry {
   descriptionEn: string;
   keywordsFr: string;
   keywordsEn: string;
+  ogImage?: string;
   noindex?: boolean;
 }
 
@@ -30,133 +41,239 @@ const CORE_KEYWORDS_EN =
 export const ROUTE_SEO_CONFIG: Record<string, RouteSeoEntry> = {
   '/': {
     path: '/',
-    titleFr: 'HORIZONXPERT — Commerce, Sourcing, Équipements, Services Multisectoriels & Projets (Togo & Afrique de l’Ouest)',
-    titleEn: 'HORIZONXPERT — Trade, Sourcing, Equipment, Multisector Services & Projects (Togo & West Africa)',
+    titleFr: 'HORIZONXPERT — Entreprise de commerce et de services multisectoriels (Lomé, Togo)',
+    titleEn: 'HORIZONXPERT — Multisector Trade, Sourcing, Equipment & Services Enterprise (Lomé, Togo)',
     descriptionFr:
-      'HORIZONXPERT (Lomé, Togo) : entreprise multisectorielle de commerce, sourcing international, équipements industriels et BTP, production agro-industrielle, location, représentation, conseil et plateformes numériques EQUIPMALL & NENYO en Afrique de l’Ouest.',
+      'HORIZONXPERT (Avédji / Adidogomé Wessomé, Carrefour 4e Zone, Lomé, Togo) : entreprise de commerce et de services multisectoriels — approvisionnement d’équipements, sourcing international, agro-industrie, conseil et plateformes EQUIPMALL & NENYO.',
     descriptionEn:
-      'HORIZONXPERT (Lomé, Togo): multisector company for international trade, supplier sourcing, industrial and construction equipment, agro-industrial production, rental, commercial representation, consulting and digital platforms EQUIPMALL & NENYO in West Africa.',
-    keywordsFr: `${CORE_KEYWORDS_FR}, import export Togo, matériel solaire agricole, financement participatif Afrique, structuration projets, Avédji Wessomé Lomé`,
-    keywordsEn: `${CORE_KEYWORDS_EN}, Togo import export, solar agricultural machinery, Africa crowdfunding, project structuring, Avédji Wessomé Lomé`,
+      'HORIZONXPERT (Lomé, Togo): multisector commerce and services enterprise — international sourcing, industrial equipment supply, agro-industry, advisory and digital platforms EQUIPMALL & NENYO.',
+    keywordsFr: `${CORE_KEYWORDS_FR}, Avédji Adidogomé Wessomé Lomé, RCCM TG-LFW-01-2025-A10-00914`,
+    keywordsEn: `${CORE_KEYWORDS_EN}, Avédji Adidogomé Wessomé Lomé, Togo business`,
+    ogImage: OG_IMAGES.default,
   },
   '/about': {
     path: '/about',
-    titleFr: 'À propos de HORIZONXPERT — Entreprise togolaise immatriculée (RCCM & NIF)',
-    titleEn: 'About HORIZONXPERT — Registered Togolese Multisector Company',
+    titleFr: 'À propos d’HORIZONXPERT — MIVAVO, Gouvernance & Genèse 2018–2026 (Lomé, Togo)',
+    titleEn: 'About HORIZONXPERT — MIVAVO, Governance & 2018–2026 Genesis (Lomé, Togo)',
     descriptionFr:
-      'Découvrez l’identité officielle de HORIZONXPERT, entreprise togolaise fondée à Lomé (RCCM TG-LFW-01-2025-A10-00914, NIF 1002020014), sa gouvernance, ses 6 piliers stratégiques et sa vision panafricaine.',
+      'Identité officielle d’HORIZONXPERT (RCCM TG-LFW-01-2025-A10-00914, NIF 1002020014), Mission, Valeurs, Vision, Objectifs (MIVAVO), Genèse 2018–2026 et gouvernance.',
     descriptionEn:
-      'Discover HORIZONXPERT, a registered Togolese company in Lomé (RCCM TG-LFW-01-2025-A10-00914, NIF 1002020014), its governance, 6 strategic pillars and West African roadmap.',
-    keywordsFr: `${CORE_KEYWORDS_FR}, entreprise togolaise, Sefa Kossi Joseph ATTAH, RCCM Togo, NIF Togo, gouvernance entreprise Afrique`,
-    keywordsEn: `${CORE_KEYWORDS_EN}, Togolese company, Sefa Kossi Joseph ATTAH, Togo business registry, West Africa corporate governance`,
+      'Official identity of HORIZONXPERT (RCCM TG-LFW-01-2025-A10-00914, NIF 1002020014), MIVAVO framework, 2018–2026 genesis and corporate governance.',
+    keywordsFr: `${CORE_KEYWORDS_FR}, MIVAVO HORIZONXPERT, ATTAH Sefa Kossi Joseph, RCCM Togo, NIF 1002020014`,
+    keywordsEn: `${CORE_KEYWORDS_EN}, Togolese enterprise, ATTAH Sefa Kossi Joseph, corporate governance`,
+    ogImage: OG_IMAGES.about,
+  },
+  '/founder': {
+    path: '/founder',
+    titleFr: 'ATTAH Sefa Kossi Joseph — Au-delà des barrières | Fondateur d’HORIZONXPERT',
+    titleEn: 'ATTAH Sefa Kossi Joseph — Beyond Barriers | Founder of HORIZONXPERT',
+    descriptionFr:
+      'Découvrez le parcours entrepreneurial d’ATTAH Sefa Kossi Joseph, fondateur d’HORIZONXPERT à Lomé : résilience, précision écrite, terrain Togo–Mali et ambition économique inclusive.',
+    descriptionEn:
+      'Discover the entrepreneurial journey of ATTAH Sefa Kossi Joseph, Founder of HORIZONXPERT in Lomé: resilience, written clarity, Togo–Mali track record and inclusive economic ambition.',
+    keywordsFr: 'ATTAH Sefa Kossi Joseph, fondateur HORIZONXPERT, entrepreneur Togo, Beyond Barriers, entrepreneuriat inclusif Afrique, Lomé',
+    keywordsEn: 'ATTAH Sefa Kossi Joseph, HORIZONXPERT founder, Togo entrepreneur, Beyond Barriers, inclusive entrepreneurship Africa',
+    ogImage: OG_IMAGES.founder,
+  },
+  '/our-story': {
+    path: '/our-story',
+    titleFr: 'Notre histoire — Au-delà des barrières | HORIZONXPERT (Lomé, Togo)',
+    titleEn: 'Our Story — Beyond Barriers | HORIZONXPERT (Lomé, Togo)',
+    descriptionFr:
+      'De 1998 à l’immatriculation d’HORIZONXPERT à Lomé en 2025 : une trajectoire d’autonomie, de rigueur documentaire et de création de valeur en Afrique de l’Ouest.',
+    descriptionEn:
+      'From 1998 to the official registration of HORIZONXPERT in Lomé in 2025: a journey of autonomy, documentary rigor and value creation in West Africa.',
+    keywordsFr: 'histoire HORIZONXPERT, ATTAH Sefa Kossi Joseph, parcours entrepreneur Togo, EQUIPMALL',
+    keywordsEn: 'HORIZONXPERT story, ATTAH Sefa Kossi Joseph, Togo entrepreneur journey, EQUIPMALL',
+    ogImage: OG_IMAGES.founder,
+  },
+  '/press': {
+    path: '/press',
+    titleFr: 'Espace Presse & Kit Média Officiel — HORIZONXPERT (Lomé, Togo)',
+    titleEn: 'Press Room & Official Media Kit — HORIZONXPERT (Lomé, Togo)',
+    descriptionFr:
+      'Kit média officiel HORIZONXPERT : fiche légale RCCM/NIF, biographies courte et longue copiables d’ATTAH Sefa Kossi Joseph, logos et visuels officiels téléchargeables.',
+    descriptionEn:
+      'Official HORIZONXPERT press kit: verified RCCM/NIF fact sheet, copyable short and long founder biographies, official logos and downloadable visuals.',
+    keywordsFr: 'kit média HORIZONXPERT, presse HORIZONXPERT, biographie ATTAH Sefa Kossi Joseph, logo HORIZONXPERT',
+    keywordsEn: 'HORIZONXPERT press kit, media resources, ATTAH Sefa Kossi Joseph bio, HORIZONXPERT logo',
+    ogImage: OG_IMAGES.about,
   },
   '/divisions': {
     path: '/divisions',
-    titleFr: 'Nos Divisions & Pôles d’Activités — Commerce, Équipements, Agro-industrie & Digital',
-    titleEn: 'Our Divisions & Business Pillars — Trade, Equipment, Agro-Industry & Digital',
+    titleFr: 'Nos 6 Pôles d’Activité — Commerce, Équipements, Agro-industrie, Conseil & Distribution',
+    titleEn: 'Our 6 Business Pillars — Trade, Equipment, Agro-Industry, Advisory & Distribution',
     descriptionFr:
-      'Explorez les pôles opérationnels de HORIZONXPERT : négoce et approvisionnement B2B, équipements techniques et solaires, agro-industrie, ingénierie, logistique et transformation digitale.',
+      'Explorez les six pôles d’activité d’HORIZONXPERT à Lomé : sourcing international, équipements techniques, agro-industrie, conseil numérique, projets territoriaux et représentation commerciale.',
     descriptionEn:
-      'Explore HORIZONXPERT operational divisions: B2B trade and procurement, technical and solar equipment, agro-industry, engineering, logistics and digital transformation.',
-    keywordsFr: `${CORE_KEYWORDS_FR}, divisions industrielles, négoce B2B Togo, agro-industrie Afrique de l’Ouest, équipements solaires, logistique portuaire Lomé`,
-    keywordsEn: `${CORE_KEYWORDS_EN}, industrial divisions, B2B trade Togo, West Africa agro-industry, solar equipment, Lomé port logistics`,
+      'Explore HORIZONXPERT’s six business pillars in Lomé: international sourcing, technical equipment, agro-industry, digital advisory, territorial projects and commercial distribution.',
+    keywordsFr: `${CORE_KEYWORDS_FR}, pôles d’activité HORIZONXPERT, négoce B2B Togo, agro-industrie Afrique de l’Ouest`,
+    keywordsEn: `${CORE_KEYWORDS_EN}, HORIZONXPERT business pillars, B2B trade Togo, West Africa agro-industry`,
+    ogImage: OG_IMAGES.pole01,
+  },
+  '/divisions/global-trade': {
+    path: '/divisions/global-trade',
+    titleFr: 'Pôle 01 · Commerce, Sourcing & Approvisionnement — HORIZONXPERT',
+    titleEn: 'Pillar 01 · Trade, Sourcing & Procurement — HORIZONXPERT',
+    descriptionFr: 'Qualification fournisseurs, comparaison d’offres, sourcing Chine/Turquie/Europe/Émirats et sécurisation des achats B2B depuis Lomé.',
+    descriptionEn: 'Supplier qualification, offer benchmarking, international sourcing and B2B procurement structuring from Lomé.',
+    keywordsFr: `${CORE_KEYWORDS_FR}, sourcing Chine Togo, approvisionnement B2B Lomé`,
+    keywordsEn: `${CORE_KEYWORDS_EN}, China to Togo sourcing, B2B procurement Lomé`,
+    ogImage: OG_IMAGES.pole01,
+  },
+  '/divisions/equipment': {
+    path: '/divisions/equipment',
+    titleFr: 'Pôle 02 · Équipements, Industrie & Infrastructures — HORIZONXPERT',
+    titleEn: 'Pillar 02 · Equipment, Industry & Infrastructure — HORIZONXPERT',
+    descriptionFr: 'Identification et fourniture de machines, équipements BTP, matériel solaire, ateliers techniques et pièces de rechange en Afrique de l’Ouest.',
+    descriptionEn: 'Supply of industrial machinery, construction equipment, solar systems, workshops and spare parts across West Africa.',
+    keywordsFr: `${CORE_KEYWORDS_FR}, machines industrielles Togo, matériel BTP Lomé`,
+    keywordsEn: `${CORE_KEYWORDS_EN}, industrial machinery Togo, construction equipment Lomé`,
+    ogImage: OG_IMAGES.pole02,
+  },
+  '/divisions/agriculture': {
+    path: '/divisions/agriculture',
+    titleFr: 'Pôle 03 · Agro-industrie & Chaînes de Valeur — HORIZONXPERT',
+    titleEn: 'Pillar 03 · Agro-Industry & Value Chains — HORIZONXPERT',
+    descriptionFr: 'Unités de transformation agroalimentaire, équipements agricoles, conditionnement et structuration de filières productives au Togo et dans la CEDEAO.',
+    descriptionEn: 'Agro-processing units, agricultural machinery, packaging and value-chain structuring in Togo and ECOWAS.',
+    keywordsFr: `${CORE_KEYWORDS_FR}, transformation agroalimentaire Togo, machines agricoles Lomé`,
+    keywordsEn: `${CORE_KEYWORDS_EN}, agro-processing Togo, agricultural equipment Lomé`,
+    ogImage: OG_IMAGES.pole03,
+  },
+  '/divisions/digital': {
+    path: '/divisions/digital',
+    titleFr: 'Pôle 04 · Conseil, Ingénierie & Solutions Numériques — HORIZONXPERT',
+    titleEn: 'Pillar 04 · Advisory, Engineering & Digital Solutions — HORIZONXPERT',
+    descriptionFr: 'Structuration de projets, études de marché, cahiers des charges chiffrés et conception de plateformes numériques métiers.',
+    descriptionEn: 'Project structuring, market studies, itemized specifications and business digital platform design.',
+    keywordsFr: `${CORE_KEYWORDS_FR}, conseil entreprise Lomé, structuration projets Togo`,
+    keywordsEn: `${CORE_KEYWORDS_EN}, business advisory Lomé, digital solutions Togo`,
+    ogImage: OG_IMAGES.pole04,
+  },
+  '/divisions/services': {
+    path: '/divisions/services',
+    titleFr: 'Pôle 05 · Projets Territoriaux & Inclusion Économique — HORIZONXPERT',
+    titleEn: 'Pillar 05 · Territorial Projects & Economic Inclusion — HORIZONXPERT',
+    descriptionFr: 'Initiatives locales structurantes, inclusion économique, compétences et écosystème numérique territorial NENYO.',
+    descriptionEn: 'Local economic structuring initiatives, skills, economic inclusion and the NENYO territorial ecosystem.',
+    keywordsFr: `${CORE_KEYWORDS_FR}, développement territorial Togo, NENYO, inclusion économique`,
+    keywordsEn: `${CORE_KEYWORDS_EN}, territorial development Togo, NENYO, economic inclusion`,
+    ogImage: OG_IMAGES.pole05,
+  },
+  '/divisions/logistics': {
+    path: '/divisions/logistics',
+    titleFr: 'Pôle 06 · Représentation Commerciale & Distribution — HORIZONXPERT',
+    titleEn: 'Pillar 06 · Commercial Representation & Distribution — HORIZONXPERT',
+    descriptionFr: 'Développement de réseaux de distribution, représentation de marques industrielles et agences commerciales sur le corridor Togo–UEMOA.',
+    descriptionEn: 'Distribution networks, industrial brand representation and commercial agencies across the Togo–WAEMU corridor.',
+    keywordsFr: `${CORE_KEYWORDS_FR}, représentation commerciale Togo, distribution Afrique de l’Ouest`,
+    keywordsEn: `${CORE_KEYWORDS_EN}, commercial representation Togo, West Africa distribution`,
+    ogImage: OG_IMAGES.pole06,
   },
   '/projects': {
     path: '/projects',
-    titleFr: 'Portefeuille Projets — Équipements, Agro-industrie, EQUIPMALL & NENYO',
-    titleEn: 'Project Portfolio — Equipment, Agro-Industry, EQUIPMALL & NENYO',
+    titleFr: 'Project Hub — Portefeuille Projets HORIZONXPERT (EQUIPMALL, NENYO & Pôles)',
+    titleEn: 'Project Hub — HORIZONXPERT Project Portfolio (EQUIPMALL, NENYO & Pillars)',
     descriptionFr:
-      'Consultez les projets structurants portés et accompagnés par HORIZONXPERT : niveaux de maturité réels, budgets, besoins en financement, vidéos de présentation et fiches techniques publiques.',
+      'Consultez les projets portés et structurés par HORIZONXPERT selon leur maturité réelle : pilote EQUIPMALL Lomé (88 M FCFA), NENYO et initiatives sectorielles.',
     descriptionEn:
-      'Browse flagship projects developed and supported by HORIZONXPERT: real maturity stages, budgets, funding needs, pitch videos and public project briefs.',
-    keywordsFr: `${CORE_KEYWORDS_FR}, portefeuille projets Afrique, projets bancables Togo, maturation de projets, étude de faisabilité, infrastructure Afrique de l’Ouest`,
-    keywordsEn: `${CORE_KEYWORDS_EN}, Africa project portfolio, bankable projects Togo, project development, feasibility study, West Africa infrastructure`,
+      'Explore projects structured by HORIZONXPERT by real maturity stage: EQUIPMALL Lomé pilot (88M FCFA), NENYO and sector initiatives.',
+    keywordsFr: `${CORE_KEYWORDS_FR}, Project Hub HORIZONXPERT, pilote EQUIPMALL Lomé 88M FCFA`,
+    keywordsEn: `${CORE_KEYWORDS_EN}, HORIZONXPERT Project Hub, EQUIPMALL Lomé pilot`,
+    ogImage: OG_IMAGES.default,
   },
   '/crowdfunding': {
     path: '/crowdfunding',
-    titleFr: 'Financement Participatif & Campagnes Live — Mobilisation de Projets en Afrique',
-    titleEn: 'Live Crowdfunding & Project Mobilization Campaigns — Africa',
+    titleFr: 'Funding Hub — Campagne Pilote EQUIPMALL Lomé (88 M FCFA) | HORIZONXPERT',
+    titleEn: 'Funding Hub — EQUIPMALL Lomé Pilot Campaign (88M FCFA) | HORIZONXPERT',
     descriptionFr:
-      'Soutenez des projets concrets en Afrique de l’Ouest via le Funding Hub HORIZONXPERT : campagnes transparentes, vidéos pitch, 6 compteurs comptables vérifiés, suivi des jalons et studio IA de structuration.',
+      'Découvrez les campagnes ouvertes à la mobilisation de fonds sur le Funding Hub HORIZONXPERT : pilote EQUIPMALL Lomé, paliers, transparence budgétaire et kit de partage.',
     descriptionEn:
-      'Support vetted West African projects through the HORIZONXPERT Funding Hub: transparent campaigns, pitch videos, 6 verified accounting counters, milestone tracking and AI pitch studio.',
-    keywordsFr: `${CORE_KEYWORDS_FR}, crowdfunding Afrique, financement participatif Togo, levée de fonds projets Afrique de l’Ouest, Mobile Money, soutien PME africaines, pitch vidéo projet`,
-    keywordsEn: `${CORE_KEYWORDS_EN}, Africa crowdfunding, Togo fundraising, West Africa project funding, Mobile Money contributions, African SME support, video pitch`,
+      'Discover active fundraising campaigns on the HORIZONXPERT Funding Hub: EQUIPMALL Lomé pilot, contribution tiers and transparent budget.',
+    keywordsFr: `${CORE_KEYWORDS_FR}, Funding Hub HORIZONXPERT, crowdfunding EQUIPMALL Lomé`,
+    keywordsEn: `${CORE_KEYWORDS_EN}, HORIZONXPERT Funding Hub, EQUIPMALL crowdfunding`,
+    ogImage: OG_IMAGES.default,
   },
   '/ecosystems': {
     path: '/ecosystems',
     titleFr: 'Écosystèmes Numériques — EQUIPMALL & NENYO par HORIZONXPERT',
     titleEn: 'Digital Ecosystems — EQUIPMALL & NENYO by HORIZONXPERT',
     descriptionFr:
-      'Accédez aux plateformes technologiques développées par HORIZONXPERT : EQUIPMALL (marketplace B2B équipements, matériaux & logistique) et NENYO (système d’exploitation territorial souverain).',
+      'Accédez aux plateformes numériques développées par HORIZONXPERT : EQUIPMALL (équipements professionnels & sourcing) et NENYO (écosystème numérique territorial).',
     descriptionEn:
-      'Access proprietary digital platforms built by HORIZONXPERT: EQUIPMALL (B2B equipment, materials & logistics marketplace) and NENYO (sovereign territorial operating system).',
-    keywordsFr: `${CORE_KEYWORDS_FR}, marketplace B2B Afrique, plateforme équipements Togo, gouvernance territoriale numérique, GovTech Afrique, SaaS Afrique de l’Ouest`,
-    keywordsEn: `${CORE_KEYWORDS_EN}, Africa B2B marketplace, Togo equipment platform, digital territorial governance, Africa GovTech, West Africa SaaS`,
+      'Access proprietary digital platforms developed by HORIZONXPERT: EQUIPMALL (professional equipment & sourcing) and NENYO (territorial digital ecosystem).',
+    keywordsFr: `${CORE_KEYWORDS_FR}, marketplace B2B Afrique, plateforme équipements Togo, NENYO`,
+    keywordsEn: `${CORE_KEYWORDS_EN}, Africa B2B marketplace, Togo equipment platform, NENYO`,
+    ogImage: OG_IMAGES.ecosystems,
   },
   '/equipmall': {
     path: '/equipmall',
-    titleFr: 'EQUIPMALL — Marketplace B2B Équipements, Matériaux & Logistique Afrique',
-    titleEn: 'EQUIPMALL — B2B Equipment, Materials & Logistics Marketplace for Africa',
+    titleFr: 'EQUIPMALL — Le Mall Hybride de l’Équipement en Afrique (Pilote Lomé)',
+    titleEn: 'EQUIPMALL — Hybrid Equipment Mall for Africa (Lomé Pilot)',
     descriptionFr:
-      'EQUIPMALL connecte fournisseurs vérifiés, importateurs, entreprises BTP, industries et PME en Afrique de l’Ouest avec devis rapides, logistique et suivi de commandes.',
+      'EQUIPMALL connecte fournisseurs vérifiés, entreprises BTP, industries et PME en Afrique de l’Ouest : plateforme numérique et projet de showroom pilote à Lomé.',
     descriptionEn:
-      'EQUIPMALL connects verified suppliers, importers, construction companies, industries and SMEs across West Africa with instant quotes, logistics and order tracking.',
-    keywordsFr: `${CORE_KEYWORDS_FR}, achat matériel BTP Lomé, fournisseurs vérifiés Afrique, marketplace industrielle Togo, pièces détachées, livraison CEDEAO`,
-    keywordsEn: `${CORE_KEYWORDS_EN}, buy construction equipment Lomé, verified African suppliers, Togo industrial marketplace, spare parts, ECOWAS delivery`,
+      'EQUIPMALL connects verified suppliers, construction firms, industries and SMEs in West Africa: digital platform and Lomé pilot showroom project.',
+    keywordsFr: `${CORE_KEYWORDS_FR}, EQUIPMALL Lomé, achat matériel BTP Togo, fournisseurs vérifiés`,
+    keywordsEn: `${CORE_KEYWORDS_EN}, EQUIPMALL Lomé, construction equipment Togo, verified suppliers`,
+    ogImage: OG_IMAGES.pole02,
   },
   '/solutions': {
     path: '/solutions',
     titleFr: 'Solutions & Services Multisectoriels — Sourcing, Devis, Ingénierie & Conseil',
     titleEn: 'Multisector Solutions & Services — Sourcing, Quotes, Engineering & Advisory',
     descriptionFr:
-      'Commandez un devis ou un accompagnement sur mesure : sourcing international Chine/Europe/Turquie, fourniture d’équipements, maintenance technique, agro-business, appels d’offres et conseil.',
+      'Présentez un besoin commercial ou technique : sourcing international, fourniture d’équipements, agro-industrie, représentation commerciale et conseil.',
     descriptionEn:
-      'Request a tailored quote or advisory package: international sourcing (China/Europe/Turkey), equipment supply, technical maintenance, agribusiness, tenders and consulting.',
-    keywordsFr: `${CORE_KEYWORDS_FR}, demande de devis Togo, sourcing Chine Togo, fourniture équipements PME, maintenance industrielle, réponse appels d’offres Afrique`,
-    keywordsEn: `${CORE_KEYWORDS_EN}, request quote Togo, China to Africa sourcing, SME equipment supply, industrial maintenance, Africa tender advisory`,
+      'Submit a commercial or technical inquiry: international sourcing, equipment supply, agro-industry, commercial representation and advisory.',
+    keywordsFr: `${CORE_KEYWORDS_FR}, demande de devis Togo, sourcing Chine Lomé`,
+    keywordsEn: `${CORE_KEYWORDS_EN}, request quote Togo, international sourcing Lomé`,
+    ogImage: OG_IMAGES.pole04,
   },
   '/partners': {
     path: '/partners',
-    titleFr: 'Partenaires Techniques, Industriels, ONG & Institutions — HORIZONXPERT',
-    titleEn: 'Technical, Industrial, NGO & Institutional Partners — HORIZONXPERT',
+    titleFr: 'Partenaires Techniques, Industriels & Institutionnels — HORIZONXPERT',
+    titleEn: 'Technical, Industrial & Institutional Partners — HORIZONXPERT',
     descriptionFr:
-      'Rejoignez le réseau de partenaires HORIZONXPERT en Afrique de l’Ouest : co-déploiement CEDEAO, lignes fournisseurs, représentation commerciale, ONG, fondations et programmes institutionnels.',
+      'Collaborez avec HORIZONXPERT en Afrique de l’Ouest : lignes fournisseurs, représentation commerciale, co-déploiement CEDEAO et partenariats institutionnels.',
     descriptionEn:
-      'Join the HORIZONXPERT partner network in West Africa: ECOWAS co-deployment, supplier lines, commercial representation, NGOs, foundations and institutional programs.',
-    keywordsFr: `${CORE_KEYWORDS_FR}, partenariat industriel Afrique, représentation commerciale Togo, ONG développement Afrique de l’Ouest, co-déploiement CEDEAO`,
-    keywordsEn: `${CORE_KEYWORDS_EN}, industrial partnership Africa, commercial representation Togo, West Africa NGO partner, ECOWAS co-deployment`,
+      'Partner with HORIZONXPERT in West Africa: supplier lines, commercial representation, ECOWAS co-deployment and institutional partnerships.',
+    keywordsFr: `${CORE_KEYWORDS_FR}, partenariat industriel Afrique, représentation commerciale Togo`,
+    keywordsEn: `${CORE_KEYWORDS_EN}, industrial partnership Africa, commercial representation Togo`,
+    ogImage: OG_IMAGES.pole06,
   },
   '/invest': {
     path: '/invest',
-    titleFr: 'Investisseurs & Data Room Sécurisée — Capital, Project Finance & Équipements',
-    titleEn: 'Investors & Controlled Data Room — Equity, Project Finance & Equipment',
+    titleFr: 'Espace Investisseurs & Data Room — HORIZONXPERT (Lomé, Togo)',
+    titleEn: 'Investors & Controlled Data Room — HORIZONXPERT (Lomé, Togo)',
     descriptionFr:
-      'Espace dédié aux investisseurs, fonds, banques et bailleurs : 5 modalités de structuration (capital, financement de projet, leasing équipements, partenariat industriel, subventions) et Data Room sous NDA.',
+      'Espace dédié aux investisseurs, banques et partenaires financiers : dossiers chiffrés, pilote EQUIPMALL Lomé (88 M FCFA) et accès Data Room qualifié.',
     descriptionEn:
-      'Dedicated portal for investors, funds, banks and donors: 5 structuring options (equity, project finance, equipment leasing, industrial partnership, grants) and NDA-controlled Data Room.',
-    keywordsFr: `${CORE_KEYWORDS_FR}, investir au Togo, investissement Afrique de l’Ouest, Data Room NDA, project finance Afrique, capital investissement PME, leasing équipements`,
-    keywordsEn: `${CORE_KEYWORDS_EN}, invest in Togo, West Africa investment, NDA Data Room, Africa project finance, SME private equity, equipment leasing`,
+      'Dedicated portal for investors, banks and financial partners: itemized dossiers, EQUIPMALL Lomé pilot (88M FCFA) and qualified Data Room access.',
+    keywordsFr: `${CORE_KEYWORDS_FR}, investir au Togo, Data Room EQUIPMALL, financement projet Afrique de l’Ouest`,
+    keywordsEn: `${CORE_KEYWORDS_EN}, invest in Togo, EQUIPMALL Data Room, West Africa project finance`,
+    ogImage: OG_IMAGES.default,
   },
   '/news': {
     path: '/news',
-    titleFr: 'Actualités, Publications & Communiqués — HORIZONXPERT',
-    titleEn: 'News, Publications & Official Announcements — HORIZONXPERT',
-    descriptionFr:
-      'Suivez les actualités officielles de HORIZONXPERT, l’avancement des projets EQUIPMALL et NENYO, les lancements de campagnes et les analyses économiques en Afrique de l’Ouest.',
-    descriptionEn:
-      'Follow official HORIZONXPERT news, EQUIPMALL and NENYO project milestones, campaign launches and West African economic insights.',
-    keywordsFr: `${CORE_KEYWORDS_FR}, actualités économiques Togo, communiqués HORIZONXPERT, innovation Afrique de l’Ouest, entrepreneuriat Lomé`,
-    keywordsEn: `${CORE_KEYWORDS_EN}, Togo business news, HORIZONXPERT press releases, West Africa innovation, Lomé entrepreneurship`,
+    titleFr: 'Actualités & Publications — HORIZONXPERT',
+    titleEn: 'News & Publications — HORIZONXPERT',
+    descriptionFr: 'Suivez les actualités officielles d’HORIZONXPERT et l’avancement des projets EQUIPMALL et NENYO.',
+    descriptionEn: 'Follow official HORIZONXPERT updates and EQUIPMALL & NENYO milestones.',
+    keywordsFr: `${CORE_KEYWORDS_FR}, actualités HORIZONXPERT`,
+    keywordsEn: `${CORE_KEYWORDS_EN}, HORIZONXPERT news`,
+    ogImage: OG_IMAGES.about,
   },
   '/faq': {
     path: '/faq',
     titleFr: 'FAQ — Questions fréquentes sur HORIZONXPERT, EQUIPMALL & NENYO (Togo)',
     titleEn: 'FAQ — Frequently Asked Questions about HORIZONXPERT, EQUIPMALL & NENYO',
     descriptionFr: 'Réponses officielles sur HORIZONXPERT (entreprise de commerce et de services multisectoriels), le pilote EQUIPMALL à Lomé, NENYO et la conformité UEMOA.',
-    descriptionEn: 'Official answers about HORIZONXPERT (multisector trade & services company), EQUIPMALL Lomé pilot and NENYO.',
+    descriptionEn: 'Official answers about HORIZONXPERT (multisector trade & services enterprise), EQUIPMALL Lomé pilot and NENYO.',
     keywordsFr: 'FAQ HORIZONXPERT, EQUIPMALL Lomé, NENYO Togo, commerce services multisectoriels',
     keywordsEn: 'HORIZONXPERT FAQ, EQUIPMALL Lome, NENYO Togo',
+    ogImage: OG_IMAGES.about,
   },
   '/guide': {
     path: '/guide',
@@ -166,50 +283,49 @@ export const ROUTE_SEO_CONFIG: Record<string, RouteSeoEntry> = {
     descriptionEn: 'Step-by-step guide to order on EQUIPMALL, request sourcing or review the EQUIPMALL pilot dossier.',
     keywordsFr: 'guide HORIZONXPERT, commander EQUIPMALL, sourcing Togo, Data Room EQUIPMALL',
     keywordsEn: 'HORIZONXPERT guide, EQUIPMALL order, Togo sourcing',
+    ogImage: OG_IMAGES.about,
   },
   '/contact': {
     path: '/contact',
     titleFr: 'Contact & Siège Social — HORIZONXPERT Lomé, Togo',
     titleEn: 'Contact & Headquarters — HORIZONXPERT Lomé, Togo',
     descriptionFr:
-      'Contactez HORIZONXPERT à Adidogomé Wessomé, Carrefour 4e Zone, Lomé, Togo. Email : horizonxpert1@gmail.com | Téléphone & WhatsApp : +228 92 36 67 89 / +228 98 67 59 20.',
+      'Contactez HORIZONXPERT à Avédji / Adidogomé Wessomé, Carrefour 4e Zone, Lomé, Togo. Email : horizonxpert1@gmail.com | Téléphone & WhatsApp : +228 92 36 67 89 / +228 98 67 59 20.',
     descriptionEn:
-      'Contact HORIZONXPERT at Adidogomé Wessomé, Carrefour 4e Zone, Lomé, Togo. Email: horizonxpert1@gmail.com | Phone & WhatsApp: +228 92 36 67 89 / +228 98 67 59 20.',
-    keywordsFr: `${CORE_KEYWORDS_FR}, contact HORIZONXPERT, adresse Lomé Togo, WhatsApp +228 92 36 67 89, devis entreprise Lomé`,
-    keywordsEn: `${CORE_KEYWORDS_EN}, contact HORIZONXPERT, Lomé Togo office, WhatsApp +228 92 36 67 89, business inquiry Lomé`,
+      'Contact HORIZONXPERT at Avédji / Adidogomé Wessomé, Carrefour 4e Zone, Lomé, Togo. Email: horizonxpert1@gmail.com | Phone & WhatsApp: +228 92 36 67 89 / +228 98 67 59 20.',
+    keywordsFr: `${CORE_KEYWORDS_FR}, contact HORIZONXPERT, Avédji Adidogomé Lomé`,
+    keywordsEn: `${CORE_KEYWORDS_EN}, contact HORIZONXPERT, Lomé Togo office`,
+    ogImage: OG_IMAGES.about,
   },
   '/mentions-legales': {
     path: '/mentions-legales',
     titleFr: 'Mentions Légales — HORIZONXPERT (RCCM & NIF Togo)',
     titleEn: 'Legal Notice — HORIZONXPERT (Togo Registry)',
-    descriptionFr:
-      'Mentions légales officielles de HORIZONXPERT : éditeur Sefa Kossi Joseph ATTAH, immatriculation RCCM TG-LFW-01-2025-A10-00914, NIF 1002020014, hébergement Cloudflare Workers et Supabase.',
-    descriptionEn:
-      'Official legal notice for HORIZONXPERT: publisher Sefa Kossi Joseph ATTAH, RCCM TG-LFW-01-2025-A10-00914, NIF 1002020014, Cloudflare Workers and Supabase hosting.',
-    keywordsFr: 'mentions légales HORIZONXPERT, RCCM Togo, NIF 1002020014, conformité juridique Lomé',
-    keywordsEn: 'HORIZONXPERT legal notice, Togo business registry, compliance Lomé',
+    descriptionFr: 'Mentions légales officielles d’HORIZONXPERT : RCCM TG-LFW-01-2025-A10-00914, NIF 1002020014, Lomé, Togo.',
+    descriptionEn: 'Official legal notice for HORIZONXPERT: RCCM TG-LFW-01-2025-A10-00914, NIF 1002020014, Lomé, Togo.',
+    keywordsFr: 'mentions légales HORIZONXPERT, RCCM Togo, NIF 1002020014',
+    keywordsEn: 'HORIZONXPERT legal notice, Togo business registry',
+    ogImage: OG_IMAGES.about,
   },
   '/confidentialite': {
     path: '/confidentialite',
-    titleFr: 'Politique de Confidentialité & Protection des Données — HORIZONXPERT',
-    titleEn: 'Privacy Policy & Data Protection — HORIZONXPERT',
-    descriptionFr:
-      'Politique de confidentialité de HORIZONXPERT : collecte, sécurisation, durées de conservation et exercice de vos droits sur vos données personnelles.',
-    descriptionEn:
-      'HORIZONXPERT privacy policy: data collection, security, retention periods and how to exercise your personal data rights.',
-    keywordsFr: 'confidentialité HORIZONXPERT, protection données personnelles Togo, RGPD Afrique',
-    keywordsEn: 'HORIZONXPERT privacy policy, personal data protection Togo',
+    titleFr: 'Politique de Confidentialité — HORIZONXPERT',
+    titleEn: 'Privacy Policy — HORIZONXPERT',
+    descriptionFr: 'Politique de confidentialité et protection des données personnelles d’HORIZONXPERT.',
+    descriptionEn: 'HORIZONXPERT privacy policy and personal data protection.',
+    keywordsFr: 'confidentialité HORIZONXPERT, protection données Togo',
+    keywordsEn: 'HORIZONXPERT privacy policy',
+    ogImage: OG_IMAGES.about,
   },
   '/cgu': {
     path: '/cgu',
     titleFr: 'Conditions Générales d’Utilisation (CGU) — HORIZONXPERT',
     titleEn: 'Terms of Use — HORIZONXPERT',
-    descriptionFr:
-      'Conditions Générales d’Utilisation du portail institutionnel, du Funding Hub et de l’espace investisseurs HORIZONXPERT.',
-    descriptionEn:
-      'Terms of Use for the HORIZONXPERT institutional portal, Funding Hub and investor workspace.',
-    keywordsFr: 'CGU HORIZONXPERT, conditions utilisation portail Togo, clause commerciale',
-    keywordsEn: 'HORIZONXPERT terms of use, portal conditions Togo',
+    descriptionFr: 'Conditions Générales d’Utilisation du portail institutionnel HORIZONXPERT.',
+    descriptionEn: 'Terms of Use for the HORIZONXPERT institutional portal.',
+    keywordsFr: 'CGU HORIZONXPERT',
+    keywordsEn: 'HORIZONXPERT terms of use',
+    ogImage: OG_IMAGES.about,
   },
   '/account': {
     path: '/account',
@@ -223,8 +339,8 @@ export const ROUTE_SEO_CONFIG: Record<string, RouteSeoEntry> = {
   },
   '/admin': {
     path: '/admin',
-    titleFr: 'Console d’Administration Enterprise OS — HORIZONXPERT',
-    titleEn: 'Enterprise OS Admin Console — HORIZONXPERT',
+    titleFr: 'Console d’Administration — HORIZONXPERT',
+    titleEn: 'Admin Console — HORIZONXPERT',
     descriptionFr: 'Administration interne HORIZONXPERT.',
     descriptionEn: 'HORIZONXPERT internal administration.',
     keywordsFr: 'admin HORIZONXPERT',
@@ -235,8 +351,8 @@ export const ROUTE_SEO_CONFIG: Record<string, RouteSeoEntry> = {
     path: '/requests',
     titleFr: 'Suivi de Demandes — HORIZONXPERT',
     titleEn: 'Requests Tracker — HORIZONXPERT',
-    descriptionFr: 'Suivi de vos demandes commerciales et projets HORIZONXPERT.',
-    descriptionEn: 'Track your HORIZONXPERT commercial and project requests.',
+    descriptionFr: 'Suivi de vos demandes commerciales HORIZONXPERT.',
+    descriptionEn: 'Track your HORIZONXPERT commercial requests.',
     keywordsFr: 'demandes HORIZONXPERT',
     keywordsEn: 'HORIZONXPERT requests',
     noindex: true,
@@ -245,8 +361,8 @@ export const ROUTE_SEO_CONFIG: Record<string, RouteSeoEntry> = {
     path: '/search',
     titleFr: 'Recherche — HORIZONXPERT',
     titleEn: 'Search — HORIZONXPERT',
-    descriptionFr: 'Recherchez parmi les projets, solutions, divisions et actualités HORIZONXPERT.',
-    descriptionEn: 'Search HORIZONXPERT projects, solutions, divisions and news.',
+    descriptionFr: 'Recherchez sur le portail HORIZONXPERT.',
+    descriptionEn: 'Search the HORIZONXPERT portal.',
     keywordsFr: 'recherche HORIZONXPERT',
     keywordsEn: 'HORIZONXPERT search',
     noindex: true,
@@ -260,6 +376,7 @@ export function resolveRouteSeo(pathname: string, locale: string): {
   canonicalUrl: string;
   robots: string;
   ogLocale: string;
+  ogImage: string;
 } {
   const normalized = pathname.length > 1 && pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
   let entry = ROUTE_SEO_CONFIG[normalized];
@@ -289,5 +406,6 @@ export function resolveRouteSeo(pathname: string, locale: string): {
     canonicalUrl: `${SITE_ORIGIN}${normalized === '/' ? '/' : normalized}`,
     robots: entry.noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
     ogLocale: ogLocaleMap[locale] || 'fr_FR',
+    ogImage: entry.ogImage || OG_IMAGES.default,
   };
 }

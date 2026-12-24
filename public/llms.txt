@@ -1,17 +1,31 @@
 # HORIZONXPERT
 
-> Entreprise et écosystème multi-activités basé à Lomé (Togo), opérateur d'EQUIPMALL et de NENYO, en lien opérationnel avec SEFA Global Services (entreprise immatriculée au Mali).
+> Entreprise togolaise de commerce et de services multisectoriels immatriculée en 2025 à Lomé (Togo), fondée par ATTAH Sefa Kossi Joseph. Elle structure des solutions d'approvisionnement en équipements professionnels, de sourcing international, d'agro-industrie, de conseil et développe progressivement les plateformes numériques EQUIPMALL et NENYO.
 
 ## Identité légale & contacts officiels
 - Raison sociale : HORIZONXPERT
+- Statut : Entreprise de commerce et de services multisectoriels
+- Immatriculation : 2025 (Lomé, Togo)
 - RCCM : TG-LFW-01-2025-A10-00914
 - NIF : 1002020014
-- Adresse : Adidogomé Wessomé, Carrefour 4e Zone, Lomé, Togo
+- Siège : Avédji / Adidogomé Wessomé, Carrefour 4e Zone, Lomé, Togo
+- Fondateur & Directeur Général : ATTAH Sefa Kossi Joseph
 - Site officiel : https://horizonxpert-portal.phattah6.workers.dev/
 - Email : horizonxpert1@gmail.com
-- Téléphones / WhatsApp : +228 92 36 67 89 | +228 98 67 59 20 (Togo) | +223 70 07 75 81 (Mali)
+- Téléphones / WhatsApp : +228 92 36 67 89 | +228 98 67 59 20 (Togo)
+
+## Pages institutionnelles & leadership
+- Présentation & MIVAVO : https://horizonxpert-portal.phattah6.workers.dev/about
+- Parcours du fondateur (Au-delà des barrières) : https://horizonxpert-portal.phattah6.workers.dev/founder
+- Espace Presse & Kit Média : https://horizonxpert-portal.phattah6.workers.dev/press
+- Les 6 pôles d'activité : https://horizonxpert-portal.phattah6.workers.dev/divisions
+- Project Hub (portefeuille par maturité réelle) : https://horizonxpert-portal.phattah6.workers.dev/projects
+- Funding Hub (campagne pilote EQUIPMALL 88 M FCFA) : https://horizonxpert-portal.phattah6.workers.dev/crowdfunding
+- Espace Investisseurs & Data Room : https://horizonxpert-portal.phattah6.workers.dev/invest
+- FAQ officielle : https://horizonxpert-portal.phattah6.workers.dev/faq
+- Guide pratique : https://horizonxpert-portal.phattah6.workers.dev/guide
 
 ## Entités & plateformes liées
-- **EQUIPMALL** : marketplace multisectorielle B2B/B2C, sourcing, équipements industriels, matériaux & services — https://equipmall-superapp.phattah6.workers.dev/
-- **NENYO** : plateforme numérique territoriale souveraine développée par HORIZONXPERT.
-- **SEFA Global Services** : entreprise immatriculée au Mali (+223 70 07 75 81), présence opérationnelle sur le corridor Togo–Mali.
+- **EQUIPMALL** : plateforme numérique B2B/B2C d'équipements professionnels, matériaux et sourcing (pilote Lomé en structuration) — https://equipmall-superapp.phattah6.workers.dev/
+- **NENYO** : écosystème numérique territorial en déploiement progressif — https://nenyo-sovereign-os.phattah6.workers.dev/
+- **SEFA GLOBAL SERVICES** : entreprise immatriculée au Mali (RCCM MA.BKO.2019.A.13910), présence opérationnelle sur le corridor Togo–Mali.
