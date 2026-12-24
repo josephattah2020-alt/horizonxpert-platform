@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 
-const HX_SPLASH_KEY = 'hx_splash_seen_v4_0';
+const HX_SPLASH_KEY = 'hx_splash_seen_v6_7';
 
 export const HorizonXpertSplash: React.FC = () => {
   const [phase, setPhase] = useState<'visible' | 'leaving' | 'done'>(() => {
@@ -20,8 +20,8 @@ export const HorizonXpertSplash: React.FC = () => {
     } catch {
       // ignore
     }
-    const leaveTimer = window.setTimeout(() => setPhase('leaving'), 1550);
-    const doneTimer = window.setTimeout(() => setPhase('done'), 2000);
+    const leaveTimer = window.setTimeout(() => setPhase('leaving'), 850);
+    const doneTimer = window.setTimeout(() => setPhase('done'), 1150);
     return () => {
       window.clearTimeout(leaveTimer);
       window.clearTimeout(doneTimer);
@@ -42,11 +42,11 @@ export const HorizonXpertSplash: React.FC = () => {
         <div className="hx-splash-mark-wrap">
           <div className="hx-splash-ring" aria-hidden="true" />
           <img
-            src="/horizonxpert-globe-mark.png?v=4.0.0"
+            src="/horizonxpert-globe-mark.png?v=6.7.0"
             alt="HorizonXpert"
             className="hx-splash-globe-img"
-            width="136"
-            height="112"
+            width="132"
+            height="108"
             decoding="sync"
             fetchPriority="high"
           />

@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const ORIGIN = 'https://horizonxpert-portal.phattah6.workers.dev';
-const OG_V = '6.5.0';
+const OG_V = '6.7.0';
 const DIST = path.resolve(process.cwd(), 'dist');
 const BASE_HTML_PATH = path.join(DIST, 'index.html');
 
@@ -16,7 +16,7 @@ const baseHtml = fs.readFileSync(BASE_HTML_PATH, 'utf8');
 const ROUTES = [
   {
     route: '/about',
-    title: 'À propos d’HORIZONXPERT — MIVAVO, Gouvernance & Genèse 2018–2026 (Lomé, Togo)',
+    title: 'À propos d’HORIZONXPERT — Mission, Valeurs, Vision & Gouvernance (Lomé, Togo)',
     description: 'Identité officielle d’HORIZONXPERT (RCCM TG-LFW-01-2025-A10-00914, NIF 1002020014), Mission, Valeurs, Vision, Objectifs (MIVAVO), Genèse 2018–2026 et gouvernance.',
     ogImage: `${ORIGIN}/og/og-about-1200x630.jpg?v=${OG_V}`,
     schemaType: 'AboutPage',
@@ -123,6 +123,15 @@ const ROUTES = [
     body: 'Suivi transparent des projets en étude, structuration, pilote et exécution : EQUIPMALL (Pilote Lomé 88 M FCFA) et NENYO.',
   },
   {
+    route: '/crowdfunding/equipmall-lome',
+    title: 'Campagne Pilote EQUIPMALL Lomé (88 M FCFA) — Showroom Hybride 128 m² | HORIZONXPERT',
+    description: 'Dossier de financement du projet pilote EQUIPMALL à Lomé : budget 88 000 000 FCFA, showroom hybride 128 m², 20 à 60 emplois, prévisions financières et transparence budgétaire.',
+    ogImage: `${ORIGIN}/og/og-pole-02-equipements-1200x630.jpg?v=${OG_V}`,
+    schemaType: 'WebPage',
+    h1: 'EQUIPMALL — Projet Pilote Lomé (Objectif 88 000 000 FCFA)',
+    body: 'Projet en recherche de financement porté par HORIZONXPERT (entreprise individuelle, Lomé, Togo) : showroom hybride 128 m² et plateforme B2B/B2C d’équipements professionnels.',
+  },
+  {
     route: '/crowdfunding',
     title: 'Funding Hub — Campagne Pilote EQUIPMALL Lomé (88 M FCFA) | HORIZONXPERT',
     description: 'Découvrez les campagnes ouvertes à la mobilisation de fonds sur le Funding Hub HORIZONXPERT : pilote EQUIPMALL Lomé, paliers et transparence budgétaire.',
@@ -203,6 +212,94 @@ const ROUTES = [
     h1: 'Contact & Siège Social — HORIZONXPERT Lomé, Togo',
     body: 'Adresse : Avédji / Adidogomé Wessomé, Carrefour 4e Zone, Lomé, Togo. Email : horizonxpert1@gmail.com. Téléphones / WhatsApp : +228 92 36 67 89 et +228 98 67 59 20.',
   },
+  {
+    route: '/en',
+    lang: 'en',
+    ogLocale: 'en_US',
+    title: 'HORIZONXPERT — Multisector Trade, Sourcing & Services Enterprise (Lomé, Togo)',
+    description: 'HORIZONXPERT (Lomé, Togo — RCCM TG-LFW-01-2025-A10-00914) is a registered Togolese sole proprietorship for international sourcing, industrial equipment supply, agro-industry, advisory and digital platforms EQUIPMALL & NENYO.',
+    ogImage: `${ORIGIN}/og/og-facebook-linkedin-1200x630.jpg?v=${OG_V}`,
+    schemaType: 'WebPage',
+    h1: 'HORIZONXPERT — Multisector Commerce & Services Enterprise (Lomé, Togo)',
+    body: 'Registered in Togo in 2025 (RCCM TG-LFW-01-2025-A10-00914 · NIF 1002020014), HORIZONXPERT operates across trade & procurement, agro-industrial production, and professional services, and develops EQUIPMALL and NENYO.',
+  },
+  {
+    route: '/en/about',
+    lang: 'en',
+    ogLocale: 'en_US',
+    title: 'About HORIZONXPERT — Mission, Values, Vision & Governance (Lomé, Togo)',
+    description: 'Official profile of HORIZONXPERT, a registered Togolese sole proprietorship in Lomé: RCCM/NIF, Mission, Values, Vision, Objectives and 2018–2026 track record.',
+    ogImage: `${ORIGIN}/og/og-about-1200x630.jpg?v=${OG_V}`,
+    schemaType: 'AboutPage',
+    h1: 'About HORIZONXPERT — Registered Togolese Sole Proprietorship',
+    body: 'Based at Avédji / Adidogomé Wessomé, Carrefour 4e Zone, Lomé, Togo. Founder & Managing Director: ATTAH Sefa Kossi Joseph.',
+  },
+  {
+    route: '/en/founder',
+    lang: 'en',
+    ogLocale: 'en_US',
+    title: 'ATTAH Sefa Kossi Joseph — Beyond Barriers | Founder of HORIZONXPERT',
+    description: 'Entrepreneurial story of ATTAH Sefa Kossi Joseph, Founder of HORIZONXPERT in Lomé, Togo: resilience since 1998, written clarity, Togo–Mali track record and inclusive ambition.',
+    ogImage: `${ORIGIN}/og/og-founder-1200x630.jpg?v=${OG_V}`,
+    schemaType: 'ProfilePage',
+    h1: 'Beyond Barriers: Building Opportunities, Creating Value — ATTAH Sefa Kossi Joseph',
+    body: 'Founder and Managing Director of HORIZONXPERT (Lomé, Togo), turning bilateral hearing loss since 1998 into documentary rigor, multi-field entrepreneurship and inclusive digital platforms.',
+  },
+  {
+    route: '/en/press',
+    lang: 'en',
+    ogLocale: 'en_US',
+    title: 'Press Room & Official Media Kit — HORIZONXPERT (Lomé, Togo)',
+    description: 'Verified corporate fact sheet (RCCM/NIF), copyable founder biographies and official brand assets for media, donors and institutional partners.',
+    ogImage: `${ORIGIN}/og/og-about-1200x630.jpg?v=${OG_V}`,
+    schemaType: 'WebPage',
+    h1: 'HORIZONXPERT Press Room & Official Media Kit',
+    body: 'Official legal facts, verified biographies of ATTAH Sefa Kossi Joseph, logos and institutional visuals for press and partners.',
+  },
+  {
+    route: '/en/projects',
+    lang: 'en',
+    ogLocale: 'en_US',
+    title: 'Project Hub — EQUIPMALL Pilot, NENYO & Sector Initiatives | HORIZONXPERT',
+    description: 'Explore HORIZONXPERT projects by real maturity stage: EQUIPMALL Lomé hybrid equipment mall pilot (88M FCFA) and NENYO territorial platform.',
+    ogImage: `${ORIGIN}/og/og-facebook-linkedin-1200x630.jpg?v=${OG_V}`,
+    schemaType: 'CollectionPage',
+    h1: 'HORIZONXPERT Project Hub — Real Maturity Portfolio',
+    body: 'Structured portfolio of projects across study, structuring, pilot and execution phases in West Africa.',
+  },
+  {
+    route: '/en/invest',
+    lang: 'en',
+    ogLocale: 'en_US',
+    title: 'Investors & Controlled Data Room — HORIZONXPERT (Lomé, Togo)',
+    description: 'Investor portal for HORIZONXPERT: EQUIPMALL Lomé pilot dossier (88M FCFA), partnership models and qualified Data Room access.',
+    ogImage: `${ORIGIN}/og/og-facebook-linkedin-1200x630.jpg?v=${OG_V}`,
+    schemaType: 'WebPage',
+    h1: 'Investors & Partnerships — HORIZONXPERT',
+    body: 'Transparent project dossiers, EQUIPMALL v3.15 pilot plan and partner engagement framework.',
+  },
+  {
+    route: '/es',
+    lang: 'es',
+    ogLocale: 'es_ES',
+    title: 'HORIZONXPERT — Comercio Internacional, Sourcing y Servicios Multisectoriales (Lomé, Togo)',
+    description: 'HORIZONXPERT (Lomé, Togo — RCCM TG-LFW-01-2025-A10-00914): empresa individual togolesa de comercio, equipamiento industrial, agroindustria, consultoría y plataformas EQUIPMALL y NENYO.',
+    ogImage: `${ORIGIN}/og/og-facebook-linkedin-1200x630.jpg?v=${OG_V}`,
+    schemaType: 'WebPage',
+    h1: 'HORIZONXPERT — Comercio y Servicios Multisectoriales en África Occidental',
+    body: 'Empresa individual registrada en Togo en 2025 (RCCM TG-LFW-01-2025-A10-00914 · NIF 1002020014), dedicada al sourcing internacional, equipamiento profesional y plataformas digitales EQUIPMALL y NENYO.',
+  },
+  {
+    route: '/pt',
+    lang: 'pt',
+    ogLocale: 'pt_PT',
+    title: 'HORIZONXPERT — Comércio Internacional, Sourcing e Serviços Multissetoriais (Lomé, Togo)',
+    description: 'HORIZONXPERT (Lomé, Togo — RCCM TG-LFW-01-2025-A10-00914): empresa individual togolesa de comércio, equipamentos industriais, agroindústria, consultoria e plataformas EQUIPMALL e NENYO.',
+    ogImage: `${ORIGIN}/og/og-facebook-linkedin-1200x630.jpg?v=${OG_V}`,
+    schemaType: 'WebPage',
+    h1: 'HORIZONXPERT — Comércio e Serviços Multissetoriais na África Ocidental',
+    body: 'Empresa individual registada no Togo em 2025 (RCCM TG-LFW-01-2025-A10-00914 · NIF 1002020014), dedicada ao sourcing internacional, equipamentos profissionais e plataformas digitais EQUIPMALL e NENYO.',
+  }
 ];
 
 function escapeAttr(str) {
@@ -218,7 +315,7 @@ function buildRouteJsonLd(item) {
       url,
       name: item.title,
       description: item.description,
-      inLanguage: 'fr',
+      inLanguage: item.lang || 'fr',
       isPartOf: { '@id': `${ORIGIN}/#website` },
       about: { '@id': `${ORIGIN}/#organization` },
     },
@@ -261,6 +358,10 @@ let count = 0;
 for (const item of ROUTES) {
   const url = `${ORIGIN}${item.route}`;
   let html = baseHtml;
+  const lang = item.lang || 'fr';
+  const ogLocale = item.ogLocale || 'fr_FR';
+  html = html.replace('<html lang="fr"', `<html lang="${lang}"`);
+  html = html.replace(/<meta property="og:locale" content="[^"]*"\s*\/?>/, `<meta property="og:locale" content="${ogLocale}"/>`);
 
   html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeAttr(item.title)}</title>`);
   html = html.replace(/<meta name="description" content="[^"]*"\s*\/?>/, `<meta name="description" content="${escapeAttr(item.description)}"/>`);

@@ -5,7 +5,23 @@ import {supportedLocales,getLocaleCopy,type LocaleCode,type LocaleCopy} from './
 const isLocale = (value: string | null | undefined): value is LocaleCode =>
   !!value && supportedLocales.includes(value as LocaleCode);
 
+function detectUrlLocale(): LocaleCode | null {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const q = params.get('lang')?.toLowerCase();
+    if (isLocale(q)) return q;
+    const firstSeg = window.location.pathname.split('/').filter(Boolean)[0]?.toLowerCase();
+    if (isLocale(firstSeg)) return firstSeg;
+  } catch {
+    // Ignore SSR/privacy restrictions.
+  }
+  return null;
+}
+
 function initialLocale(): LocaleCode {
+  const fromUrl = detectUrlLocale();
+  if (fromUrl) return fromUrl;
+
   try {
     const saved = localStorage.getItem('hx-language');
     if (isLocale(saved)) return saved;

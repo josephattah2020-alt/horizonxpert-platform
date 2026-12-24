@@ -1,0 +1,125 @@
+/* HORIZONXPERT V6.7 — Official Master Brand Identity (Royal Navy + Amber-Orange) + WCAG 2.2 AA */
+:root {
+  --hx-brand-navy: #061a4a;
+  --hx-brand-royal: #0a2972;
+  --hx-brand-amber: #e87a1e;
+  --hx-brand-gold: #f59e0b;
+  --hx-brand-surface: #f6f8fc;
+}
+
+/* Splash screen aligned 100% with official dark logo (1003345903.png) */
+.hx-splash-overlay {
+  background: radial-gradient(circle at 50% 42%, #062578 0%, #03154a 58%, #020c2c 100%) !important;
+  transition: opacity 0.3s ease, transform 0.3s ease !important;
+}
+.hx-splash-ambient {
+  background: radial-gradient(circle, rgba(245, 130, 31, 0.24) 0%, rgba(10, 41, 114, 0.18) 46%, rgba(2, 12, 44, 0) 72%) !important;
+}
+.hx-splash-wordmark-official .hx-gold {
+  color: #f5821f !important;
+}
+.hx-splash-loader-bar {
+  background: linear-gradient(90deg, #f5821f 0%, #ffaa00 100%) !important;
+}
+
+/* WCAG 2.2 AA Skip Link & High-Contrast Focus */
+.hx-skip-link {
+  position: absolute;
+  top: -120px;
+  left: 16px;
+  z-index: 9999;
+  background: #061a4a;
+  color: #ffffff;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+  border: 2px solid #f5821f;
+  transition: top 0.15s ease;
+}
+.hx-skip-link:focus {
+  top: 12px;
+}
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid #f5821f !important;
+  outline-offset: 2px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* 3-Division Grouping Header on /divisions */
+.hx67-division-group {
+  margin-bottom: 42px;
+}
+.hx67-division-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px 20px;
+  padding-bottom: 12px;
+  margin-bottom: 20px;
+  border-bottom: 2px solid rgba(6, 26, 74, 0.12);
+}
+.hx67-division-kicker {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #e87a1e;
+  margin-bottom: 4px;
+}
+.hx67-division-header h2 {
+  margin: 0;
+  font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+  color: #061a4a;
+}
+.hx67-division-header p {
+  margin: 4px 0 0;
+  font-size: 14.5px;
+  color: #47586c;
+  max-width: 680px;
+}
+
+/* Balanced height mobile footer carousel (2-column compact links, zero empty void) */
+@media (max-width: 860px) {
+  footer .footer-main {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory !important;
+    -webkit-overflow-scrolling: touch;
+    align-items: stretch !important;
+    gap: 14px !important;
+    padding-bottom: 12px !important;
+  }
+  footer .footer-main > * {
+    flex: 0 0 86vw !important;
+    max-width: 340px !important;
+    scroll-snap-align: start !important;
+    padding: 16px !important;
+    box-sizing: border-box !important;
+    min-height: 0 !important;
+  }
+  footer .footer-links {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px 12px !important;
+    align-content: start !important;
+  }
+  footer .footer-links a {
+    font-size: 13px !important;
+    line-height: 1.3 !important;
+    padding: 2px 0 !important;
+  }
+}

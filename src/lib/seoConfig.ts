@@ -1,6 +1,6 @@
 export const SITE_ORIGIN = 'https://horizonxpert-portal.phattah6.workers.dev';
 export const SITE_NAME = 'HORIZONXPERT';
-export const OG_VERSION = '6.5.0';
+export const OG_VERSION = '6.7.0';
 
 export const OG_IMAGES = {
   default: `${SITE_ORIGIN}/og/og-facebook-linkedin-1200x630.jpg?v=${OG_VERSION}`,
@@ -53,8 +53,8 @@ export const ROUTE_SEO_CONFIG: Record<string, RouteSeoEntry> = {
   },
   '/about': {
     path: '/about',
-    titleFr: 'À propos d’HORIZONXPERT — MIVAVO, Gouvernance & Genèse 2018–2026 (Lomé, Togo)',
-    titleEn: 'About HORIZONXPERT — MIVAVO, Governance & 2018–2026 Genesis (Lomé, Togo)',
+    titleFr: 'À propos d’HORIZONXPERT — Mission, Valeurs, Vision & Gouvernance (Lomé, Togo)',
+    titleEn: 'About HORIZONXPERT — Mission, Values, Vision & Governance (Lomé, Togo)',
     descriptionFr:
       'Identité officielle d’HORIZONXPERT (RCCM TG-LFW-01-2025-A10-00914, NIF 1002020014), Mission, Valeurs, Vision, Objectifs (MIVAVO), Genèse 2018–2026 et gouvernance.',
     descriptionEn:
