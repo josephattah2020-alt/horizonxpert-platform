@@ -93,10 +93,10 @@ export default function Layout() {
       </a>
       <div className="utility">
         <div className="container">
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-            <span>{copy.utility}</span>
-            <span style={{ opacity: 0.85, fontSize: 11.5 }}>· {country.flag} {locale === 'fr' ? country.countryNameFr : country.countryNameEn} ({currency})</span>
-          </span>
+          <div className="hx-utility-left">
+            <span className="hx-utility-tagline">{copy.utility}</span>
+            <span className="hx-utility-geo">{country.flag} {locale === 'fr' ? country.countryNameFr : country.countryNameEn} · {currency}</span>
+          </div>
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: 16 }}>
             <Link to="/account">
               <UserRound size={13} />
