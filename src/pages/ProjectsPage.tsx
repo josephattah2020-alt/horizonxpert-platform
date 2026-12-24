@@ -13,6 +13,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { useLanguage } from '../lib/Language';
+import { useCurrency } from '../lib/CurrencyContext';
 import { ECOSYSTEM_URLS } from '../lib/ecosystems';
 import {
   V4_BASELINE_PROJECTS,
@@ -38,6 +39,7 @@ const LIFECYCLE_STEPS = [
 
 export default function ProjectsPage() {
   const { locale } = useLanguage();
+  const { formatFromXof } = useCurrency();
   const [projects, setProjects] = useState<V4ProjectItem[]>(V4_BASELINE_PROJECTS);
   const [selectedStatus, setSelectedStatus] = useState<'all' | V4ProjectStatus>('all');
   const [selectedPillar, setSelectedPillar] = useState<string>('all');
@@ -115,6 +117,60 @@ export default function ProjectsPage() {
             <Link to="/guide" className="hx61-tab-btn" style={{ textDecoration: 'none' }}>
               <BookOpen size={14} /> Guide pratique
             </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* PROJET PILOTE BAILLEURS & INVESTISSEURS : COMPLEXE AGRO-INDUSTRIEL INTÉGRÉ DES PLATEAUX */}
+      <section style={{ padding: '18px 0 6px' }}>
+        <div className="container">
+          <div
+            style={{
+              background: 'linear-gradient(135deg, #0032A8 0%, #010D38 100%)',
+              color: '#FFFFFF',
+              borderRadius: 18,
+              padding: '20px 22px',
+              border: '1px solid rgba(240,120,20,0.5)',
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+              gap: 18,
+              alignItems: 'center',
+            }}
+          >
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+              <span style={{ fontSize: 11, fontWeight: 800, color: '#F7B34D', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
+                {locale === 'fr' ? 'PROJET PILOTE EN LEVÉE DE FONDS · DATA ROOM 12 DOSSIERS' : 'FLAGSHIP FUNDRAISING PROJECT · 12-FOLDER DATA ROOM'}
+              </span>
+              <h2 style={{ margin: 0, fontSize: 'clamp(1.25rem, 2.5vw, 1.65rem)', color: '#FFFFFF' }}>
+                {locale === 'fr' ? 'Complexe Agro-Industriel Intégré des Plateaux' : 'Plateaux Integrated Agro-Industrial Complex'}
+              </h2>
+              <p style={{ margin: 0, fontSize: 13.5, color: '#DCE8FF', lineHeight: 1.55 }}>
+                {locale === 'fr'
+                  ? `Site : Danyi Wetrope (Préfecture de Danyi, Togo) · 32,5 ha projetés · Financement sollicité : ${formatFromXof(250_000_000, { compact: true })} (sur ${formatFromXof(312_500_000, { compact: true })} coût total) · DSCR cible 1,76×.`
+                  : `Site: Danyi Wetrope (Danyi Prefecture, Togo) · 32.5 ha projected · Financing sought: ${formatFromXof(250_000_000, { compact: true })} (of ${formatFromXof(312_500_000, { compact: true })} total cost) · Target DSCR 1.76×.`}
+              </p>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, paddingTop: 4 }}>
+                <Link
+                  to="/projects/agro-industrie-plateaux"
+                  className="button button-champagne"
+                  style={{ background: '#F07814', borderColor: '#F07814', color: '#FFFFFF', fontWeight: 700, padding: '9px 15px', fontSize: 13.5 }}
+                >
+                  {locale === 'fr' ? 'Explorer la fiche & les graphiques' : 'Explore Project & Charts'} <ArrowUpRight size={15} />
+                </Link>
+                <Link
+                  to="/invest?project=agro-industrie-plateaux&instrument=project_finance"
+                  className="button"
+                  style={{ background: 'rgba(255,255,255,0.12)', borderColor: 'rgba(255,255,255,0.3)', color: '#FFFFFF', padding: '9px 14px', fontSize: 13.5 }}
+                >
+                  {locale === 'fr' ? 'Accès Data Room sous NDA' : 'NDA Data Room Access'}
+                </Link>
+              </div>
+            </div>
+            <img
+              src="/visuals/agro-plateaux/campus-aerial.webp"
+              alt={locale === 'fr' ? 'Complexe Agro-Industriel Intégré des Plateaux' : 'Plateaux Integrated Agro-Industrial Complex'}
+              style={{ width: '100%', maxHeight: 195, objectFit: 'cover', borderRadius: 12, border: '1px solid rgba(255,255,255,0.2)', display: 'block' }}
+            />
           </div>
         </div>
       </section>
@@ -207,6 +263,11 @@ export default function ProjectsPage() {
                           {loc.need}
                         </div>
                         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 'auto', paddingTop: 6 }}>
+                          {project.slug === 'agro-industrie-plateaux' && (
+                            <Link to="/projects/agro-industrie-plateaux" style={{ fontWeight: 800, fontSize: 13, color: '#0032A8' }}>
+                              {locale === 'fr' ? 'Fiche complète' : 'Full showcase'} <ArrowUpRight size={13} />
+                            </Link>
+                          )}
                           <Link to={`/invest?project=${encodeURIComponent(project.slug)}`} style={{ fontWeight: 700, fontSize: 13 }}>
                             Demander le dossier <ArrowUpRight size={13} />
                           </Link>

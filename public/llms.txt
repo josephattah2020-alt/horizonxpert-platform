@@ -24,3 +24,10 @@
 ## Écosystèmes Numériques Opérés par HORIZONXPERT
 - [EQUIPMALL](https://equipmall-superapp.phattah6.workers.dev/): Plateforme phygitale B2B/B2C d'équipements professionnels et matériels techniques.
 - [NENYO](https://nenyo-sovereign-os.phattah6.workers.dev/): Plateforme numérique territoriale de services de proximité et d'inclusion économique.
+
+
+## Flagship Project — Complexe Agro-Industriel Intégré des Plateaux
+- URL: https://horizonxpert-portal.phattah6.workers.dev/projects/agro-industrie-plateaux
+- Site location: Danyi Wetrope, Préfecture de Danyi, Région des Plateaux, Togo
+- Scope: 32.5 ha projected (2.4026 ha owned surveyed + 30 ha long-term rural leases pending), solar drip irrigation (20 ha), on-site processing & distillation, 6 botanical product families.
+- Target financing: 250M XOF (of 312.5M XOF total cost), recommended Structure E (120m / 36m grace, min DSCR 1.76×) or Structure F blended finance (min DSCR 1.91×). 12-folder Data Room under NDA.

@@ -2,6 +2,7 @@ import React, { Suspense, lazy, useEffect } from 'react';
 import ReactDOM from 'react-dom/client';
 import { BrowserRouter, Routes, Route, useLocation, Navigate } from 'react-router-dom';
 import { LanguageProvider, useLanguage } from './lib/Language';
+import { CurrencyProvider } from './lib/CurrencyContext';
 import { resolveRouteSeo } from './lib/seoConfig';
 import './styles.css';
 import './hx-horizontal-rails.css';
@@ -22,6 +23,7 @@ const CrowdfundingPage = lazy(() => import('./pages/CrowdfundingPage'));
 const AdsPage = lazy(() => import('./pages/AdsPage'));
 const InvestmentPage = lazy(() => import('./pages/InvestmentPage'));
 const ProjectsPage = lazy(() => import('./pages/ProjectsPage'));
+const AgroPlateauxProjectPage = lazy(() => import('./pages/AgroPlateauxProjectPage'));
 const NewsPage = lazy(() => import('./pages/NewsPage'));
 import PublicServicesPage from './components/PublicServices';
 const EcosystemHubPage = lazy(() => import('./pages/EcosystemHubPage'));
@@ -89,102 +91,107 @@ function Metadata() {
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <LanguageProvider>
-      <BrowserRouter>
-        <HorizonXpertSplash />
-        <Metadata />
-        <Routes>
-          <Route
-            path="admin"
-            element={
-              <Suspense fallback={<RouteLoading />}>
-                <AdminControlCenter />
-              </Suspense>
-            }
-          />
-          <Route
-            element={
-              <Suspense fallback={<RouteLoading />}>
-                <Layout />
-              </Suspense>
-            }
-          >
-            <Route index element={<Home />} />
-            <Route path="about" element={<ContentPage kind="about" />} />
-            <Route path="founder" element={<Suspense fallback={<RouteLoading />}><FounderStoryPage /></Suspense>} />
-            <Route path="our-story" element={<Suspense fallback={<RouteLoading />}><FounderStoryPage /></Suspense>} />
-            <Route path="press" element={<Suspense fallback={<RouteLoading />}><PressKitPage /></Suspense>} />
-            <Route path="divisions" element={<DivisionsPage />} />
-            <Route path="projects" element={<ProjectsPage />} />
-            <Route path="ecosystems" element={<EcosystemHubPage />} />
-            <Route path="divisions/:slug" element={<DivisionPage />} />
-            <Route path="modules" element={<Navigate to="/solutions" replace />} />
-            <Route path="modules/:code" element={<Navigate to="/solutions" replace />} />
-            <Route path="global-trade" element={<DivisionPage trade />} />
-            <Route path="equipmall" element={<ContentPage kind="equipmall" />} />
-            <Route path="solutions" element={<PublicServicesPage />} />
-            <Route path="partners" element={<Suspense fallback={<RouteLoading />}><PartnersPage /></Suspense>} />
-            <Route path="news" element={<NewsPage />} />
-            <Route path="contact" element={<Contact />} />
-            <Route path="faq" element={<Suspense fallback={<RouteLoading />}><FaqGuidePage initialTab="faq" /></Suspense>} />
-            <Route path="guide" element={<Suspense fallback={<RouteLoading />}><FaqGuidePage initialTab="guide" /></Suspense>} />
-            <Route path="search" element={<SearchPage />} />
-            <Route path="content/:slug" element={<ContentDetail />} />
-            <Route path="requests" element={<RequestsPage />} />
+      <CurrencyProvider>
+        <BrowserRouter>
+          <HorizonXpertSplash />
+          <Metadata />
+          <Routes>
             <Route
-              path="crowdfunding/equipmall-lome" element={<Suspense fallback={<RouteLoading />}><CrowdfundingPage /></Suspense>} />
-            <Route path="crowdfunding"
+              path="admin"
               element={
                 <Suspense fallback={<RouteLoading />}>
-                  <CrowdfundingPage />
+                  <AdminControlCenter />
                 </Suspense>
               }
             />
             <Route
-              path="ads"
               element={
                 <Suspense fallback={<RouteLoading />}>
-                  <AdsPage />
+                  <Layout />
                 </Suspense>
               }
-            />
-            <Route path="invest" element={<InvestmentPage />} />
-            <Route
-              path="mentions-legales"
-              element={
-                <Suspense fallback={<RouteLoading />}>
-                  <LegalPage kind="legal" />
-                </Suspense>
-              }
-            />
-            <Route
-              path="confidentialite"
-              element={
-                <Suspense fallback={<RouteLoading />}>
-                  <LegalPage kind="privacy" />
-                </Suspense>
-              }
-            />
-            <Route
-              path="cgu"
-              element={
-                <Suspense fallback={<RouteLoading />}>
-                  <LegalPage kind="terms" />
-                </Suspense>
-              }
-            />
-            <Route path="en" element={<Home />} />
-            <Route path="en/about" element={<ContentPage kind="about" />} />
-            <Route path="en/founder" element={<Suspense fallback={<RouteLoading />}><FounderStoryPage /></Suspense>} />
-            <Route path="en/press" element={<Suspense fallback={<RouteLoading />}><PressKitPage /></Suspense>} />
-            <Route path="en/projects" element={<ProjectsPage />} />
-            <Route path="en/invest" element={<InvestmentPage />} />
-            <Route path="es" element={<Home />} />
-            <Route path="pt" element={<Home />} />
-            <Route path="account" element={<Workspace />} />
-            <Route path="*" element={<NotFound />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
+            >
+              <Route index element={<Home />} />
+              <Route path="about" element={<ContentPage kind="about" />} />
+              <Route path="founder" element={<Suspense fallback={<RouteLoading />}><FounderStoryPage /></Suspense>} />
+              <Route path="our-story" element={<Suspense fallback={<RouteLoading />}><FounderStoryPage /></Suspense>} />
+              <Route path="press" element={<Suspense fallback={<RouteLoading />}><PressKitPage /></Suspense>} />
+              <Route path="divisions" element={<DivisionsPage />} />
+              <Route path="projects" element={<ProjectsPage />} />
+              <Route path="projects/agro-industrie-plateaux" element={<Suspense fallback={<RouteLoading />}><AgroPlateauxProjectPage /></Suspense>} />
+              <Route path="projects/danyi-wetrope" element={<Navigate to="/projects/agro-industrie-plateaux" replace />} />
+              <Route path="ecosystems" element={<EcosystemHubPage />} />
+              <Route path="divisions/:slug" element={<DivisionPage />} />
+              <Route path="modules" element={<Navigate to="/solutions" replace />} />
+              <Route path="modules/:code" element={<Navigate to="/solutions" replace />} />
+              <Route path="global-trade" element={<DivisionPage trade />} />
+              <Route path="equipmall" element={<ContentPage kind="equipmall" />} />
+              <Route path="solutions" element={<PublicServicesPage />} />
+              <Route path="partners" element={<Suspense fallback={<RouteLoading />}><PartnersPage /></Suspense>} />
+              <Route path="news" element={<NewsPage />} />
+              <Route path="contact" element={<Contact />} />
+              <Route path="faq" element={<Suspense fallback={<RouteLoading />}><FaqGuidePage initialTab="faq" /></Suspense>} />
+              <Route path="guide" element={<Suspense fallback={<RouteLoading />}><FaqGuidePage initialTab="guide" /></Suspense>} />
+              <Route path="search" element={<SearchPage />} />
+              <Route path="content/:slug" element={<ContentDetail />} />
+              <Route path="requests" element={<RequestsPage />} />
+              <Route
+                path="crowdfunding/equipmall-lome" element={<Suspense fallback={<RouteLoading />}><CrowdfundingPage /></Suspense>} />
+              <Route path="crowdfunding"
+                element={
+                  <Suspense fallback={<RouteLoading />}>
+                    <CrowdfundingPage />
+                  </Suspense>
+                }
+              />
+              <Route
+                path="ads"
+                element={
+                  <Suspense fallback={<RouteLoading />}>
+                    <AdsPage />
+                  </Suspense>
+                }
+              />
+              <Route path="invest" element={<InvestmentPage />} />
+              <Route
+                path="mentions-legales"
+                element={
+                  <Suspense fallback={<RouteLoading />}>
+                    <LegalPage kind="legal" />
+                  </Suspense>
+                }
+              />
+              <Route
+                path="confidentialite"
+                element={
+                  <Suspense fallback={<RouteLoading />}>
+                    <LegalPage kind="privacy" />
+                  </Suspense>
+                }
+              />
+              <Route
+                path="cgu"
+                element={
+                  <Suspense fallback={<RouteLoading />}>
+                    <LegalPage kind="terms" />
+                  </Suspense>
+                }
+              />
+              <Route path="en" element={<Home />} />
+              <Route path="en/about" element={<ContentPage kind="about" />} />
+              <Route path="en/founder" element={<Suspense fallback={<RouteLoading />}><FounderStoryPage /></Suspense>} />
+              <Route path="en/press" element={<Suspense fallback={<RouteLoading />}><PressKitPage /></Suspense>} />
+              <Route path="en/projects" element={<ProjectsPage />} />
+              <Route path="en/projects/agro-industrie-plateaux" element={<Suspense fallback={<RouteLoading />}><AgroPlateauxProjectPage /></Suspense>} />
+              <Route path="en/invest" element={<InvestmentPage />} />
+              <Route path="es" element={<Home />} />
+              <Route path="pt" element={<Home />} />
+              <Route path="account" element={<Workspace />} />
+              <Route path="*" element={<NotFound />} />
+            </Route>
+          </Routes>
+        </BrowserRouter>
+      </CurrencyProvider>
     </LanguageProvider>
   </React.StrictMode>
 );

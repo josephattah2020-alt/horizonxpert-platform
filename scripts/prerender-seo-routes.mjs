@@ -123,6 +123,16 @@ const ROUTES = [
     body: 'Suivi transparent des projets en étude, structuration, pilote et exécution : EQUIPMALL (Pilote Lomé 88 M FCFA) et NENYO.',
   },
   {
+    route: '/projects/agro-industrie-plateaux',
+    title: 'Complexe Agro-Industriel Intégré des Plateaux — Financement & Data Room | HORIZONXPERT',
+    description: 'Projet agro-industriel intégré sur le site de Danyi Wetrope (Préfecture de Danyi, Togo) : 32,5 ha projetés, 250 M FCFA sollicités, 6 filières végétales, DSCR cible 1,76× et Data Room 12 dossiers sous NDA.',
+    ogImage: `${ORIGIN}/og/og-agro-industrie-plateaux-1200x630.jpg?v=${OG_V}`,
+    schemaType: 'WebPage',
+    h1: 'Complexe Agro-Industriel Intégré des Plateaux',
+    body: 'Implanté à Danyi Wetrope (Préfecture de Danyi, Région des Plateaux, Togo) : 32,5 ha projetés, unité de transformation inox & alambic 100 L, 6 familles de plantes médicinales, aromatiques et nutritionnelles, Data Room 12 dossiers sous NDA.',
+  },
+
+  {
     route: '/crowdfunding/equipmall-lome',
     title: 'Campagne Pilote EQUIPMALL Lomé (88 M FCFA) — Showroom Hybride 128 m² | HORIZONXPERT',
     description: 'Dossier de financement du projet pilote EQUIPMALL à Lomé : budget 88 000 000 FCFA, showroom hybride 128 m², 20 à 60 emplois, prévisions financières et transparence budgétaire.',
@@ -267,6 +277,18 @@ const ROUTES = [
     h1: 'HORIZONXPERT Project Hub — Real Maturity Portfolio',
     body: 'Structured portfolio of projects across study, structuring, pilot and execution phases in West Africa.',
   },
+  {
+    route: '/en/projects/agro-industrie-plateaux',
+    lang: 'en',
+    ogLocale: 'en_US',
+    title: 'Plateaux Integrated Agro-Industrial Complex — Financing & Data Room | HORIZONXPERT',
+    description: 'Integrated agro-industrial complex in Danyi Wetrope (Danyi Prefecture, Togo): 32.5 ha projected, 250M XOF financing sought, 6 botanical value chains, 1.76× target DSCR and 12-folder NDA Data Room.',
+    ogImage: `${ORIGIN}/og/og-agro-industrie-plateaux-1200x630.jpg?v=${OG_V}`,
+    schemaType: 'WebPage',
+    h1: 'Plateaux Integrated Agro-Industrial Complex',
+    body: 'Located in Danyi Wetrope (Danyi Prefecture, Plateaux Region, Togo): 32.5 ha projected, stainless processing & 100 L distillation unit, 6 medicinal/aromatic/nutritional plant families, 12-folder NDA Data Room.',
+  },
+
   {
     route: '/en/invest',
     lang: 'en',

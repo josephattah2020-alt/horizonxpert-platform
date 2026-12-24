@@ -2,8 +2,10 @@ import FooterExtras from './FooterExtras';
 import PortalAppChrome from './PortalAppChrome';
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
-import { ArrowUpRight, ChevronDown, Globe2, Menu, X, UserRound, ArrowRight, Search, ShieldCheck } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, Globe2,
+  Coins, Menu, X, UserRound, ArrowRight, Search, ShieldCheck } from 'lucide-react';
 import { useLanguage } from '../lib/Language';
+import { CURRENCY_LIST, useCurrency, type CurrencyCode } from '../lib/CurrencyContext';
 import { HORIZONXPERT_CONTACT } from '../lib/contact';
 import { supportedLocales, localeLabels, localeFlags, type LocaleCode } from '../lib/hxTranslations';
 import { getPublicSearchCopy } from '../lib/publicSearch';
@@ -57,6 +59,7 @@ export function Brand() {
 
 export default function Layout() {
   const { t, locale, setLanguage } = useLanguage();
+  const { currency, setCurrency, country } = useCurrency();
   const [open, setOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const location = useLocation();
@@ -90,7 +93,10 @@ export default function Layout() {
       </a>
       <div className="utility">
         <div className="container">
-          <span>{copy.utility}</span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+            <span>{copy.utility}</span>
+            <span style={{ opacity: 0.85, fontSize: 11.5 }}>· {country.flag} {locale === 'fr' ? country.countryNameFr : country.countryNameEn} ({currency})</span>
+          </span>
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: 16 }}>
             <Link to="/account">
               <UserRound size={13} />
@@ -135,6 +141,22 @@ export default function Layout() {
                 {supportedLocales.map((code) => (
                   <option key={code} value={code}>
                     {localeFlags[code]} {localeLabels[code]}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="hx-language-picker hx-currency-picker" title={locale === 'fr' ? 'Devise d’affichage' : 'Display currency'}>
+              <Coins size={15} aria-hidden="true" />
+              <span className="hx-locale-code">{currency}</span>
+              <ChevronDown size={13} className="hx-locale-arrow" aria-hidden="true" />
+              <select
+                aria-label={locale === 'fr' ? 'Choisir la devise' : 'Choose currency'}
+                value={currency}
+                onChange={(event) => setCurrency(event.target.value as CurrencyCode)}
+              >
+                {CURRENCY_LIST.map((item) => (
+                  <option key={item.code} value={item.code}>
+                    {item.flag} {item.code} — {locale === 'fr' ? item.nameFr : item.nameEn}
                   </option>
                 ))}
               </select>

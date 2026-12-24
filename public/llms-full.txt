@@ -42,3 +42,10 @@
   R : Non. HORIZONXPERT réalise des prestations de commerce, d'approvisionnement, d'équipement et de conseil, et mobilise des partenaires uniquement pour ses propres projets (comme le showroom pilote EQUIPMALL à Lomé).
 - **Q: What is HORIZONXPERT?**
   A: HORIZONXPERT is a registered Togolese sole proprietorship (Lomé, Togo, RCCM TG-LFW-01-2025-A10-00914, NIF 1002020014) founded and directed by ATTAH Sefa Kossi Joseph, operating across multisector trade, procurement, agro-processing, and professional services, and operating the EQUIPMALL and NENYO digital platforms.
+
+
+## Flagship Project — Complexe Agro-Industriel Intégré des Plateaux
+- URL: https://horizonxpert-portal.phattah6.workers.dev/projects/agro-industrie-plateaux
+- Site location: Danyi Wetrope, Préfecture de Danyi, Région des Plateaux, Togo
+- Scope: 32.5 ha projected (2.4026 ha owned surveyed + 30 ha long-term rural leases pending), solar drip irrigation (20 ha), on-site processing & distillation, 6 botanical product families.
+- Target financing: 250M XOF (of 312.5M XOF total cost), recommended Structure E (120m / 36m grace, min DSCR 1.76×) or Structure F blended finance (min DSCR 1.91×). 12-folder Data Room under NDA.

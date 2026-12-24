@@ -1,4 +1,4 @@
-import {createContext,useContext,useState,useEffect,type ReactNode} from 'react';
+import {createContext,useContext,useState,useEffect,useCallback,type ReactNode} from 'react';
 import type {Language} from './content';
 import {supportedLocales,getLocaleCopy,type LocaleCode,type LocaleCopy} from './hxTranslations';
 
@@ -44,6 +44,8 @@ interface LanguageContextValue {
   locale: LocaleCode;
   t: LocaleCopy;
   setLanguage: (locale: LocaleCode) => void;
+  /** Gently aligns language to visitor's detected official country language unless URL or user already selected one. */
+  setAutoLanguage: (locale: LocaleCode) => void;
 }
 
 const Context = createContext<LanguageContextValue>({
@@ -51,6 +53,7 @@ const Context = createContext<LanguageContextValue>({
   locale: 'fr',
   t: getLocaleCopy('fr'),
   setLanguage: () => {},
+  setAutoLanguage: () => {},
 });
 
 export function LanguageProvider({children}:{children:ReactNode}) {
@@ -68,8 +71,30 @@ export function LanguageProvider({children}:{children:ReactNode}) {
     }
   },[locale]);
 
+  const setLanguage = useCallback((nextLocale: LocaleCode) => {
+    if (!isLocale(nextLocale)) return;
+    setLocale(nextLocale);
+    try {
+      localStorage.setItem('hx-language', nextLocale);
+      localStorage.setItem('hx-language-manual', '1');
+    } catch {
+      // Optional storage.
+    }
+  }, []);
+
+  const setAutoLanguage = useCallback((detectedLocale: LocaleCode) => {
+    if (!isLocale(detectedLocale)) return;
+    if (detectUrlLocale()) return;
+    try {
+      if (localStorage.getItem('hx-language-manual') === '1') return;
+    } catch {
+      // Ignore storage restrictions.
+    }
+    setLocale(detectedLocale);
+  }, []);
+
   return (
-    <Context.Provider value={{language,locale,t,setLanguage:setLocale}}>
+    <Context.Provider value={{language,locale,t,setLanguage,setAutoLanguage}}>
       {children}
     </Context.Provider>
   );

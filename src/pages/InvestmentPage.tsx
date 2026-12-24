@@ -18,6 +18,7 @@ import { useLanguage } from '../lib/Language';
 import HxHorizontalRail from '../components/HxHorizontalRail';
 import { InvestorInstrumentsMatrix } from '../components/HxVisualShowcase';
 import { HORIZONXPERT_CONTACT } from '../lib/contact';
+import { AGRO_PLATEAUX_PROJECT } from '../data/agroPlateauxProject';
 import {
   V4_DATAROOM_DOCUMENTS,
   V4_INVESTOR_INSTRUMENTS,
@@ -39,7 +40,14 @@ export default function InvestmentPage() {
   const [searchParams] = useSearchParams();
   const initialProject = searchParams.get('project') || '';
 
-  const [selectedInstrument, setSelectedInstrument] = useState<V4FinancingInstrument>('project_finance');
+  const validInstruments: V4FinancingInstrument[] = ['equity', 'project_finance', 'equipment_finance', 'industrial_partnership', 'grant_program'];
+  const qInst = searchParams.get('instrument') as V4FinancingInstrument | null;
+  const [selectedInstrument, setSelectedInstrument] = useState<V4FinancingInstrument>(
+    qInst && validInstruments.includes(qInst) ? qInst : 'project_finance'
+  );
+  const [showAgroDataRoom, setShowAgroDataRoom] = useState<boolean>(
+    initialProject === 'agro-industrie-plateaux' || initialProject === 'danyi-wetrope'
+  );
   const [selectedDocs, setSelectedDocs] = useState<string[]>(['note-institutionnelle-horizonxpert']);
   const [fullName, setFullName] = useState('');
   const [organization, setOrganization] = useState('');
@@ -229,6 +237,105 @@ export default function InvestmentPage() {
               );
             })}
           </HxHorizontalRail></div>
+
+
+          {/* DATA ROOM SPÉCIFIQUE 12 DOSSIERS (A À L) — COMPLEXE AGRO-INDUSTRIEL INTÉGRÉ DES PLATEAUX */}
+          <div
+            className="hx-v4-card"
+            style={{
+              background: '#FFFFFF',
+              border: '1px solid #C8D9FA',
+              borderTop: '4px solid #0032A8',
+              marginBottom: 38,
+            }}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12, marginBottom: 14 }}>
+              <div>
+                <span style={{ fontSize: 11, fontWeight: 800, color: '#F07814', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
+                  {fr ? 'DATA ROOM PROJET PILOTE · 12 DOSSIERS DE DUE DILIGENCE (A À L)' : 'FLAGSHIP PROJECT DATA ROOM · 12 DUE DILIGENCE FOLDERS (A TO L)'}
+                </span>
+                <h3 style={{ margin: '4px 0 2px', fontSize: 19, color: '#010D38' }}>
+                  {fr ? AGRO_PLATEAUX_PROJECT.titleFr : AGRO_PLATEAUX_PROJECT.titleEn}
+                </h3>
+                <span style={{ fontSize: 12.5, color: '#475569' }}>
+                  {fr ? AGRO_PLATEAUX_PROJECT.localityFr : AGRO_PLATEAUX_PROJECT.localityEn}
+                </span>
+              </div>
+              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                <Link to="/projects/agro-industrie-plateaux" className="hx-v4-filter-btn" style={{ textDecoration: 'none' }}>
+                  {fr ? 'Voir la fiche projet' : 'View project page'} <ArrowUpRight size={13} />
+                </Link>
+                <button
+                  type="button"
+                  className={`hx-v4-filter-btn ${showAgroDataRoom ? 'is-active' : ''}`}
+                  onClick={() => setShowAgroDataRoom((v) => !v)}
+                >
+                  {showAgroDataRoom
+                    ? fr ? 'Masquer les 12 dossiers' : 'Hide 12 folders'
+                    : fr ? 'Afficher les 12 dossiers (A–L)' : 'Show 12 folders (A–L)'}
+                </button>
+              </div>
+            </div>
+
+            {showAgroDataRoom && (
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 12 }}>
+                {AGRO_PLATEAUX_PROJECT.dataRoomFolders.map((folder) => {
+                  const checked = selectedDocs.includes(folder.slug);
+                  const badgeBg =
+                    folder.status === 'delivered'
+                      ? '#ECFDF5'
+                      : folder.status === 'priority'
+                        ? '#FEF2F2'
+                        : folder.status === 'to_attach'
+                          ? '#EFF6FF'
+                          : '#F8FAFC';
+                  const badgeColor =
+                    folder.status === 'delivered'
+                      ? '#065F46'
+                      : folder.status === 'priority'
+                        ? '#991B1B'
+                        : folder.status === 'to_attach'
+                          ? '#1E40AF'
+                          : '#475569';
+                  return (
+                    <div
+                      key={folder.slug}
+                      style={{
+                        border: checked ? '1.5px solid #0032A8' : '1px solid #E2E8F0',
+                        borderRadius: 12,
+                        padding: 12,
+                        background: checked ? '#F5F8FF' : '#FFFFFF',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: 6,
+                      }}
+                    >
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6 }}>
+                        <span style={{ fontSize: 11, fontWeight: 800, background: badgeBg, color: badgeColor, padding: '3px 8px', borderRadius: 999 }}>
+                          {fr ? folder.statusLabelFr : folder.statusLabelEn}
+                        </span>
+                        <span style={{ fontSize: 10.5, fontWeight: 700, color: '#64748B' }}>
+                          {folder.access === 'nda_required' ? 'NDA' : fr ? 'Qualifié' : 'Qualified'}
+                        </span>
+                      </div>
+                      <strong style={{ fontSize: 13.5, color: '#010D38' }}>{fr ? folder.titleFr : folder.titleEn}</strong>
+                      <p style={{ margin: 0, fontSize: 12.2, color: '#475569', lineHeight: 1.45 }}>
+                        {fr ? folder.descFr : folder.descEn}
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => toggleDoc(folder.slug)}
+                        className={`hx-v4-filter-btn ${checked ? 'is-active' : ''}`}
+                        style={{ marginTop: 'auto', fontSize: 12, padding: '5px 10px' }}
+                      >
+                        {checked ? (fr ? 'Inclus dans ma demande ✓' : 'Included ✓') : fr ? 'Demander ce dossier' : 'Request folder'}
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
 
           {/* Formulaire exact Page 11 */}
           <div id="dataroom-request" className="hx-v4-form-panel">
