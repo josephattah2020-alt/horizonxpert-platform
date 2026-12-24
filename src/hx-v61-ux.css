@@ -321,3 +321,37 @@ html, body, #root, main {
   flex-wrap: wrap;
   gap: 8px;
 }
+
+/* V6.6.1 — Carrousel footer mobile équilibré (2 colonnes compactes, zéro vide) */
+@media (max-width: 860px) {
+  footer .footer-main {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory !important;
+    -webkit-overflow-scrolling: touch;
+    align-items: stretch !important;
+    gap: 14px !important;
+    padding-bottom: 12px !important;
+  }
+  footer .footer-main > * {
+    flex: 0 0 86vw !important;
+    max-width: 340px !important;
+    scroll-snap-align: start !important;
+    padding: 16px !important;
+    box-sizing: border-box !important;
+    min-height: 0 !important;
+  }
+  footer .footer-links {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px 12px !important;
+    align-content: start !important;
+  }
+  footer .footer-links a {
+    font-size: 13px !important;
+    line-height: 1.3 !important;
+    padding: 2px 0 !important;
+  }
+}
