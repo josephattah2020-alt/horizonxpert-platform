@@ -20,7 +20,7 @@ const ROUTES = [
     description: 'Identité officielle d’HORIZONXPERT (RCCM TG-LFW-01-2025-A10-00914, NIF 1002020014), Mission, Valeurs, Vision, Objectifs (MIVAVO), Genèse 2018–2026 et gouvernance.',
     ogImage: `${ORIGIN}/og/og-about-1200x630.jpg?v=${OG_V}`,
     schemaType: 'AboutPage',
-    h1: 'À propos d’HORIZONXPERT — Entreprise de commerce et de services multisectoriels',
+    h1: 'À propos d’HORIZONXPERT — Entreprise individuelle de commerce et de services multisectoriels',
     body: 'Immatriculée au Togo en 2025 (RCCM TG-LFW-01-2025-A10-00914 · NIF 1002020014), basée à Avédji / Adidogomé Wessomé, Carrefour 4e Zone, Lomé, HORIZONXPERT s’organise autour de trois domaines : commerce et approvisionnement, production et transformation, services et solutions professionnelles.',
   },
   {

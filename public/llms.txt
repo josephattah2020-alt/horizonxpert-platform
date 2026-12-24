@@ -4,7 +4,7 @@
 
 ## Identité légale & contacts officiels
 - Raison sociale : HORIZONXPERT
-- Statut : Entreprise de commerce et de services multisectoriels
+- Statut juridique : Entreprise individuelle de commerce et de services multisectoriels
 - Immatriculation : 2025 (Lomé, Togo)
 - RCCM : TG-LFW-01-2025-A10-00914
 - NIF : 1002020014
@@ -28,4 +28,4 @@
 ## Entités & plateformes liées
 - **EQUIPMALL** : plateforme numérique B2B/B2C d'équipements professionnels, matériaux et sourcing (pilote Lomé en structuration) — https://equipmall-superapp.phattah6.workers.dev/
 - **NENYO** : écosystème numérique territorial en déploiement progressif — https://nenyo-sovereign-os.phattah6.workers.dev/
-- **SEFA GLOBAL SERVICES** : entreprise immatriculée au Mali (RCCM MA.BKO.2019.A.13910), présence opérationnelle sur le corridor Togo–Mali.
+- **SEFA GLOBAL SERVICES** : entreprise individuelle immatriculée au Mali (RCCM MA.BKO.2019.A.13910), présence opérationnelle sur le corridor Togo–Mali.

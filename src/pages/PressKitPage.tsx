@@ -23,7 +23,7 @@ export default function PressKitPage() {
         {
           id: 'bio-short',
           label: 'Biographie courte (LinkedIn, conférences, Google Business Profile)',
-          text: "ATTAH Sefa Kossi Joseph est le fondateur et Directeur Général d'HORIZONXPERT, entreprise togolaise de commerce et de services multisectoriels basée à Lomé (RCCM TG-LFW-01-2025-A10-00914). Fort d'un parcours terrain depuis 2018 entre le Togo, le Mali et les marchés internationaux, il structure des solutions d'approvisionnement en équipements professionnels et développe les plateformes numériques EQUIPMALL et NENYO. Confronté à une déficience auditive bilatérale depuis 1998, il place la précision écrite, la rigueur documentaire et l'inclusion économique au cœur de sa démarche entrepreneuriale.",
+          text: "ATTAH Sefa Kossi Joseph est le fondateur et Directeur Général d'HORIZONXPERT, entreprise individuelle togolaise de commerce et de services multisectoriels basée à Lomé (RCCM TG-LFW-01-2025-A10-00914). Fort d'un parcours terrain depuis 2018 entre le Togo, le Mali et les marchés internationaux, il structure des solutions d'approvisionnement en équipements professionnels et développe les plateformes numériques EQUIPMALL et NENYO. Confronté à une déficience auditive bilatérale depuis 1998, il place la précision écrite, la rigueur documentaire et l'inclusion économique au cœur de sa démarche entrepreneuriale.",
         },
         {
           id: 'bio-long',
@@ -33,7 +33,7 @@ export default function PressKitPage() {
         {
           id: 'company-pitch',
           label: 'Présentation officielle d’HORIZONXPERT (texte certifié)',
-          text: "Immatriculée au Togo en 2025 (RCCM TG-LFW-01-2025-A10-00914 · NIF 1002020014) et basée à Avédji / Adidogomé Wessomé (Carrefour 4e Zone, Lomé), HORIZONXPERT est une entreprise de commerce et de services multisectoriels structurée autour de trois grands axes : commerce et approvisionnement, production et transformation, services et solutions professionnelles. Elle prépare et déploie progressivement ses projets et plateformes numériques dédiées — notamment EQUIPMALL (équipements professionnels et sourcing) et NENYO (écosystème numérique territorial) — en lien avec des partenaires commerciaux, techniques et financiers en Afrique de l'Ouest et à l'international.",
+          text: "Immatriculée au Togo en 2025 (RCCM TG-LFW-01-2025-A10-00914 · NIF 1002020014) et basée à Avédji / Adidogomé Wessomé (Carrefour 4e Zone, Lomé), HORIZONXPERT est une entreprise individuelle de commerce et de services multisectoriels structurée autour de trois grands axes : commerce et approvisionnement, production et transformation, services et solutions professionnelles. Elle prépare et déploie progressivement ses projets et plateformes numériques dédiées — notamment EQUIPMALL (équipements professionnels et sourcing) et NENYO (écosystème numérique territorial) — en lien avec des partenaires commerciaux, techniques et financiers en Afrique de l'Ouest et à l'international.",
         },
       ]
     : [
@@ -118,7 +118,7 @@ export default function PressKitPage() {
               <div>
                 <div style={{ fontSize: 12, fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>{isFr ? 'Raison sociale & activité' : 'Legal Name & Activity'}</div>
                 <div style={{ fontWeight: 700, color: '#0b1f3a', marginTop: 4 }}>HORIZONXPERT</div>
-                <div style={{ color: '#47586c', marginTop: 2 }}>{isFr ? 'Entreprise de commerce et de services multisectoriels (enregistrée en 2025)' : 'Multisector commerce and services enterprise (registered 2025)'}</div>
+                <div style={{ color: '#47586c', marginTop: 2 }}>{isFr ? 'Entreprise individuelle de commerce et de services multisectoriels (immatriculée en 2025)' : 'Sole proprietorship — multisector commerce and services enterprise (registered 2025)'}</div>
               </div>
               <div>
                 <div style={{ fontSize: 12, fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>{isFr ? 'Immatriculation Togo' : 'Togo Registration'}</div>
