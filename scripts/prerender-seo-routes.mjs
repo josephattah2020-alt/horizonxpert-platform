@@ -17,7 +17,7 @@ const ROUTES = [
   {
     route: '/about',
     title: 'À propos d’HORIZONXPERT — Mission, Valeurs, Vision & Gouvernance (Lomé, Togo)',
-    description: 'Identité officielle d’HORIZONXPERT (RCCM TG-LFW-01-2025-A10-00914, NIF 1002020014), Mission, Valeurs, Vision, Objectifs (MIVAVO), Genèse 2018–2026 et gouvernance.',
+    description: 'Identité officielle d’HORIZONXPERT (RCCM TG-LFW-01-2025-A10-00914, NIF 1002020014), Mission, Valeurs, Vision, Objectifs, Genèse 2018–2026 et gouvernance.',
     ogImage: `${ORIGIN}/og/og-about-1200x630.jpg?v=${OG_V}`,
     schemaType: 'AboutPage',
     h1: 'À propos d’HORIZONXPERT — Entreprise individuelle de commerce et de services multisectoriels',

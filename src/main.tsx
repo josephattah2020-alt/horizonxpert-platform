@@ -9,6 +9,7 @@ import './hx-v3-overhaul.css';
 import './hx-v4-design-system.css';
 import './hx-v61-ux.css';
 import './hx-v63-editorial.css';
+import './hx-v67-brand.css';
 import Layout from './components/Layout';
 import HorizonXpertSplash from './components/HorizonXpertSplash';
 import Home from './pages/Home';
@@ -130,7 +131,8 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
             <Route path="content/:slug" element={<ContentDetail />} />
             <Route path="requests" element={<RequestsPage />} />
             <Route
-              path="crowdfunding"
+              path="crowdfunding/equipmall-lome" element={<Suspense fallback={<RouteLoading />}><CrowdfundingPage /></Suspense>} />
+            <Route path="crowdfunding"
               element={
                 <Suspense fallback={<RouteLoading />}>
                   <CrowdfundingPage />
@@ -170,6 +172,14 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
                 </Suspense>
               }
             />
+            <Route path="en" element={<Home />} />
+            <Route path="en/about" element={<ContentPage kind="about" />} />
+            <Route path="en/founder" element={<Suspense fallback={<RouteLoading />}><FounderStoryPage /></Suspense>} />
+            <Route path="en/press" element={<Suspense fallback={<RouteLoading />}><PressKitPage /></Suspense>} />
+            <Route path="en/projects" element={<ProjectsPage />} />
+            <Route path="en/invest" element={<InvestmentPage />} />
+            <Route path="es" element={<Home />} />
+            <Route path="pt" element={<Home />} />
             <Route path="account" element={<Workspace />} />
             <Route path="*" element={<NotFound />} />
           </Route>

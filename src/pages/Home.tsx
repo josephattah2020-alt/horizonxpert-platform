@@ -183,12 +183,12 @@ export default function Home() {
             <div>
               <span className="eyebrow">
                 <span className="hx-gold-line" />
-                {locale === 'fr' ? 'MIVAVO · GENÈSE & FONDATEUR' : 'MIVAVO · GENESIS & FOUNDER'}
+                {locale === 'fr' ? 'CAP STRATÉGIQUE · GENÈSE & FONDATEUR' : 'STRATEGIC DIRECTION · GENESIS & FOUNDER'}
               </span>
               <h2 style={{ margin: '6px 0 8px' }}>
                 {locale === 'fr'
                   ? 'Une vision claire, une genèse terrain (2018–2026) et un fondateur engagé.'
-                  : 'A clear MIVAVO framework, field genesis (2018–2026) and committed founder.'}
+                  : 'Clear Mission, Values, Vision & Objectives, field genesis (2018–2026) and committed founder.'}
               </h2>
               <p style={{ color: '#34445A', lineHeight: 1.65, margin: '0 0 14px' }}>
                 {locale === 'fr'
@@ -197,7 +197,7 @@ export default function Home() {
               </p>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
                 <Link to="/about#mivavo" className="button">
-                  {locale === 'fr' ? 'Découvrir notre MIVAVO' : 'Read our MIVAVO'} <ArrowUpRight size={15} />
+                  {locale === 'fr' ? 'Découvrir notre Cap Stratégique' : 'Read our Strategic Direction'} <ArrowUpRight size={15} />
                 </Link>
                 <Link to="/about#fondateur" className="button button-ghost">
                   {locale === 'fr' ? 'Genèse & Parcours du fondateur' : 'Genesis & Founder Bio'}

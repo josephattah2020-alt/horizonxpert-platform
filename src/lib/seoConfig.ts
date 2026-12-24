@@ -56,10 +56,10 @@ export const ROUTE_SEO_CONFIG: Record<string, RouteSeoEntry> = {
     titleFr: 'À propos d’HORIZONXPERT — Mission, Valeurs, Vision & Gouvernance (Lomé, Togo)',
     titleEn: 'About HORIZONXPERT — Mission, Values, Vision & Governance (Lomé, Togo)',
     descriptionFr:
-      'Identité officielle d’HORIZONXPERT (RCCM TG-LFW-01-2025-A10-00914, NIF 1002020014), Mission, Valeurs, Vision, Objectifs (MIVAVO), Genèse 2018–2026 et gouvernance.',
+      'Identité officielle d’HORIZONXPERT (RCCM TG-LFW-01-2025-A10-00914, NIF 1002020014), Mission, Valeurs, Vision, Objectifs, Genèse 2018–2026 et gouvernance.',
     descriptionEn:
-      'Official identity of HORIZONXPERT (RCCM TG-LFW-01-2025-A10-00914, NIF 1002020014), MIVAVO framework, 2018–2026 genesis and corporate governance.',
-    keywordsFr: `${CORE_KEYWORDS_FR}, MIVAVO HORIZONXPERT, ATTAH Sefa Kossi Joseph, RCCM Togo, NIF 1002020014`,
+      'Official identity of HORIZONXPERT (RCCM TG-LFW-01-2025-A10-00914, NIF 1002020014), Cap Stratégique framework, 2018–2026 genesis and corporate governance.',
+    keywordsFr: `${CORE_KEYWORDS_FR}, Cap Stratégique HORIZONXPERT, ATTAH Sefa Kossi Joseph, RCCM Togo, NIF 1002020014`,
     keywordsEn: `${CORE_KEYWORDS_EN}, Togolese enterprise, ATTAH Sefa Kossi Joseph, corporate governance`,
     ogImage: OG_IMAGES.about,
   },

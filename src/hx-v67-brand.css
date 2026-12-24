@@ -363,3 +363,89 @@ footer a:hover {
   color: var(--hx-muted);
   font-weight: 600;
 }
+
+
+/* ==========================================================================
+   V6.9 — ZOOM TACTILE LIBRE (PINCH-TO-ZOOM) & BARRE UTILITAIRE NON COUPÉE
+   ========================================================================== */
+html,
+body,
+#root,
+main,
+section,
+.hx-v4-hero {
+  touch-action: pan-x pan-y pinch-zoom !important;
+}
+
+.utility {
+  height: auto !important;
+  min-height: 36px !important;
+  padding: 6px 0 !important;
+  line-height: 1.25 !important;
+  overflow: visible !important;
+}
+
+.utility .container {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 16px !important;
+  height: auto !important;
+  min-height: 24px !important;
+}
+
+.utility a {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  font-size: 12px !important;
+  line-height: 1.25 !important;
+  padding: 2px 0 !important;
+  color: #FFD0A0 !important;
+  font-weight: 600 !important;
+  white-space: nowrap !important;
+}
+
+@media (max-width: 700px) {
+  .utility {
+    height: auto !important;
+    min-height: 34px !important;
+    padding: 6px 0 !important;
+  }
+  .utility .container {
+    justify-content: flex-end !important;
+    gap: 14px !important;
+  }
+  .utility a {
+    font-size: 11.5px !important;
+  }
+}
+
+/* Styles des 3 divisions officielles (classes hx67-*) */
+.hx67-division-group {
+  margin-bottom: 30px;
+}
+.hx67-division-header {
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--hx-border);
+}
+.hx67-division-kicker {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--hx-orange);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.hx67-division-header h2 {
+  margin: 0 0 4px 0;
+  font-size: 1.25rem;
+  color: var(--hx-royal);
+}
+.hx67-division-header p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--hx-muted);
+}

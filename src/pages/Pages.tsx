@@ -101,6 +101,7 @@ export function Contact() {
   const [country, setCountry] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
+  const [commPref, setCommPref] = useState('written_email');
   const [topic, setTopic] = useState(() => new URLSearchParams(window.location.search).get('topic') || '');
   const [message, setMessage] = useState('');
   const [consent, setConsent] = useState(false);
@@ -114,6 +115,7 @@ export function Contact() {
       organization ? `Organisation: ${organization}` : '',
       country ? `Pays: ${country}` : '',
       phone ? `Téléphone: ${phone}` : '',
+      `Préférence de communication: ${commPref}`,
       message,
     ]
       .filter(Boolean)
@@ -217,6 +219,13 @@ export function Contact() {
 
           <label htmlFor="phone">{fr ? 'Téléphone / WhatsApp (facultatif)' : 'Phone / WhatsApp (optional)'}</label>
           <input id="phone" value={phone} onChange={(e) => setPhone(e.target.value)} maxLength={60} />
+
+          <label htmlFor="commPref">{fr ? 'Préférence d’échange (accessibilité & confort)' : 'Preferred communication channel'}</label>
+          <select id="commPref" value={commPref} onChange={(e) => setCommPref(e.target.value)}>
+            <option value="written_email">{fr ? 'Écrit par e-mail (recommandé)' : 'Written via email (recommended)'}</option>
+            <option value="whatsapp_text">{fr ? 'Écrit sur WhatsApp' : 'Written via WhatsApp'}</option>
+            <option value="phone_call">{fr ? 'Appel téléphonique' : 'Phone call'}</option>
+          </select>
 
           <label htmlFor="topic">{fr ? 'Objet / Type de demande *' : 'Subject / Type of request *'}</label>
           <input id="topic" value={topic} onChange={(e) => setTopic(e.target.value)} required maxLength={160} />

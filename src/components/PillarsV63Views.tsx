@@ -40,8 +40,45 @@ export function DivisionsPageV63() {
 
       <section className="section">
         <div className="container">
-          <div className="hx63-pillar-grid">
-            {PILLARS_V63.map((pillar) => {
+          {[
+            {
+              kickerFr: 'DIVISION 01 · COMMERCE & APPROVISIONNEMENT',
+              kickerEn: 'DIVISION 01 · TRADE & PROCUREMENT',
+              titleFr: 'Négoce, sourcing international et équipements techniques',
+              titleEn: 'Trading, international sourcing and technical equipment',
+              descFr: 'Qualification fournisseurs, comparaison d’offres et fourniture de machines, matériaux et matériels professionnels.',
+              descEn: 'Supplier qualification, offer benchmarking and supply of industrial machinery, materials and equipment.',
+              slugs: ['global-trade', 'equipment'],
+            },
+            {
+              kickerFr: 'DIVISION 02 · PRODUCTION & TRANSFORMATION',
+              kickerEn: 'DIVISION 02 · PRODUCTION & PROCESSING',
+              titleFr: 'Agro-industrie et valorisation des chaînes de valeur',
+              titleEn: 'Agro-industry and value-chain processing',
+              descFr: 'Équipements agricoles, unités de transformation agroalimentaire et structuration de filières productives.',
+              descEn: 'Agricultural equipment, food-processing units and productive value-chain structuring.',
+              slugs: ['agriculture'],
+            },
+            {
+              kickerFr: 'DIVISION 03 · SERVICES & SOLUTIONS PROFESSIONNELLES',
+              kickerEn: 'DIVISION 03 · PROFESSIONAL SERVICES & SOLUTIONS',
+              titleFr: 'Conseil, numérique, initiatives territoriales et représentation commerciale',
+              titleEn: 'Advisory, digital solutions, territorial initiatives and commercial representation',
+              descFr: 'Ingénierie de projets, plateformes numériques, inclusion économique et réseaux de distribution B2B.',
+              descEn: 'Project structuring, digital platforms, economic inclusion and B2B distribution networks.',
+              slugs: ['digital', 'services', 'logistics'],
+            },
+          ].map((group) => (
+            <div key={group.kickerFr} className="hx67-division-group">
+              <div className="hx67-division-header">
+                <div>
+                  <span className="hx67-division-kicker">{fr ? group.kickerFr : group.kickerEn}</span>
+                  <h2>{fr ? group.titleFr : group.titleEn}</h2>
+                  <p>{fr ? group.descFr : group.descEn}</p>
+                </div>
+              </div>
+              <div className="hx63-pillar-grid">
+                {PILLARS_V63.filter((p) => group.slugs.includes(p.slug)).map((pillar) => {
               const title = fr ? pillar.titleFr : pillar.titleEn;
               const summary = fr ? pillar.summaryFr : pillar.summaryEn;
               const highlights = (fr ? pillar.scopeFr : pillar.scopeEn).slice(0, 3);
@@ -86,7 +123,9 @@ export function DivisionsPageV63() {
                 </article>
               );
             })}
-          </div>
+              </div>
+            </div>
+          ))}
         </div>
       </section>
     </>
@@ -306,7 +345,7 @@ export function DivisionDetailPageV63({ trade = false }: { trade?: boolean }) {
               <h2>{fr ? 'Les autres pôles d’activité HORIZONXPERT' : 'Other HORIZONXPERT business pillars'}</h2>
             </div>
             <Link to="/about" className="underlined-link">
-              {fr ? 'Découvrir MIVAVO & Fondateur' : 'Discover MIVAVO & Founder'} <ArrowUpRight size={16} />
+              {fr ? 'Cap Stratégique & Fondateur' : 'Strategic Direction & Founder'} <ArrowUpRight size={16} />
             </Link>
           </div>
           <HxHorizontalRail itemCount={otherPillars.length} cardMinWidth={265}>

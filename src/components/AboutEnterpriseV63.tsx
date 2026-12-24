@@ -22,28 +22,28 @@ export default function AboutEnterpriseV63() {
   const mivavo = fr
     ? [
         {
-          code: 'M',
+          code: '01',
           label: 'MISSION',
           icon: Compass,
           title: 'Connecter les besoins réels à des solutions fiables et documentées',
           text: 'Faciliter l’accès des entreprises, organisations, porteurs de projets et ménages aux équipements, approvisionnements, services professionnels et débouchés commerciaux — avec des prix rendus transparents, une qualification rigoureuse et des engagements écrits.',
         },
         {
-          code: 'VA',
+          code: '02',
           label: 'VALEURS',
           icon: ShieldCheck,
           title: 'La preuve avant l’affirmation',
           text: 'Clarté du périmètre, transparence sur la maturité réelle des offres, discipline financière, conformité juridique et respect strict du mandat écrit. Aucun financement recherché n’est présenté comme acquis ; aucun partenaire n’est cité sans autorisation.',
         },
         {
-          code: 'VI',
+          code: '03',
           label: 'VISION',
           icon: Eye,
           title: 'Bâtir depuis Lomé une référence multisectorielle et phygitale en Afrique',
           text: 'Construire progressivement une entreprise togolaise crédible reliant les marchés locaux, régionaux (CEDEAO / ZLECAf) et internationaux grâce à des activités maîtrisées et des écosystèmes complémentaires tels qu’EQUIPMALL et NENYO.',
         },
         {
-          code: 'O',
+          code: '04',
           label: 'OBJECTIFS',
           icon: Target,
           title: 'Croissance mesurable, gouvernance rigoureuse et impact durable',
@@ -52,28 +52,28 @@ export default function AboutEnterpriseV63() {
       ]
     : [
         {
-          code: 'M',
+          code: '01',
           label: 'MISSION',
           icon: Compass,
           title: 'Connect real needs to reliable, documented solutions',
           text: 'Facilitate access for businesses, organizations, project sponsors and households to equipment, procurement, professional services and commercial markets with transparent landed pricing and written commitments.',
         },
         {
-          code: 'VA',
+          code: '02',
           label: 'VALUES',
           icon: ShieldCheck,
           title: 'Evidence before claims',
           text: 'Scope clarity, honesty about maturity levels, financial discipline, regulatory compliance and strict adherence to written mandates.',
         },
         {
-          code: 'VI',
+          code: '03',
           label: 'VISION',
           icon: Eye,
           title: 'Build a credible multisector phygital enterprise from Lomé',
           text: 'Connect local, ECOWAS/AfCFTA regional and international markets through disciplined operations and dedicated ecosystems including EQUIPMALL and NENYO.',
         },
         {
-          code: 'O',
+          code: '04',
           label: 'OBJECTIVES',
           icon: Target,
           title: 'Measurable growth, sound governance and lasting impact',
@@ -228,15 +228,15 @@ export default function AboutEnterpriseV63() {
         <div className="container">
           <span className="hx63-kicker">
             <Compass size={15} />
-            {fr ? 'IDENTITÉ STRATÉGIQUE · MIVAVO' : 'STRATEGIC IDENTITY · MIVAVO'}
+            {fr ? 'CAP STRATÉGIQUE & GOUVERNANCE' : 'STRATEGIC DIRECTION & GOVERNANCE'}
           </span>
           <h2 style={{ margin: '8px 0 10px' }}>
-            {fr ? 'Mission, Valeurs, Vision & Objectifs (MIVAVO)' : 'Mission, Values, Vision & Objectives (MIVAVO)'}
+            {fr ? 'Mission, Valeurs, Vision & Objectifs' : 'Mission, Values, Vision & Objectives'}
           </h2>
           <p className="hx63-prose" style={{ maxWidth: 780, marginBottom: 26 }}>
             {fr
-              ? 'Notre cadre MIVAVO guide chaque opération commerciale, chaque relation partenaire et chaque projet structuré par HORIZONXPERT.'
-              : 'Our MIVAVO framework governs every commercial engagement, partner relationship and project structured by HORIZONXPERT.'}
+              ? 'Ces quatre piliers directeurs encadrent chaque opération d’approvisionnement, chaque mandat client et chaque projet développé par HORIZONXPERT.'
+              : 'These four guiding pillars govern every procurement engagement, client mandate and project developed by HORIZONXPERT.'}
           </p>
 
           <div className="hx63-mivavo-grid">

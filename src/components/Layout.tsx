@@ -44,7 +44,7 @@ export function Brand() {
   return (
     <Link to="/" className="brand" aria-label={t.brandAlt}>
       <img
-        src="/horizonxpert-logo.webp?v=4.0.0"
+        src="/horizonxpert-logo.webp?v=6.9.0"
         alt="HORIZONXPERT — Solutions Multisectorielles"
         className="brand-full-logo"
         width="1440"
@@ -161,7 +161,8 @@ export default function Layout() {
           </div>
         )}
       </header>
-      <main id="main">
+      <a href="#hx-main-content" className="hx-skip-link">{locale === 'fr' ? 'Aller au contenu principal' : 'Skip to main content'}</a>
+      <main id="hx-main-content">
         <Outlet />
       </main>
       <section className="contact-strip">
@@ -182,7 +183,7 @@ export default function Layout() {
           <div className="footer-brand-block">
             <Link to="/" aria-label={t.brandAlt}>
               <img
-                src="/horizonxpert-logo-dark.webp?v=4.0.0"
+                src="/horizonxpert-logo-dark.webp?v=6.9.0"
                 alt="HORIZONXPERT — Solutions Multisectorielles"
                 className="hx-v4-footer-logo"
                 width="1200"
