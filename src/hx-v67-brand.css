@@ -1,96 +1,277 @@
-/* HORIZONXPERT V6.7 — Official Master Brand Identity (Royal Navy + Amber-Orange) + WCAG 2.2 AA */
+/* ==========================================================================
+   HORIZONXPERT V6.8 — IDENTITÉ ROYALE COBALT & LOGO HORIZONTAL TRANSPARENT
+   Palette officielle unifiée à partir du logo maître (Globe & Anneau Orbital) :
+   - 65 % Blanc pur (#FFFFFF) & Blanc glacé (#F3F6FC)
+   - 25 % Bleu Royal Cobalt (#0032A8 -> #010D38) & Encre (#132347)
+   -  8 % Orange Ambré HorizonXpert (#F07814 / survol #D66308)
+   -  2 % Filets glacier (#D9E3F5) & Statut positif (#087A5B uniquement badges)
+   ========================================================================== */
+
 :root {
-  --hx-brand-navy: #061a4a;
-  --hx-brand-royal: #0a2972;
-  --hx-brand-amber: #e87a1e;
-  --hx-brand-gold: #f59e0b;
-  --hx-brand-surface: #f6f8fc;
+  --hx-royal: #0032A8;
+  --hx-royal-mid: #00207A;
+  --hx-navy: #010D38;
+  --hx-navy-soft: #062578;
+  --hx-orange: #F07814;
+  --hx-orange-hover: #D66308;
+  --hx-orange-soft: #FFF3E8;
+  --hx-ice: #F3F6FC;
+  --hx-ivory: #F3F6FC;
+  --hx-slate: #132347;
+  --hx-muted: #526382;
+  --hx-border: #D9E3F5;
+  --hx-white: #FFFFFF;
+  --hx-status-ok: #087A5B;
+  --hx-status-ok-soft: #E6F5EF;
+
+  /* Unification globale des variables historiques V3/V4 */
+  --hx-emerald: #0032A8;
+  --hx-emerald-soft: #EAF0FF;
+  --hx-gold: #F07814;
+  --hx-gold-soft: #FFF3E8;
+  --navy: #010D38;
+  --blue: #0032A8;
+  --orange: #F07814;
+  --gold: #F07814;
+  --accent: #0032A8;
+  --ink: #132347;
+  --muted: #526382;
+  --line: #D9E3F5;
+  --surface: #F3F6FC;
 }
 
-/* Splash screen aligned 100% with official dark logo (1003345903.png) */
-.hx-splash-overlay {
-  background: radial-gradient(circle at 50% 42%, #062578 0%, #03154a 58%, #020c2c 100%) !important;
-  transition: opacity 0.3s ease, transform 0.3s ease !important;
-}
-.hx-splash-ambient {
-  background: radial-gradient(circle, rgba(245, 130, 31, 0.24) 0%, rgba(10, 41, 114, 0.18) 46%, rgba(2, 12, 44, 0) 72%) !important;
-}
-.hx-splash-wordmark-official .hx-gold {
-  color: #f5821f !important;
-}
-.hx-splash-loader-bar {
-  background: linear-gradient(90deg, #f5821f 0%, #ffaa00 100%) !important;
+/* 1. CORRECTIF LOGO HEADER — HORIZONTAL TRANSPARENT, ALIGNÉ À GAUCHE */
+.header {
+  background: rgba(255, 255, 255, 0.98) !important;
+  border-bottom: 1px solid var(--hx-border) !important;
+  backdrop-filter: blur(12px);
 }
 
-/* WCAG 2.2 AA Skip Link & High-Contrast Focus */
-.hx-skip-link {
-  position: absolute;
-  top: -120px;
-  left: 16px;
-  z-index: 9999;
-  background: #061a4a;
-  color: #ffffff;
-  padding: 10px 16px;
-  border-radius: 8px;
-  font-weight: 700;
-  font-size: 14px;
-  text-decoration: none;
-  border: 2px solid #f5821f;
-  transition: top 0.15s ease;
-}
-.hx-skip-link:focus {
-  top: 12px;
-}
-:where(a, button, input, select, textarea, [tabindex]):focus-visible {
-  outline: 2px solid #f5821f !important;
-  outline-offset: 2px !important;
+.header .header-inner {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 14px !important;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+.header .brand {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: clamp(160px, 48vw, 240px) !important;
+  height: auto !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  overflow: visible !important;
+  flex: 0 1 auto !important;
+}
+
+.header .brand-full-logo {
+  display: block !important;
+  width: auto !important;
+  height: 46px !important;
+  max-width: 100% !important;
+  max-height: 48px !important;
+  object-fit: contain !important;
+  object-position: left center !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+
+@media (max-width: 1000px) {
+  .header .brand-full-logo {
+    height: 42px !important;
+    max-height: 44px !important;
   }
 }
 
-/* 3-Division Grouping Header on /divisions */
-.hx67-division-group {
-  margin-bottom: 42px;
-}
-.hx67-division-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 10px 20px;
-  padding-bottom: 12px;
-  margin-bottom: 20px;
-  border-bottom: 2px solid rgba(6, 26, 74, 0.12);
-}
-.hx67-division-kicker {
-  display: inline-block;
-  font-size: 11.5px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #e87a1e;
-  margin-bottom: 4px;
-}
-.hx67-division-header h2 {
-  margin: 0;
-  font-size: clamp(1.25rem, 2.5vw, 1.65rem);
-  color: #061a4a;
-}
-.hx67-division-header p {
-  margin: 4px 0 0;
-  font-size: 14.5px;
-  color: #47586c;
-  max-width: 680px;
+@media (max-width: 700px) {
+  .header {
+    height: 64px !important;
+  }
+  .header .header-inner {
+    gap: 8px !important;
+  }
+  .header .brand {
+    max-width: min(56vw, 200px) !important;
+  }
+  .header .brand-full-logo {
+    height: 36px !important;
+    max-height: 38px !important;
+  }
 }
 
-/* Balanced height mobile footer carousel (2-column compact links, zero empty void) */
+/* 2. BARRE UTILITAIRE & NAVIGATION — BLEU ROYAL COBALT */
+.utility {
+  background: linear-gradient(90deg, #010D38 0%, #002382 50%, #010D38 100%) !important;
+  border-bottom: 1px solid rgba(240, 120, 20, 0.38) !important;
+  color: rgba(243, 246, 252, 0.92) !important;
+}
+
+.utility a {
+  color: #FFB36B !important;
+}
+
+.utility a:hover {
+  color: #FFFFFF !important;
+}
+
+.nav a {
+  color: var(--hx-slate) !important;
+}
+
+.nav a:hover,
+.nav a.active {
+  color: var(--hx-royal) !important;
+}
+
+.nav a.active::after {
+  background: var(--hx-orange) !important;
+}
+
+.hx-language-picker {
+  border-color: var(--hx-border) !important;
+  background: var(--hx-ice) !important;
+  color: var(--hx-slate) !important;
+}
+
+.hx-language-picker:hover,
+.hx-language-picker:focus-within {
+  border-color: var(--hx-royal) !important;
+}
+
+/* Barre inférieure mobile — Bleu Royal Cobalt au lieu du vert émeraude */
+.hx-bottom-dock a.is-active,
+.hx-bottom-dock a.is-active svg,
+.hx-bottom-dock a[aria-current="page"],
+.hx-bottom-dock a[aria-current="page"] svg {
+  color: var(--hx-royal) !important;
+}
+
+/* 3. HERO INSTITUTIONNEL — DÉGRADÉ BLEU ROYAL COBALT (SIGNATURE LOGO) */
+.hx-v4-hero {
+  background: radial-gradient(circle at 32% 30%, #0037BA 0%, #00217F 48%, #010D38 100%) !important;
+  border-bottom: 3px solid var(--hx-orange) !important;
+}
+
+.hx-v4-hero-bg {
+  opacity: 0.13 !important;
+  mix-blend-mode: luminosity;
+}
+
+.hx-v4-hero-eyebrow {
+  color: #FFB36B !important;
+}
+
+.hx-v4-hero-eyebrow::before {
+  background: var(--hx-orange) !important;
+}
+
+/* 4. BOUTONS & ACCENTS INSTITUTIONNELS */
+.button {
+  background: var(--hx-royal) !important;
+  border-color: var(--hx-royal) !important;
+  color: #FFFFFF !important;
+}
+
+.button:hover {
+  background: var(--hx-royal-mid) !important;
+  border-color: var(--hx-orange) !important;
+}
+
+.button-champagne,
+.button-orange {
+  background: var(--hx-orange) !important;
+  border-color: var(--hx-orange) !important;
+  color: #FFFFFF !important;
+}
+
+.button-champagne:hover,
+.button-orange:hover {
+  background: var(--hx-orange-hover) !important;
+  border-color: var(--hx-orange-hover) !important;
+}
+
+.button-emerald {
+  background: var(--hx-royal) !important;
+  border-color: var(--hx-royal) !important;
+  color: #FFFFFF !important;
+}
+
+.button-emerald:hover {
+  background: var(--hx-royal-mid) !important;
+  border-color: var(--hx-royal-mid) !important;
+}
+
+.hx-v4-card-footer a {
+  color: var(--hx-royal) !important;
+}
+
+.hx-v4-card-footer a:hover {
+  color: var(--hx-orange-hover) !important;
+}
+
+/* Badges de statut positif : seul emplacement du vert émeraude */
+.hx-status-badge--active,
+.status-badge--active,
+.badge-verified {
+  background: var(--hx-status-ok-soft) !important;
+  color: var(--hx-status-ok) !important;
+  border-color: rgba(8, 122, 91, 0.25) !important;
+}
+
+/* 5. BANDEAU CONTACT & FOOTER — BLEU ROYAL COBALT PROFOND */
+.contact-strip {
+  background: linear-gradient(135deg, #002892 0%, #010D38 100%) !important;
+  border-top: 3px solid var(--hx-orange) !important;
+}
+
+footer {
+  background: radial-gradient(circle at 22% 16%, #002B98 0%, #01144C 54%, #010A2B 100%) !important;
+  color: rgba(243, 246, 252, 0.9) !important;
+}
+
+footer a {
+  color: rgba(243, 246, 252, 0.92) !important;
+}
+
+footer a:hover {
+  color: #FFB36B !important;
+}
+
+.hx-v4-footer-logo {
+  height: 54px !important;
+  width: auto !important;
+  max-width: 240px !important;
+  object-fit: contain !important;
+  object-position: left center !important;
+  border-radius: 10px !important;
+  display: block !important;
+  margin-bottom: 12px !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  background: transparent !important;
+  box-shadow: 0 8px 20px rgba(1, 10, 43, 0.32) !important;
+}
+
+/* 6. SPLASH SCREEN ALIGNÉ AU BLEU ROYAL COBALT */
+.hx-splash-overlay,
+.hx-splash-screen {
+  background: radial-gradient(circle at 50% 42%, #0037BA 0%, #00207D 46%, #010D38 100%) !important;
+}
+
+.hx-splash-progress-bar,
+.hx-splash-bar-fill {
+  background: linear-gradient(90deg, #F07814 0%, #FFB36B 100%) !important;
+}
+
+/* 7. CARROUSEL FOOTER MOBILE ÉQUILIBRÉ (2 COLONNES COMPACTES, ZÉRO VIDE) */
 @media (max-width: 860px) {
   footer .footer-main {
     display: flex !important;
@@ -98,10 +279,9 @@
     flex-wrap: nowrap !important;
     overflow-x: auto !important;
     scroll-snap-type: x mandatory !important;
-    -webkit-overflow-scrolling: touch;
-    align-items: stretch !important;
     gap: 14px !important;
-    padding-bottom: 12px !important;
+    align-items: stretch !important;
+    padding-bottom: 10px !important;
   }
   footer .footer-main > * {
     flex: 0 0 86vw !important;
@@ -110,6 +290,9 @@
     padding: 16px !important;
     box-sizing: border-box !important;
     min-height: 0 !important;
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border-radius: 14px !important;
   }
   footer .footer-links {
     display: grid !important;
@@ -122,4 +305,61 @@
     line-height: 1.3 !important;
     padding: 2px 0 !important;
   }
+}
+
+/* 8. ACCESSIBILITÉ WCAG 2.2 AA & REDUCED MOTION */
+.hx-skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 10000;
+  background: #0032A8;
+  color: #FFFFFF;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.hx-skip-link:focus {
+  left: 12px;
+  outline: 3px solid #F07814;
+  outline-offset: 2px;
+}
+:focus-visible {
+  outline: 2px solid #F07814;
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* 9. EN-TÊTES DES 3 DIVISIONS OFFICIELLES */
+.hx-v67-division-group {
+  margin-bottom: 28px;
+}
+.hx-v67-division-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--hx-border);
+}
+.hx-v67-division-header h3 {
+  margin: 0;
+  color: var(--hx-royal);
+  font-size: 1.08rem;
+  font-weight: 800;
+}
+.hx-v67-division-header span {
+  font-size: 0.85rem;
+  color: var(--hx-muted);
+  font-weight: 600;
 }
