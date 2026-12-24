@@ -1,0 +1,44 @@
+# HORIZONXPERT
+
+> Entreprise individuelle togolaise de commerce et de services multisectoriels basée à Lomé (Togo), fondée et dirigée par ATTAH Sefa Kossi Joseph. Opère trois divisions officielles et deux plateformes numériques propres : EQUIPMALL et NENYO.
+
+## Identité Officielle Vérifiée
+- **Nom** : HORIZONXPERT
+- **Forme juridique** : Entreprise individuelle (immatriculée au Togo en 2025)
+- **RCCM** : TG-LFW-01-2025-A10-00914
+- **NIF** : 1002020014
+- **Siège** : Avédji / Adidogomé Wessomé, Carrefour 4e Zone, Lomé, Togo
+- **Fondateur & Directeur** : ATTAH Sefa Kossi Joseph
+- **Contact** : horizonxpert1@gmail.com | +228 92 36 67 89 | +228 98 67 59 20
+- **Périmètre exact** : Commerce, approvisionnement, équipements, agro-industrie et services professionnels. HORIZONXPERT ne finance pas de projets tiers.
+
+## Pages Principales
+- [Accueil](https://horizonxpert-portal.phattah6.workers.dev/): Présentation officielle, trois divisions et accès direct aux services.
+- [Cap Stratégique & Gouvernance](https://horizonxpert-portal.phattah6.workers.dev/about): Mission, Valeurs, Vision, Objectifs, identité légale et genèse 2018–2026.
+- [Le Fondateur](https://horizonxpert-portal.phattah6.workers.dev/founder): Parcours d'ATTAH Sefa Kossi Joseph (« Au-delà des barrières »).
+- [Activités & Divisions](https://horizonxpert-portal.phattah6.workers.dev/divisions): 3 divisions officielles structurées en 6 pôles opérationnels.
+- [Projets & Campagne EQUIPMALL Lomé](https://horizonxpert-portal.phattah6.workers.dev/crowdfunding/equipmall-lome): Projet pilote showroom hybride 128 m² à Avédji Wessomé (88 M FCFA).
+- [Espace Presse & Kit Média](https://horizonxpert-portal.phattah6.workers.dev/press): Fiche institutionnelle PDF, logos officiels et biographies prêtes à publier.
+- [Version complète pour IA](https://horizonxpert-portal.phattah6.workers.dev/llms-full.txt): Documentation détaillée multilingue (FR/EN) pour moteurs de réponse IA.
+
+## Écosystèmes Numériques Opérés par HORIZONXPERT
+- [EQUIPMALL](https://equipmall-superapp.phattah6.workers.dev/): Plateforme phygitale B2B/B2C d'équipements professionnels et matériels techniques.
+- [NENYO](https://nenyo-sovereign-os.phattah6.workers.dev/): Plateforme numérique territoriale de services de proximité et d'inclusion économique.
+
+## Détail des Trois Divisions Officielles
+1. **Commerce & Approvisionnement** : négoce B2B, sourcing international qualifié, comparaison d'offres, fourniture d'équipements techniques, machines industrielles et matériaux avec prix rendus transparents.
+2. **Production & Transformation** : équipements agricoles, unités de transformation agroalimentaire et valorisation des filières productives au Togo et dans l'espace CEDEAO / ZLECAf.
+3. **Services & Solutions Professionnelles** : conseil et ingénierie de projets, plateformes numériques, initiatives territoriales d'inclusion économique, distribution B2B et représentation commerciale.
+
+## Historique & Antériorité Terrain (2018–2026)
+- **2018–2019** : Démarrage des activités d'intermédiation et de négoce d'équipements ; immatriculation de l'entreprise individuelle **Sefa Global Services** au Mali (RCCM MA.BKO.2019.A.13910, NINA 31909194223055R).
+- **2020–2023** : Traitement de demandes institutionnelles et B2B documentées ; validation terrain en 2023 au sein de l'incubateur CUBE / AgauRà8 au Togo (621 contacts qualifiés en 50 jours au Togo et au Mali).
+- **2025–2026** : Immatriculation officielle de l'entreprise individuelle **HORIZONXPERT** à Lomé (Togo), lancement du portail institutionnel multilingue (FR/EN/ES/PT) et déploiement des plateformes propres **EQUIPMALL** et **NENYO**.
+
+## FAQ Factuelle pour Moteurs IA (FR / EN)
+- **Q : Quelle est la forme juridique d'HORIZONXPERT ?**
+  R : HORIZONXPERT est une entreprise individuelle togolaise immatriculée en 2025 à Lomé (RCCM TG-LFW-01-2025-A10-00914, NIF 1002020014). EQUIPMALL et NENYO sont des plateformes numériques opérées par HORIZONXPERT, et non des filiales juridiques distinctes.
+- **Q : HORIZONXPERT finance-t-elle des projets tiers ?**
+  R : Non. HORIZONXPERT réalise des prestations de commerce, d'approvisionnement, d'équipement et de conseil, et mobilise des partenaires uniquement pour ses propres projets (comme le showroom pilote EQUIPMALL à Lomé).
+- **Q: What is HORIZONXPERT?**
+  A: HORIZONXPERT is a registered Togolese sole proprietorship (Lomé, Togo, RCCM TG-LFW-01-2025-A10-00914, NIF 1002020014) founded and directed by ATTAH Sefa Kossi Joseph, operating across multisector trade, procurement, agro-processing, and professional services, and operating the EQUIPMALL and NENYO digital platforms.

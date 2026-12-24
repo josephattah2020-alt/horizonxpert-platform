@@ -1,6 +1,9 @@
+# HORIZONXPERT — Robots & AI Search Discovery Policy
 User-agent: *
 Allow: /
+Disallow: /admin
 
+# Explicit welcome for AI Search & Answer Engines
 User-agent: GPTBot
 Allow: /
 
@@ -10,13 +13,19 @@ Allow: /
 User-agent: ChatGPT-User
 Allow: /
 
-User-agent: ClaudeBot
+User-agent: PerplexityBot
 Allow: /
 
-User-agent: PerplexityBot
+User-agent: ClaudeBot
 Allow: /
 
 User-agent: Google-Extended
 Allow: /
 
+User-agent: Applebot-Extended
+Allow: /
+
 Sitemap: https://horizonxpert-portal.phattah6.workers.dev/sitemap.xml
+# AI Context Files:
+# https://horizonxpert-portal.phattah6.workers.dev/llms.txt
+# https://horizonxpert-portal.phattah6.workers.dev/llms-full.txt

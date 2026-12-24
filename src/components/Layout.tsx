@@ -44,7 +44,7 @@ export function Brand() {
   return (
     <Link to="/" className="brand" aria-label={t.brandAlt}>
       <img
-        src="/horizonxpert-logo.webp?v=6.9.0"
+        src="/horizonxpert-logo.webp?v=7.0.0"
         alt="HORIZONXPERT — Solutions Multisectorielles"
         className="brand-full-logo"
         width="1440"
@@ -183,7 +183,7 @@ export default function Layout() {
           <div className="footer-brand-block">
             <Link to="/" aria-label={t.brandAlt}>
               <img
-                src="/horizonxpert-logo-dark.webp?v=6.9.0"
+                src="/horizonxpert-logo-dark.webp?v=7.0.0"
                 alt="HORIZONXPERT — Solutions Multisectorielles"
                 className="hx-v4-footer-logo"
                 width="1200"

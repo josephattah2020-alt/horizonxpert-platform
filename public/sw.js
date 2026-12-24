@@ -1,5 +1,5 @@
 // HORIZONXPERT V4.0.0 — Minimal Network-First PWA Service Worker (AUD-007)
-const CACHE_NAME = 'hx-portal-v6.9';
+const CACHE_NAME = 'hx-portal-v7.0';
 const PRECACHE_ASSETS = [
   '/',
   '/manifest.webmanifest',

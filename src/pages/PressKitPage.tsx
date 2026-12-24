@@ -56,17 +56,23 @@ export default function PressKitPage() {
 
   const assets = [
     {
+      title: isFr ? 'Fiche Institutionnelle Officielle (PDF 2026)' : 'Official Institutional Profile (2026 PDF)',
+      format: 'PDF · A4',
+      href: '/docs/HORIZONXPERT_Fiche_Institutionnelle_2026.pdf',
+      preview: '/og/og-about-1200x630.jpg?v=7.0.0',
+    },
+    {
       title: isFr ? 'Logo officiel HORIZONXPERT (fond clair)' : 'Official HORIZONXPERT Logo (Light)',
       meta: 'PNG · Haute résolution',
       href: '/horizonxpert-logo.png',
-      preview: '/horizonxpert-logo.webp',
+      preview: '/horizonxpert-logo.webp?v=7.0.0',
       dark: false,
     },
     {
       title: isFr ? 'Logo officiel HORIZONXPERT (fond sombre)' : 'Official HORIZONXPERT Logo (Dark)',
       meta: 'WebP · Optimisé',
-      href: '/horizonxpert-logo-dark.webp',
-      preview: '/horizonxpert-logo-dark.webp',
+      href: '/horizonxpert-logo-dark.webp?v=7.0.0',
+      preview: '/horizonxpert-logo-dark.webp?v=7.0.0',
       dark: true,
     },
     {
@@ -79,8 +85,8 @@ export default function PressKitPage() {
     {
       title: isFr ? 'Visuel Open Graph institutionnel (1200×630)' : 'Institutional Open Graph Card (1200×630)',
       meta: 'JPG · LinkedIn, Facebook, Presse',
-      href: '/og/og-facebook-linkedin-1200x630.jpg',
-      preview: '/og/og-facebook-linkedin-1200x630.jpg',
+      href: '/og/og-facebook-linkedin-1200x630.jpg?v=7.0.0',
+      preview: '/og/og-facebook-linkedin-1200x630.jpg?v=7.0.0',
       dark: false,
     },
   ];
