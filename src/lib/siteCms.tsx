@@ -338,3 +338,32 @@ export function useCmsBlock(slug: string, locale: string) {
 export function useSiteCmsRefresh() {
   return useContext(SiteCmsContext).refresh;
 }
+
+
+export function routePathToSeoSlug(routePath: string): string {
+  const clean = routePath.replace(/^\/+|\/+$/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  return `cms-seo-${clean || 'home'}`;
+}
+
+export function useCmsSeoOverride(pathname: string, locale: string) {
+  const { blocks } = useContext(SiteCmsContext);
+  const normalized = pathname.length > 1 && pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
+  const slug = routePathToSeoSlug(normalized);
+  const row = blocks[slug];
+  if (!row) return null;
+  const lang = locale === 'en' ? 'en' : 'fr';
+  const tr = row.translations?.[lang] || {};
+  const md = (row.metadata || {}) as Record<string, unknown>;
+  return {
+    title: (tr.title || (lang === 'fr' ? row.title : '') || '').trim(),
+    description: (tr.excerpt || (lang === 'fr' ? row.excerpt : '') || '').trim(),
+    keywords: String(lang === 'en' ? md.keywords_en || '' : md.keywords_fr || row.body || '').trim(),
+    ogImage: (row.image_url || '').trim(),
+    noindex: typeof md.noindex === 'boolean' ? md.noindex : undefined,
+  };
+}
+
+export function useCmsGeoProfile() {
+  const { blocks } = useContext(SiteCmsContext);
+  return blocks['cms-geo-profile'] || null;
+}

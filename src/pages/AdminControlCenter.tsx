@@ -47,6 +47,7 @@ import AdminV4GovernancePanel from '../components/AdminV4GovernancePanel';
 import HxCorporateConsoleLevel1 from '../components/HxCorporateConsoleLevel1';
 import HxPortalAdminLevel2 from '../components/HxPortalAdminLevel2';
 import AdminTrafficAnalytics from '../components/AdminTrafficAnalytics';
+import AdminSeoGeoStudio from '../components/AdminSeoGeoStudio';
 import HxCrowdfundingPitchEngine from '../components/HxCrowdfundingPitchEngine';
 import AdminGroupCrmPanel from '../components/AdminGroupCrmPanel';
 import AdminFinanceBiPanel from '../components/AdminFinanceBiPanel';
@@ -106,8 +107,8 @@ type AuditEntry = {
   created_at:string;
 };
 
-type Tab = 'overview'|'analytics'|'corporate-l1'|'portal-l2'|'crowdfunding-studio'|'v4-governance'|'crm'|'finance'|'ai-center'|'commercial-ops'|'capital-vault'|'partners-hub'|'monitoring'|'users'|'audit'|'ecosystems'|'modules'|'module-content'|'public-content'|'crowdfunding'|'commercial-requests'|'projects'|'security'|'integrations';
-const ADMIN_TABS:Tab[]=['overview','analytics','corporate-l1','portal-l2','crowdfunding-studio','v4-governance','crm','finance','ai-center','commercial-ops','capital-vault','partners-hub','monitoring','users','audit','ecosystems','modules','module-content','public-content','crowdfunding','commercial-requests','projects','security','integrations'];
+type Tab = 'overview'|'analytics'|'seo-geo'|'corporate-l1'|'portal-l2'|'crowdfunding-studio'|'v4-governance'|'crm'|'finance'|'ai-center'|'commercial-ops'|'capital-vault'|'partners-hub'|'monitoring'|'users'|'audit'|'ecosystems'|'modules'|'module-content'|'public-content'|'crowdfunding'|'commercial-requests'|'projects'|'security'|'integrations';
+const ADMIN_TABS:Tab[]=['overview','analytics','seo-geo','corporate-l1','portal-l2','crowdfunding-studio','v4-governance','crm','finance','ai-center','commercial-ops','capital-vault','partners-hub','monitoring','users','audit','ecosystems','modules','module-content','public-content','crowdfunding','commercial-requests','projects','security','integrations'];
 type NavigationItem = {id:Tab;label:string;icon:LucideIcon;visible:boolean};
 type NavigationGroup = {label:string;items:NavigationItem[]};
 
@@ -555,6 +556,7 @@ export default function AdminControlCenter() {
       items:[
         {id:'overview',label:t.overview,icon:LayoutDashboard,visible:true},
         {id:'analytics',label:fr?'Visites & Audience Live':'Live Traffic & Audience',icon:BarChart3,visible:true},
+        {id:'seo-geo',label:fr?'Studio SEO, Mots-clés & GEO':'SEO, Keywords & GEO Studio',icon:Globe2,visible:true},
         {id:'v4-governance',label:fr?'Gouvernance V4 & Data Room':'V4 Governance & Data Room',icon:ShieldCheck,visible:true},
         {id:'projects',label:t.projects,icon:FolderKanban,visible:canReadProjects},
         {id:'crowdfunding',label:'Crowdfunding',icon:Wallet,visible:canReadProjects||canReadPublicContent},
@@ -596,7 +598,7 @@ export default function AdminControlCenter() {
     'crowdfunding-studio': 'Studio Crowdfunding, PDF & Pitch IA',
     'corporate-l1': 'Console Corporate · Niveau 1',
     'portal-l2': 'Admin Portail · Niveau 2',
-    overview:t.overview,analytics:fr?'Visites & Audience Live':'Live Traffic & Audience','v4-governance':fr?'Gouvernance V4 & Data Room':'V4 Governance & Data Room',crm:shell.crm,finance:shell.finance,'ai-center':t.ai,'commercial-ops':fr?'Devis PDF, Sourcing & Logistique':'PDF Quotes, Sourcing & Logistics','capital-vault':fr?'Data Room, NDA & Paiements':'Data Room, NDA & Payments','partners-hub':fr?'Partenaires & Hub Holding':'Partners & Holding Hub','monitoring':fr?'Suivi & Redevabilité':'Project Monitoring',users:t.users,audit:t.audit,ecosystems:t.ecosystems,modules:t.modules,'module-content':fr?'Dossiers des modules':'Module dossiers','public-content':fr?'Catalogue public & contenus':'Public catalogue & content',crowdfunding:'Crowdfunding','commercial-requests':fr?'Demandes commerciales':'Commercial requests',projects:t.projects,security:fr?'Sécurité & protection':'Security & protection',integrations:shell.integrations
+    overview:t.overview,analytics:fr?'Visites & Audience Live':'Live Traffic & Audience','seo-geo':fr?'Studio SEO, Mots-clés & GEO':'SEO, Keywords & GEO Studio','v4-governance':fr?'Gouvernance V4 & Data Room':'V4 Governance & Data Room',crm:shell.crm,finance:shell.finance,'ai-center':t.ai,'commercial-ops':fr?'Devis PDF, Sourcing & Logistique':'PDF Quotes, Sourcing & Logistics','capital-vault':fr?'Data Room, NDA & Paiements':'Data Room, NDA & Payments','partners-hub':fr?'Partenaires & Hub Holding':'Partners & Holding Hub','monitoring':fr?'Suivi & Redevabilité':'Project Monitoring',users:t.users,audit:t.audit,ecosystems:t.ecosystems,modules:t.modules,'module-content':fr?'Dossiers des modules':'Module dossiers','public-content':fr?'Catalogue public & contenus':'Public catalogue & content',crowdfunding:'Crowdfunding','commercial-requests':fr?'Demandes commerciales':'Commercial requests',projects:t.projects,security:fr?'Sécurité & protection':'Security & protection',integrations:shell.integrations
   };
 
   function navigateTo(next:Tab) {
@@ -699,6 +701,7 @@ export default function AdminControlCenter() {
             {[
               {id:'overview' as Tab, label:fr?'Accueil':'Home'},
               {id:'analytics' as Tab, label:fr?'Visites Live':'Live Visits'},
+              {id:'seo-geo' as Tab, label:'SEO & GEO'},
               {id:'public-content' as Tab, label:fr?'Pages CMS':'CMS Pages'},
               {id:'portal-l2' as Tab, label:fr?'Portail N2':'Portal L2'},
               {id:'projects' as Tab, label:fr?'Projets':'Projects'},
@@ -718,6 +721,7 @@ export default function AdminControlCenter() {
 
         <main className="hx-admin-content" id="hx-admin-content">
           {tab==='analytics'&&<AdminTrafficAnalytics locale={locale}/>}
+          {tab==='seo-geo'&&<AdminSeoGeoStudio locale={locale} userId={session.user.id} canManage={canManagePublicContent}/>}
           {tab==='overview'&&<><AdminTrafficAnalytics locale={locale} compact onOpenFull={()=>navigateTo('analytics')}/><AdminV2Dashboard
             userId={session.user.id}
             fullName={profile.full_name||''}

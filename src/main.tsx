@@ -3,7 +3,7 @@ import ReactDOM from 'react-dom/client';
 import { BrowserRouter, Routes, Route, useLocation, Navigate } from 'react-router-dom';
 import { LanguageProvider, useLanguage } from './lib/Language';
 import { CurrencyProvider } from './lib/CurrencyContext';
-import { SiteCmsProvider } from './lib/siteCms';
+import { SiteCmsProvider, useCmsSeoOverride, useCmsGeoProfile } from './lib/siteCms';
 import { PublicVisitAndTagsTracker } from './lib/visitTracker';
 import { resolveRouteSeo } from './lib/seoConfig';
 import './styles.css';
@@ -59,9 +59,24 @@ function upsertMeta(selector: string, attrName: 'name' | 'property', attrValue: 
 function Metadata() {
   const { locale } = useLanguage();
   const { pathname } = useLocation();
+  const seoOverride = useCmsSeoOverride(pathname, locale);
+  const geoProfile = useCmsGeoProfile();
 
   useEffect(() => {
-    const seo = resolveRouteSeo(pathname, locale);
+    const baseSeo = resolveRouteSeo(pathname, locale);
+    const seo = {
+      ...baseSeo,
+      title: seoOverride?.title || baseSeo.title,
+      description: seoOverride?.description || baseSeo.description,
+      keywords: seoOverride?.keywords || baseSeo.keywords,
+      ogImage: seoOverride?.ogImage || baseSeo.ogImage,
+      robots:
+        typeof seoOverride?.noindex === 'boolean'
+          ? seoOverride.noindex
+            ? 'noindex, nofollow'
+            : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+          : baseSeo.robots,
+    };
     document.documentElement.lang = locale || 'fr';
     document.title = seo.title;
 
@@ -86,7 +101,29 @@ function Metadata() {
       document.head.appendChild(canonical);
     }
     canonical.setAttribute('href', seo.canonicalUrl);
-  }, [pathname, locale]);
+    if (geoProfile) {
+      let ld = document.getElementById('hx-live-geo-jsonld');
+      if (!ld) {
+        ld = document.createElement('script');
+        ld.id = 'hx-live-geo-jsonld';
+        ld.setAttribute('type', 'application/ld+json');
+        document.head.appendChild(ld);
+      }
+      const md = (geoProfile.metadata || {}) as Record<string, string>;
+      ld.textContent = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'Organization',
+        name: geoProfile.title || 'HORIZONXPERT',
+        description: (locale === 'en' ? geoProfile.translations?.en?.body : geoProfile.translations?.fr?.body) || geoProfile.body || geoProfile.excerpt,
+        url: 'https://horizonxpert-portal.phattah6.workers.dev/',
+        areaServed: md.geo_focus || 'Togo, West Africa',
+        sameAs: [
+          'https://equipmall-superapp.phattah6.workers.dev/',
+          'https://nenyo-sovereign-os.phattah6.workers.dev/',
+        ],
+      });
+    }
+  }, [pathname, locale, seoOverride, geoProfile]);
 
   return <PublicVisitAndTagsTracker locale={locale} />;
 }
