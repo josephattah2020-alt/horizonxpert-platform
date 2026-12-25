@@ -225,7 +225,7 @@ const EQUIPMALL_V315_CAMPAIGN: PublicCampaign = {
     },
     {
       q: 'Quelle est la formation et l’expérience du promoteur ?',
-      a: 'ATTAH Sefa Kossi Joseph exerce l’intermédiation d’équipements depuis 2018 (SEFA GLOBAL SERVICES au Mali dès 2019, EQUIPEMENTAFRIQUE, HORIZONXPERT au Togo). Parcours : DEUG 2, Van Duyse Entrepreneurial Leadership Institute, FAIEJ, FETAPH-ANPE, TEF-PNUD, AgauRà8 CUBE et GAIN (AFREXIMBANK).',
+      a: 'ATTAH Sefa Kossi Joseph exerce l’intermédiation d’équipements depuis 2018 (SEFA GLOBAL SERVICES au Mali dès 2019, EQUIPEMENTAFRIQUE, HORIZONXPERT au Togo). Parcours : Alumni FASEG — Université de Lomé (Économie Internationale, 2010–2013), Alumni Van Duyse Entrepreneurial Leadership Institute (VELI Cotonou, Bénin, 2013–2016 — Business Administration & Leadership Education), FAIEJ, FETAPH-ANPE, TEF-PNUD, AgauRà8 CUBE et GAIN (AFREXIMBANK).',
     },
   ],
   externalUrl: ECOSYSTEM_URLS.equipmall,

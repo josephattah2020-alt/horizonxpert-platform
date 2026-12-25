@@ -192,8 +192,8 @@ export default function Home() {
               </h2>
               <p style={{ color: '#34445A', lineHeight: 1.65, margin: '0 0 14px' }}>
                 {locale === 'fr'
-                  ? 'Portée par ATTAH Sefa Kossi Joseph (DEUG 2 Économie Internationale, Alumni TEF-PNUD & GAIN–AFREXIMBANK, incubateur CUBE), HORIZONXPERT réunit commerce, approvisionnement, agro-industrie et services professionnels depuis Lomé.'
-                  : 'Led by ATTAH Sefa Kossi Joseph (International Economics, TEF-UNDP & GAIN–AFREXIMBANK Alumni, CUBE Incubator), HORIZONXPERT unites trade, procurement, agro-industry and professional services from Lomé.'}
+                  ? 'Portée par ATTAH Sefa Kossi Joseph (Alumni FASEG — Université de Lomé (Économie Internationale, 2010–2013), Alumni Van Duyse Entrepreneurial Leadership Institute (VELI Cotonou, Bénin, 2013–2016 — Business Administration & Leadership Education), Alumni TEF-PNUD & GAIN–AFREXIMBANK, incubateur CUBE), HORIZONXPERT réunit commerce, approvisionnement, agro-industrie et services professionnels depuis Lomé.'
+                  : 'Led by ATTAH Sefa Kossi Joseph (FASEG Alumni — University of Lomé (International Economics, 2010–2013), Alumni Van Duyse Entrepreneurial Leadership Institute (VELI Cotonou, Benin, 2013–2016), Business Administration & Leadership Education, TEF-UNDP & GAIN–AFREXIMBANK Alumni, CUBE Incubator), HORIZONXPERT unites trade, procurement, agro-industry and professional services from Lomé.'}
               </p>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
                 <Link to="/about#mivavo" className="button">

@@ -139,8 +139,8 @@ export default function AboutEnterpriseV63() {
 
   const trainings = fr
     ? [
-        ['DEUG 2 en Économie Internationale', 'Université de Lomé — Socle académique en économie et échanges internationaux'],
-        ['Business Administration & Leadership', 'Van Duyse Entrepreneurial Leadership Institute (Cotonou, Bénin) — Structuration et leadership'],
+        ['Alumni FASEG — Université de Lomé (2010–2013)', 'Faculté des Sciences Économiques et de Gestion (FASEG), Économie Internationale — Socle académique en économie et échanges internationaux'],
+        ['Alumni VELI (2013–2016) — Business Administration & Leadership Education', 'Van Duyse Entrepreneurial Leadership Institute (VELI, Cotonou, Bénin, 2013–2016) — Business Administration & Leadership Education'],
         ['FAIEJ (2017–2018)', 'Programme d’appui à l’entrepreneuriat : création, gestion d’entreprise et financement'],
         ['FETAPH – ANPE Togo (2018)', 'Formation professionnelle en création d’entreprises et rédaction de projets'],
         ['Alumni TEF-PNUD Mali (2020)', 'Réseau entrepreneurial panafricain — discipline de projet et gestion de cycle'],
@@ -148,8 +148,8 @@ export default function AboutEnterpriseV63() {
         ['Alumni GAIN – AFREXIMBANK (2023)', 'Masterclass « Entrepreneurship & Intra-Africa Trade 2.0 » — corridors commerciaux et ZLECAf'],
       ]
     : [
-        ['DEUG 2 in International Economics', 'University of Lomé — Academic foundation in international trade & economics'],
-        ['Business Administration & Leadership', 'Van Duyse Entrepreneurial Leadership Institute (Cotonou, Benin)'],
+        ['FASEG Alumni — University of Lomé (2010–2013)', 'Faculty of Economics and Management (FASEG), International Economics — Academic foundation in international trade & economics'],
+        ['VELI Alumni (2013–2016) — Business Administration & Leadership Education', 'Van Duyse Entrepreneurial Leadership Institute (VELI, Cotonou, Benin, 2013–2016) — Business Administration & Leadership Education'],
         ['FAIEJ (2017–2018)', 'Youth entrepreneurship program: venture creation and business management'],
         ['FETAPH – ANPE Togo (2018)', 'Vocational training in business creation and project drafting'],
         ['TEF-UNDP Mali Alumni (2020)', 'Pan-African entrepreneurship network — project discipline'],
@@ -338,8 +338,8 @@ export default function AboutEnterpriseV63() {
                 </span>
                 <p className="hx63-prose">
                   {fr
-                    ? 'Entrepreneur togolais actif dans le commerce, le sourcing et l’intermédiation d’équipements depuis 2018 entre Lomé et Bamako, ATTAH Sefa Kossi Joseph combine une formation en économie internationale, des parcours d’incubation reconnus (CUBE, FAIEJ, TEF-PNUD, GAIN–AFREXIMBANK) et une pratique concrète des corridors d’approvisionnement Chine–Turquie–Émirats–CEDEAO. Sa démarche repose sur la rigueur documentaire, la résilience face aux défis opérationnels et la construction d’entreprises durables au service des économies africaines.'
-                    : 'Active in equipment trading and sourcing since 2018 across Lomé and Bamako, ATTAH Sefa Kossi Joseph combines academic training in international economics, recognized entrepreneurship programs (CUBE, FAIEJ, TEF-UNDP, GAIN–AFREXIMBANK) and hands-on mastery of Asia–Middle East–ECOWAS supply corridors.'}
+                    ? 'Entrepreneur togolais actif dans le commerce, le sourcing et l’intermédiation d’équipements depuis 2018 entre Lomé et Bamako, ATTAH Sefa Kossi Joseph combine une formation en économie internationale, un parcours académique et entrepreneurial reconnu (Alumni VELI Cotonou 2013–2016 — Business Administration & Leadership Education, CUBE, FAIEJ, TEF-PNUD, GAIN–AFREXIMBANK) et une pratique concrète des corridors d’approvisionnement Chine–Turquie–Émirats–CEDEAO. Sa démarche repose sur la rigueur documentaire, la résilience face aux défis opérationnels et la construction d’entreprises durables au service des économies africaines.'
+                    : 'Active in equipment trading and sourcing since 2018 across Lomé and Bamako, ATTAH Sefa Kossi Joseph combines academic training in international economics, recognized leadership and entrepreneurship programs (Alumni Van Duyse Entrepreneurial Leadership Institute — VELI Cotonou 2013–2016, Business Administration & Leadership Education, CUBE, FAIEJ, TEF-UNDP, GAIN–AFREXIMBANK) and hands-on mastery of Asia–Middle East–ECOWAS supply corridors.'}
                 </p>
               </article>
 

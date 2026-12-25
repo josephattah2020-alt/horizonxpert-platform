@@ -525,7 +525,7 @@ export default function GoshenEphraimProjectPage() {
               {[
                 isFr ? 'Programme Tony Elumelu Foundation — TEF-PNUD Mali (2020–2021)' : 'Tony Elumelu Foundation — TEF-UNDP Mali Program (2020–2021)',
                 isFr ? 'Masterclass GAIN-AFREXIMBANK : Intra-African Trade 2.0 (Nigeria, 2023)' : 'GAIN-AFREXIMBANK Masterclass: Intra-African Trade 2.0 (Nigeria, 2023)',
-                isFr ? 'Bac+2 Économie Internationale (Université de Lomé) · Business Admin (Cotonou)' : 'International Economics (University of Lomé) · Business Admin (Cotonou)',
+                isFr ? 'Alumni Van Duyse Entrepreneurial Leadership Institute (VELI, Cotonou, Bénin, 2013–2016) — Business Administration & Leadership Education · Alumni FASEG — Université de Lomé (Économie Internationale, 2010–2013)' : 'Alumni Van Duyse Entrepreneurial Leadership Institute (VELI, Cotonou, Benin, 2013–2016) — Business Administration & Leadership Education · FASEG Alumni — University of Lomé (International Economics, 2010–2013)',
                 isFr ? 'Distribution TOMAFRESH (Togo-Bénin, 2012–2016) & SEFA GLOBAL SERVICES (2018–2025)' : 'TOMAFRESH Distribution (Togo-Benin, 2012–2016) & SEFA GLOBAL SERVICES (2018–2025)',
                 isFr ? 'Entreprise individuelle HORIZONXPERT · RCCM TG-LFW-01-2025-A10-00914 · NIF 1002020014' : 'HORIZONXPERT Sole Proprietorship · RCCM TG-LFW-01-2025-A10-00914 · NIF 1002020014',
               ].map((cred) => (

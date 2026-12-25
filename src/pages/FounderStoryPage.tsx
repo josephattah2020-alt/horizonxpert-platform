@@ -62,7 +62,7 @@ export default function FounderStoryPage() {
         {
           period: '2017 — 2020 · Formation & premiers réseaux',
           title: 'Parcours académique et entrepreneuriat Afrique de l’Ouest',
-          text: "DEUG 2 en Économie Internationale (Université de Lomé), formation en Business Administration & Leadership (Van Duyse Entrepreneurial Leadership Institute, Cotonou), FAIEJ (2017–2018), FETAPH–ANPE Togo (2018) et Alumni TEF–PNUD Mali (2020).",
+          text: "Alumni FASEG — Université de Lomé (Économie Internationale, 2010–2013), Alumni Van Duyse Entrepreneurial Leadership Institute (VELI, Cotonou, Bénin, 2013–2016 — Business Administration & Leadership Education), FAIEJ (2017–2018), FETAPH–ANPE Togo (2018) et Alumni TEF–PNUD Mali (2020).",
         },
         {
           period: '2018 — 2024 · Terrain Togo–Mali & sourcing international',
@@ -84,7 +84,7 @@ export default function FounderStoryPage() {
         {
           period: '2017 — 2020 · Education & Networks',
           title: 'Academic Grounding & West African Entrepreneurship',
-          text: 'DEUG 2 in International Economics (University of Lomé), Business Administration & Leadership (Van Duyse Entrepreneurial Leadership Institute, Cotonou), FAIEJ (2017–2018), FETAPH–ANPE Togo (2018), and TEF–UNDP Mali Alumni (2020).',
+          text: 'FASEG Alumni — University of Lomé (International Economics, 2010–2013), Alumni Van Duyse Entrepreneurial Leadership Institute (VELI, Cotonou, Benin, 2013–2016 — Business Administration & Leadership Education), FAIEJ (2017–2018), FETAPH–ANPE Togo (2018), and TEF–UNDP Mali Alumni (2020).',
         },
         {
           period: '2018 — 2024 · Togo–Mali Operations & International Sourcing',
