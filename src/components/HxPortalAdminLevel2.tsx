@@ -115,10 +115,30 @@ export default function HxPortalAdminLevel2({ locale, onOpenPortalTab }: Props) 
         .select('*')
         .single();
       if (!error && data) {
+        try {
+          const slug = `actu-${Date.now()}-${title.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 36)}`;
+          await getSb().from('hx_public_content_items').insert({
+            content_type: 'announcement',
+            slug,
+            title: title.trim(),
+            excerpt: summary.trim(),
+            body: summary.trim(),
+            status: 'published',
+            is_featured: true,
+            sort_order: 10,
+            target_url: '/news',
+            target_label: 'Lire l’actualité',
+            translations: { fr: { title: title.trim(), excerpt: summary.trim(), body: summary.trim(), target_label: 'Lire l’actualité' }, en: { title: title.trim(), excerpt: summary.trim(), body: summary.trim(), target_label: 'Read news' } },
+            metadata: { category, source: 'portal-l2' },
+            published_at: nowIso,
+          });
+        } catch {
+          // non-blocking mirror
+        }
         syncLocal([data as AnnouncementItem, ...items]);
         setTitle('');
         setSummary('');
-        setFeedback('Contenu publié et synchronisé avec Supabase.');
+        setFeedback('Contenu publié et synchronisé en direct sur le portail public (/news).');
         return;
       }
     } catch {
@@ -232,7 +252,7 @@ export default function HxPortalAdminLevel2({ locale, onOpenPortalTab }: Props) 
   };
 
   const shortcuts = [
-    { id: 'public-content', label: 'Pages & Contenus Publics', icon: FileText },
+    { id: 'public-content', label: 'Éditeur Pages Publiques (Sans Code)', icon: FileText },
     { id: 'projects', label: 'Projets & Divisions', icon: Briefcase },
     { id: 'crowdfunding-studio', label: 'Studio Crowdfunding, PDF & Pitch IA (V6.0)', icon: Flame },
     { id: 'crowdfunding', label: 'Campagnes Crowdfunding Live', icon: Handshake },
@@ -243,7 +263,7 @@ export default function HxPortalAdminLevel2({ locale, onOpenPortalTab }: Props) 
   return (
     <div style={{ display: 'grid', gap: 16 }}>
       {/* Raccourcis de contrôle direct vers tous les modules publiés */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 10 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 10 }}>
         {shortcuts.map((sc) => {
           const Icon = sc.icon;
           return (
@@ -255,13 +275,13 @@ export default function HxPortalAdminLevel2({ locale, onOpenPortalTab }: Props) 
                 display: 'flex',
                 alignItems: 'center',
                 gap: 10,
-                padding: '13px 15px',
+                padding: '10px 12px',
                 borderRadius: 14,
                 background: sc.id === 'crowdfunding-studio' ? '#fff7ed' : '#ffffff',
                 border: sc.id === 'crowdfunding-studio' ? '2px solid #ea580c' : '1px solid #e2e8f0',
                 color: '#0f172a',
                 fontWeight: 700,
-                fontSize: 14,
+                fontSize: 12.5,
                 cursor: 'pointer',
                 textAlign: 'left',
               }}
@@ -307,7 +327,7 @@ export default function HxPortalAdminLevel2({ locale, onOpenPortalTab }: Props) 
         )}
 
         <form onSubmit={handleAdd} style={{ display: 'grid', gap: 10, marginBottom: 18 }}>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: 10 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 10 }}>
             <input
               value={title}
               onChange={(e) => setTitle(e.target.value)}
@@ -370,7 +390,7 @@ export default function HxPortalAdminLevel2({ locale, onOpenPortalTab }: Props) 
               >
                 {isEditing ? (
                   <div style={{ display: 'grid', gap: 8 }}>
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: 8 }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 8 }}>
                       <input
                         value={editTitle}
                         onChange={(e) => setEditTitle(e.target.value)}

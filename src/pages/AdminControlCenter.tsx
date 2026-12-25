@@ -46,6 +46,7 @@ import AdminIntegrationHub from '../components/AdminIntegrationHub';
 import AdminV4GovernancePanel from '../components/AdminV4GovernancePanel';
 import HxCorporateConsoleLevel1 from '../components/HxCorporateConsoleLevel1';
 import HxPortalAdminLevel2 from '../components/HxPortalAdminLevel2';
+import AdminTrafficAnalytics from '../components/AdminTrafficAnalytics';
 import HxCrowdfundingPitchEngine from '../components/HxCrowdfundingPitchEngine';
 import AdminGroupCrmPanel from '../components/AdminGroupCrmPanel';
 import AdminFinanceBiPanel from '../components/AdminFinanceBiPanel';
@@ -105,8 +106,8 @@ type AuditEntry = {
   created_at:string;
 };
 
-type Tab = 'overview'|'corporate-l1'|'portal-l2'|'crowdfunding-studio'|'v4-governance'|'crm'|'finance'|'ai-center'|'commercial-ops'|'capital-vault'|'partners-hub'|'monitoring'|'users'|'audit'|'ecosystems'|'modules'|'module-content'|'public-content'|'crowdfunding'|'commercial-requests'|'projects'|'security'|'integrations';
-const ADMIN_TABS:Tab[]=['overview','corporate-l1','portal-l2','crowdfunding-studio','v4-governance','crm','finance','ai-center','commercial-ops','capital-vault','partners-hub','monitoring','users','audit','ecosystems','modules','module-content','public-content','crowdfunding','commercial-requests','projects','security','integrations'];
+type Tab = 'overview'|'analytics'|'corporate-l1'|'portal-l2'|'crowdfunding-studio'|'v4-governance'|'crm'|'finance'|'ai-center'|'commercial-ops'|'capital-vault'|'partners-hub'|'monitoring'|'users'|'audit'|'ecosystems'|'modules'|'module-content'|'public-content'|'crowdfunding'|'commercial-requests'|'projects'|'security'|'integrations';
+const ADMIN_TABS:Tab[]=['overview','analytics','corporate-l1','portal-l2','crowdfunding-studio','v4-governance','crm','finance','ai-center','commercial-ops','capital-vault','partners-hub','monitoring','users','audit','ecosystems','modules','module-content','public-content','crowdfunding','commercial-requests','projects','security','integrations'];
 type NavigationItem = {id:Tab;label:string;icon:LucideIcon;visible:boolean};
 type NavigationGroup = {label:string;items:NavigationItem[]};
 
@@ -184,9 +185,11 @@ export default function AdminControlCenter() {
 
   useEffect(()=>{
     if(!mobileNavOpen)return;
+    const prevOverflow=document.body.style.overflow;
+    document.body.style.overflow='hidden';
     const closeOnEscape=(event:KeyboardEvent)=>{if(event.key==='Escape')setMobileNavOpen(false);};
     window.addEventListener('keydown',closeOnEscape);
-    return ()=>window.removeEventListener('keydown',closeOnEscape);
+    return ()=>{document.body.style.overflow=prevOverflow;window.removeEventListener('keydown',closeOnEscape);};
   },[mobileNavOpen]);
 
   const loadProfile = useCallback(async (userId:string) => {
@@ -551,6 +554,7 @@ export default function AdminControlCenter() {
       label:shell.workspace,
       items:[
         {id:'overview',label:t.overview,icon:LayoutDashboard,visible:true},
+        {id:'analytics',label:fr?'Visites & Audience Live':'Live Traffic & Audience',icon:BarChart3,visible:true},
         {id:'v4-governance',label:fr?'Gouvernance V4 & Data Room':'V4 Governance & Data Room',icon:ShieldCheck,visible:true},
         {id:'projects',label:t.projects,icon:FolderKanban,visible:canReadProjects},
         {id:'crowdfunding',label:'Crowdfunding',icon:Wallet,visible:canReadProjects||canReadPublicContent},
@@ -567,7 +571,7 @@ export default function AdminControlCenter() {
       label:shell.extensions,
       items:[
         {id:'commercial-requests',label:fr?'Demandes commerciales':'Commercial requests',icon:ShoppingCart,visible:canReadCommercialRequests},
-        {id:'public-content',label:fr?'Catalogue public & contenus':'Public catalogue & content',icon:Megaphone,visible:canReadPublicContent},
+        {id:'public-content',label:fr?'Pages publiques & CMS':'Public pages & CMS',icon:Megaphone,visible:canReadPublicContent},
         {id:'modules',label:t.modules,icon:Boxes,visible:canReadModules},
         {id:'module-content',label:fr?'Dossiers des modules':'Module dossiers',icon:Boxes,visible:canReadModuleContent},
         {id:'ecosystems',label:t.ecosystems,icon:Network,visible:canReadEcosystems},
@@ -592,10 +596,11 @@ export default function AdminControlCenter() {
     'crowdfunding-studio': 'Studio Crowdfunding, PDF & Pitch IA',
     'corporate-l1': 'Console Corporate · Niveau 1',
     'portal-l2': 'Admin Portail · Niveau 2',
-    overview:t.overview,'v4-governance':fr?'Gouvernance V4 & Data Room':'V4 Governance & Data Room',crm:shell.crm,finance:shell.finance,'ai-center':t.ai,'commercial-ops':fr?'Devis PDF, Sourcing & Logistique':'PDF Quotes, Sourcing & Logistics','capital-vault':fr?'Data Room, NDA & Paiements':'Data Room, NDA & Payments','partners-hub':fr?'Partenaires & Hub Holding':'Partners & Holding Hub','monitoring':fr?'Suivi & Redevabilité':'Project Monitoring',users:t.users,audit:t.audit,ecosystems:t.ecosystems,modules:t.modules,'module-content':fr?'Dossiers des modules':'Module dossiers','public-content':fr?'Catalogue public & contenus':'Public catalogue & content',crowdfunding:'Crowdfunding','commercial-requests':fr?'Demandes commerciales':'Commercial requests',projects:t.projects,security:fr?'Sécurité & protection':'Security & protection',integrations:shell.integrations
+    overview:t.overview,analytics:fr?'Visites & Audience Live':'Live Traffic & Audience','v4-governance':fr?'Gouvernance V4 & Data Room':'V4 Governance & Data Room',crm:shell.crm,finance:shell.finance,'ai-center':t.ai,'commercial-ops':fr?'Devis PDF, Sourcing & Logistique':'PDF Quotes, Sourcing & Logistics','capital-vault':fr?'Data Room, NDA & Paiements':'Data Room, NDA & Payments','partners-hub':fr?'Partenaires & Hub Holding':'Partners & Holding Hub','monitoring':fr?'Suivi & Redevabilité':'Project Monitoring',users:t.users,audit:t.audit,ecosystems:t.ecosystems,modules:t.modules,'module-content':fr?'Dossiers des modules':'Module dossiers','public-content':fr?'Catalogue public & contenus':'Public catalogue & content',crowdfunding:'Crowdfunding','commercial-requests':fr?'Demandes commerciales':'Commercial requests',projects:t.projects,security:fr?'Sécurité & protection':'Security & protection',integrations:shell.integrations
   };
 
   function navigateTo(next:Tab) {
+    if(!ADMIN_TABS.includes(next)) return;
     setTab(next);
     const params=new URLSearchParams(window.location.search);
     if(params.get('tab')!==next){
@@ -604,6 +609,7 @@ export default function AdminControlCenter() {
     }
     setMobileNavOpen(false);
     setNavSearch('');
+    window.scrollTo({top:0,behavior:'instant' as ScrollBehavior});
   }
 
   return <section className="hx-admin-page hx-admin-app" dir={rtl?'rtl':'ltr'}>
@@ -673,8 +679,46 @@ export default function AdminControlCenter() {
           </div>
         </header>
 
+        <nav className="hx-admin-mobile-quickbar" aria-label={fr?'Navigation rapide des modules':'Quick module navigation'}>
+          <div className="hx-admin-quickbar-select-wrap">
+            <select
+              aria-label={fr?'Changer de module':'Switch module'}
+              value={tab}
+              onChange={e=>navigateTo(e.target.value as Tab)}
+            >
+              {navigationGroups.map(group=>{
+                const vis=group.items.filter(i=>i.visible);
+                if(!vis.length)return null;
+                return <optgroup key={group.label} label={group.label}>
+                  {vis.map(item=><option key={item.id} value={item.id}>{item.label}</option>)}
+                </optgroup>;
+              })}
+            </select>
+          </div>
+          <div className="hx-admin-quickbar-pills">
+            {[
+              {id:'overview' as Tab, label:fr?'Accueil':'Home'},
+              {id:'analytics' as Tab, label:fr?'Visites Live':'Live Visits'},
+              {id:'public-content' as Tab, label:fr?'Pages CMS':'CMS Pages'},
+              {id:'portal-l2' as Tab, label:fr?'Portail N2':'Portal L2'},
+              {id:'projects' as Tab, label:fr?'Projets':'Projects'},
+              {id:'crowdfunding' as Tab, label:'Crowdfunding'},
+              {id:'commercial-requests' as Tab, label:fr?'Demandes':'Requests'},
+              {id:'users' as Tab, label:fr?'Utilisateurs':'Users'},
+            ].filter(p=>navigationGroups.some(g=>g.items.some(i=>i.id===p.id&&i.visible))).map(pill=>
+              <button
+                key={pill.id}
+                type="button"
+                className={tab===pill.id?'is-active':''}
+                onClick={()=>navigateTo(pill.id)}
+              >{pill.label}</button>
+            )}
+          </div>
+        </nav>
+
         <main className="hx-admin-content" id="hx-admin-content">
-          {tab==='overview'&&<AdminV2Dashboard
+          {tab==='analytics'&&<AdminTrafficAnalytics locale={locale}/>}
+          {tab==='overview'&&<><AdminTrafficAnalytics locale={locale} compact onOpenFull={()=>navigateTo('analytics')}/><AdminV2Dashboard
             userId={session.user.id}
             fullName={profile.full_name||''}
             email={profile.email||session.user.email||''}
@@ -696,10 +740,10 @@ export default function AdminControlCenter() {
             canReadSecurity={canReadSecurity}
             canReadIntegrations={canReadIntegrations}
             onNavigate={next=>navigateTo(next)}
-          />}
+          /></>}
 
-          {tab==='corporate-l1'&&<HxCorporateConsoleLevel1 locale={locale} onOpenPortalTab={(nextTab) => setTab(nextTab as Tab)}/>}
-          {tab==='portal-l2'&&<HxPortalAdminLevel2 locale={locale} onOpenPortalTab={(nextTab) => setTab(nextTab as Tab)}/>}
+          {tab==='corporate-l1'&&<HxCorporateConsoleLevel1 locale={locale} onOpenPortalTab={(nextTab) => navigateTo(nextTab as Tab)}/>}
+          {tab==='portal-l2'&&<HxPortalAdminLevel2 locale={locale} onOpenPortalTab={(nextTab) => navigateTo(nextTab as Tab)}/>}
           {tab==='crowdfunding-studio'&&<HxCrowdfundingPitchEngine/>}
           {tab==='v4-governance'&&<AdminV4GovernancePanel locale={locale}/>}
           {tab==='crm'&&(canReadCommercialRequests||canReadDirectory)&&<AdminGroupCrmPanel locale={locale}/>}

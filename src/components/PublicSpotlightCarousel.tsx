@@ -11,7 +11,7 @@ export default function PublicSpotlightCarousel(){
   const [items,setItems]=useState<PublicContentItem[]>([]);
   const [active,setActive]=useState(0);
   const [paused,setPaused]=useState(()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  useEffect(()=>{let alive=true;void getPublicContent('banner').then(data=>{if(alive){setItems(data);setActive(0);}});return()=>{alive=false;};},[]);
+  useEffect(()=>{let alive=true;void getPublicContent('banner').then(data=>{if(alive){setItems(data.filter(x=>!x.slug.startsWith('cms-')&&!x.metadata?.cms_block));setActive(0);}});return()=>{alive=false;};},[]);
   useEffect(()=>{
     if(paused||items.length<2)return;
     const timer=window.setInterval(()=>setActive(current=>(current+1)%items.length),6500);

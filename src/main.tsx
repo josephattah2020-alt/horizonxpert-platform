@@ -3,6 +3,8 @@ import ReactDOM from 'react-dom/client';
 import { BrowserRouter, Routes, Route, useLocation, Navigate } from 'react-router-dom';
 import { LanguageProvider, useLanguage } from './lib/Language';
 import { CurrencyProvider } from './lib/CurrencyContext';
+import { SiteCmsProvider } from './lib/siteCms';
+import { PublicVisitAndTagsTracker } from './lib/visitTracker';
 import { resolveRouteSeo } from './lib/seoConfig';
 import './styles.css';
 import './hx-horizontal-rails.css';
@@ -86,13 +88,14 @@ function Metadata() {
     canonical.setAttribute('href', seo.canonicalUrl);
   }, [pathname, locale]);
 
-  return null;
+  return <PublicVisitAndTagsTracker locale={locale} />;
 }
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <LanguageProvider>
       <CurrencyProvider>
+        <SiteCmsProvider>
         <BrowserRouter>
           <HorizonXpertSplash />
           <Metadata />
@@ -194,6 +197,7 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
             </Route>
           </Routes>
         </BrowserRouter>
+        </SiteCmsProvider>
       </CurrencyProvider>
     </LanguageProvider>
   </React.StrictMode>

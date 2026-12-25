@@ -673,6 +673,7 @@ export default function LiveCrowdfundingModule(_props: { onSelectForAi?: (c: { t
                         style={{
                           width: idx === slideIdx ? 16 : 6,
                           height: 6,
+                          minHeight: 6,
                           minWidth: 0,
                           padding: 0,
                           borderRadius: 999,

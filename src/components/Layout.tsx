@@ -1,3 +1,4 @@
+import { GlobalCmsAnnouncementBar, ActiveRouteCmsSection } from './CmsPageBridge';
 import FooterExtras from './FooterExtras';
 import PortalAppChrome from './PortalAppChrome';
 import { useEffect, useState } from 'react';
@@ -184,8 +185,8 @@ export default function Layout() {
         )}
       </header>
       <a href="#hx-main-content" className="hx-skip-link">{locale === 'fr' ? 'Aller au contenu principal' : 'Skip to main content'}</a>
-      <main id="hx-main-content">
-        <Outlet />
+      <GlobalCmsAnnouncementBar /><main id="hx-main-content">
+        <ActiveRouteCmsSection /><Outlet />
       </main>
       <section className="contact-strip">
         <div className="container">
