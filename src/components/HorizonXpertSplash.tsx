@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 
-const HX_SPLASH_KEY = 'hx_splash_seen_v7_0';
+const HX_SPLASH_KEY = 'hx_splash_seen_v7_5_2';
 
 export const HorizonXpertSplash: React.FC = () => {
   const [phase, setPhase] = useState<'visible' | 'leaving' | 'done'>(() => {
@@ -39,27 +39,35 @@ export const HorizonXpertSplash: React.FC = () => {
     >
       <div className="hx-splash-ambient" aria-hidden="true" />
       <div className="hx-splash-core">
-        <div className="hx-splash-mark-wrap">
-          <div className="hx-splash-ring" aria-hidden="true" />
+        <div
+          style={{
+            background: '#ffffff',
+            borderRadius: 22,
+            padding: '18px 26px',
+            boxShadow: '0 22px 55px rgba(0, 12, 52, 0.48), 0 0 0 1px rgba(255, 255, 255, 0.22)',
+            display: 'inline-flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            maxWidth: '88vw',
+          }}
+        >
           <img
-            src="/horizonxpert-globe-mark.png?v=7.0.0"
-            alt="HorizonXpert"
-            className="hx-splash-globe-img"
-            width="132"
-            height="108"
+            src="/horizonxpert-logo.webp?v=7.5.2"
+            alt="HORIZONXPERT — Solutions Multisectorielles"
+            width="320"
+            height="96"
             decoding="sync"
             fetchPriority="high"
+            style={{
+              display: 'block',
+              width: 'min(76vw, 320px)',
+              height: 'auto',
+              objectFit: 'contain',
+            }}
           />
         </div>
 
-        <div className="hx-splash-wordmark hx-splash-wordmark-official">
-          <span>Horizon</span>
-          <span className="hx-gold">Xpert</span>
-        </div>
-        <div className="hx-splash-tagline hx-splash-tagline-official">
-          Solutions Multisectorielles
-        </div>
-        <div className="hx-splash-loader" aria-hidden="true">
+        <div className="hx-splash-loader" aria-hidden="true" style={{ marginTop: 22 }}>
           <div className="hx-splash-loader-bar" />
         </div>
         <div className="hx-splash-location">Lomé, Togo · Afrique de l’Ouest</div>
