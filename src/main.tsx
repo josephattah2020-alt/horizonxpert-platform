@@ -24,6 +24,7 @@ const AdsPage = lazy(() => import('./pages/AdsPage'));
 const InvestmentPage = lazy(() => import('./pages/InvestmentPage'));
 const ProjectsPage = lazy(() => import('./pages/ProjectsPage'));
 const AgroPlateauxProjectPage = lazy(() => import('./pages/AgroPlateauxProjectPage'));
+const GoshenEphraimProjectPage = lazy(() => import('./pages/GoshenEphraimProjectPage'));
 const NewsPage = lazy(() => import('./pages/NewsPage'));
 import PublicServicesPage from './components/PublicServices';
 const EcosystemHubPage = lazy(() => import('./pages/EcosystemHubPage'));
@@ -120,6 +121,7 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
               <Route path="projects" element={<ProjectsPage />} />
               <Route path="projects/agro-industrie-plateaux" element={<Suspense fallback={<RouteLoading />}><AgroPlateauxProjectPage /></Suspense>} />
               <Route path="projects/danyi-wetrope" element={<Navigate to="/projects/agro-industrie-plateaux" replace />} />
+              <Route path="projects/goshen-ephraim" element={<Suspense fallback={<RouteLoading />}><GoshenEphraimProjectPage /></Suspense>} />
               <Route path="ecosystems" element={<EcosystemHubPage />} />
               <Route path="divisions/:slug" element={<DivisionPage />} />
               <Route path="modules" element={<Navigate to="/solutions" replace />} />
@@ -183,6 +185,7 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
               <Route path="en/press" element={<Suspense fallback={<RouteLoading />}><PressKitPage /></Suspense>} />
               <Route path="en/projects" element={<ProjectsPage />} />
               <Route path="en/projects/agro-industrie-plateaux" element={<Suspense fallback={<RouteLoading />}><AgroPlateauxProjectPage /></Suspense>} />
+              <Route path="en/projects/goshen-ephraim" element={<Suspense fallback={<RouteLoading />}><GoshenEphraimProjectPage /></Suspense>} />
               <Route path="en/invest" element={<InvestmentPage />} />
               <Route path="es" element={<Home />} />
               <Route path="pt" element={<Home />} />

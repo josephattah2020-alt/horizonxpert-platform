@@ -131,6 +131,15 @@ const ROUTES = [
     h1: 'Complexe Agro-Industriel Intégré des Plateaux',
     body: 'Implanté à Danyi Wetrope (Préfecture de Danyi, Région des Plateaux, Togo) : 32,5 ha projetés, unité de transformation inox & alambic 100 L, 6 familles de plantes médicinales, aromatiques et nutritionnelles, Data Room 12 dossiers sous NDA.',
   },
+  {
+    route: '/projects/goshen-ephraim',
+    title: 'GOSHEN-EPHRAIM Agro-Industries — Programme Agro n° 2 | HORIZONXPERT',
+    description: 'Programme souveraineté alimentaire (Plateau de Danyi, Togo) : manioc mécanisé, maraîchage sous serre, transformation amidon/gari, solaire hybride et aquaculture RAS 3 000 t tilapia/an.',
+    ogImage: `${ORIGIN}/og/og-goshen-ephraim-1200x630.jpg?v=${OG_V}`,
+    schemaType: 'WebPage',
+    h1: 'GOSHEN-EPHRAIM Agro-Industries — Programme Agro n° 2 (Plateau de Danyi, Togo)',
+    body: 'Programme de souveraineté alimentaire sur le Plateau de Danyi (Togo) : manioc mécanisé, maraîchage sous serre, transformation amidon/gari, solaire hybride et aquaculture RAS 3 000 t tilapia/an (quota légal togolais 10 % local).',
+  },
 
   {
     route: '/crowdfunding/equipmall-lome',
@@ -288,6 +297,17 @@ const ROUTES = [
     h1: 'Plateaux Integrated Agro-Industrial Complex',
     body: 'Located in Danyi Wetrope (Danyi Prefecture, Plateaux Region, Togo): 32.5 ha projected, stainless processing & 100 L distillation unit, 6 medicinal/aromatic/nutritional plant families, 12-folder NDA Data Room.',
   },
+  {
+    route: '/en/projects/goshen-ephraim',
+    lang: 'en',
+    ogLocale: 'en_US',
+    title: 'GOSHEN-EPHRAIM Agro-Industries — Agro Program #2 | HORIZONXPERT',
+    description: 'Food sovereignty program (Danyi Plateau, Togo): mechanized cassava, greenhouse vegetables, starch/gari processing, hybrid solar and 3,000 t/yr RAS tilapia aquaculture.',
+    ogImage: `${ORIGIN}/og/og-goshen-ephraim-1200x630.jpg?v=${OG_V}`,
+    schemaType: 'WebPage',
+    h1: 'GOSHEN-EPHRAIM Agro-Industries — Agro Program #2 (Danyi Plateau, Togo)',
+    body: 'Food sovereignty agro-industrial program on the Danyi Plateau (Togo): mechanized cassava, greenhouse vegetables, starch/gari processing, hybrid solar and 3,000 t/yr RAS tilapia aquaculture.',
+  },
 
   {
     route: '/en/invest',
@@ -324,8 +344,8 @@ const ROUTES = [
   }
 ];
 
-function escapeAttr(str) {
-  return str.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+function escapeAttr(str = '') {
+  return String(str ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
 function buildRouteJsonLd(item) {

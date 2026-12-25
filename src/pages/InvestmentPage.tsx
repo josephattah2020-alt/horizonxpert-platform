@@ -46,7 +46,7 @@ export default function InvestmentPage() {
     qInst && validInstruments.includes(qInst) ? qInst : 'project_finance'
   );
   const [showAgroDataRoom, setShowAgroDataRoom] = useState<boolean>(
-    initialProject === 'agro-industrie-plateaux' || initialProject === 'danyi-wetrope'
+    initialProject === 'agro-industrie-plateaux' || initialProject === 'danyi-wetrope' || initialProject === 'goshen-ephraim'
   );
   const [selectedDocs, setSelectedDocs] = useState<string[]>(['note-institutionnelle-horizonxpert']);
   const [fullName, setFullName] = useState('');
@@ -262,6 +262,7 @@ export default function InvestmentPage() {
                 </span>
               </div>
               <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                <Link to="/projects/goshen-ephraim" className="hx-v4-filter-btn" style={{ textDecoration: 'none' }}>GOSHEN-EPHRAIM (Prog. 2)</Link>
                 <Link to="/projects/agro-industrie-plateaux" className="hx-v4-filter-btn" style={{ textDecoration: 'none' }}>
                   {fr ? 'Voir la fiche projet' : 'View project page'} <ArrowUpRight size={13} />
                 </Link>

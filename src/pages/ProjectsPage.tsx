@@ -25,6 +25,7 @@ import {
   type V4ProjectStatus,
 } from '../lib/v4Portfolio';
 import LiveCrowdfundingModule from '../components/LiveCrowdfundingModule';
+import CampaignShareToolbar from '../components/CampaignShareToolbar';
 import { PortfolioMaturityChart } from '../components/HxVisualShowcase';
 import AiProjectPitchStudio, { type PitchSeed } from '../components/AiProjectPitchStudio';
 
@@ -139,7 +140,7 @@ export default function ProjectsPage() {
           >
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
               <span style={{ fontSize: 11, fontWeight: 800, color: '#F7B34D', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-                {locale === 'fr' ? 'PROJET PILOTE EN LEVÉE DE FONDS · DATA ROOM 12 DOSSIERS' : 'FLAGSHIP FUNDRAISING PROJECT · 12-FOLDER DATA ROOM'}
+                {locale === 'fr' ? 'PROGRAMME AGRO N° 1 (PRIORITAIRE) · PLANTES MÉDICINALES & ÉPICES' : 'AGRO PROGRAM #1 (PRIORITY) · MEDICINAL PLANTS & SPICES'}
               </span>
               <h2 style={{ margin: 0, fontSize: 'clamp(1.25rem, 2.5vw, 1.65rem)', color: '#FFFFFF' }}>
                 {locale === 'fr' ? 'Complexe Agro-Industriel Intégré des Plateaux' : 'Plateaux Integrated Agro-Industrial Complex'}
@@ -165,10 +166,79 @@ export default function ProjectsPage() {
                   {locale === 'fr' ? 'Accès Data Room sous NDA' : 'NDA Data Room Access'}
                 </Link>
               </div>
+              <div style={{ marginTop: 6 }}>
+                <CampaignShareToolbar
+                  compact
+                  dark
+                  title={locale === 'fr' ? 'Complexe Agro-Industriel Intégré des Plateaux — HORIZONXPERT' : 'Plateaux Integrated Agro-Industrial Complex — HORIZONXPERT'}
+                  summary={locale === 'fr' ? 'Projet agro-industriel (site de Danyi Wetrope, Togo) · Dossier bancaire 250 M FCFA + Tranche participative 15 M FCFA' : 'Agro-industrial complex (Danyi Wetrope, Togo) · 250M XOF bank dossier + 15M XOF participatory tranche'}
+                  url="https://horizonxpert-portal.phattah6.workers.dev/projects/agro-industrie-plateaux"
+                />
+              </div>
             </div>
             <img
               src="/visuals/agro-plateaux/campus-aerial.webp"
               alt={locale === 'fr' ? 'Complexe Agro-Industriel Intégré des Plateaux' : 'Plateaux Integrated Agro-Industrial Complex'}
+              style={{ width: '100%', maxHeight: 195, objectFit: 'cover', borderRadius: 12, border: '1px solid rgba(255,255,255,0.2)', display: 'block' }}
+            />
+          </div>
+
+          {/* PROGRAMME AGRO N° 2 : GOSHEN-EPHRAIM AGRO-INDUSTRIES (TEST PARALLÈLE MULTICANAUX) */}
+          <div
+            style={{
+              marginTop: 14,
+              background: 'linear-gradient(135deg, #0A256E 0%, #133899 100%)',
+              color: '#FFFFFF',
+              borderRadius: 18,
+              padding: '20px 22px',
+              border: '1px solid rgba(147,197,253,0.45)',
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+              gap: 18,
+              alignItems: 'center',
+            }}
+          >
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+              <span style={{ fontSize: 11, fontWeight: 800, color: '#FDBA74', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
+                {locale === 'fr' ? 'PROGRAMME AGRO N° 2 · SOUVERAINETÉ ALIMENTAIRE & AQUACULTURE RAS' : 'AGRO PROGRAM #2 · FOOD SOVEREIGNTY & RAS AQUACULTURE'}
+              </span>
+              <h2 style={{ margin: 0, fontSize: 'clamp(1.2rem, 2.4vw, 1.55rem)', color: '#FFFFFF' }}>
+                GOSHEN-EPHRAIM Agro-Industries
+              </h2>
+              <p style={{ margin: 0, fontSize: 13.5, color: '#DCE8FF', lineHeight: 1.55 }}>
+                {locale === 'fr'
+                  ? `Plateau de Danyi (foncier dédié via dividende foncier 5 %) · Phasage A → B → B+ → C · Phase A : ${formatFromXof(334_145_300, { compact: true })} (manioc mécanisé & serres, TRI 36,2 %) · Cible Phase C : 3 000 t tilapia/an (quota légal 10 % local).`
+                  : `Danyi Plateau (dedicated land via 5% land dividend) · Phased A → B → B+ → C · Phase A: ${formatFromXof(334_145_300, { compact: true })} (mechanized cassava & greenhouses, 36.2% IRR) · Phase C target: 3,000 t/yr RAS tilapia (10% local quota).`}
+              </p>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, paddingTop: 4 }}>
+                <Link
+                  to="/projects/goshen-ephraim"
+                  className="button button-champagne"
+                  style={{ background: '#EA6A12', borderColor: '#EA6A12', color: '#FFFFFF', fontWeight: 700, padding: '9px 15px', fontSize: 13.5 }}
+                >
+                  {locale === 'fr' ? 'Explorer GOSHEN-EPHRAIM' : 'Explore GOSHEN-EPHRAIM'} <ArrowUpRight size={15} />
+                </Link>
+                <Link
+                  to="/invest?project=goshen-ephraim&instrument=equity_jv"
+                  className="button"
+                  style={{ background: 'rgba(255,255,255,0.12)', borderColor: 'rgba(255,255,255,0.3)', color: '#FFFFFF', padding: '9px 14px', fontSize: 13.5 }}
+                >
+                  {locale === 'fr' ? 'Co-investir / Data Room NDA' : 'Co-Invest / NDA Data Room'}
+                </Link>
+              </div>
+              <div style={{ marginTop: 6 }}>
+                <CampaignShareToolbar
+                  compact
+                  dark
+                  title={locale === 'fr' ? 'GOSHEN-EPHRAIM Agro-Industries — HORIZONXPERT' : 'GOSHEN-EPHRAIM Agro-Industries — HORIZONXPERT'}
+                  summary={locale === 'fr' ? 'Manioc mécanisé, maraîchage sous serre & aquaculture RAS 3 000 t/an (Plateau de Danyi, Togo) · Dividende foncier 5 % · Levée multicanaux' : 'Mechanized cassava, greenhouses & 3,000 t/yr RAS tilapia (Danyi Plateau, Togo) · 5% land dividend · Multichannel fundraising'}
+                  url="https://horizonxpert-portal.phattah6.workers.dev/projects/goshen-ephraim"
+                />
+              </div>
+            </div>
+            <img
+              src="/visuals/goshen-ephraim/goshen-hero.webp"
+              alt="GOSHEN-EPHRAIM Agro-Industries"
               style={{ width: '100%', maxHeight: 195, objectFit: 'cover', borderRadius: 12, border: '1px solid rgba(255,255,255,0.2)', display: 'block' }}
             />
           </div>
@@ -268,6 +338,11 @@ export default function ProjectsPage() {
                               {locale === 'fr' ? 'Fiche complète' : 'Full showcase'} <ArrowUpRight size={13} />
                             </Link>
                           )}
+                          {project.slug === 'goshen-ephraim' && (
+                            <Link to="/projects/goshen-ephraim" style={{ fontWeight: 800, fontSize: 13, color: '#0032A8' }}>
+                              {locale === 'fr' ? 'Fiche complète' : 'Full showcase'} <ArrowUpRight size={13} />
+                            </Link>
+                          )}
                           <Link to={`/invest?project=${encodeURIComponent(project.slug)}`} style={{ fontWeight: 700, fontSize: 13 }}>
                             Demander le dossier <ArrowUpRight size={13} />
                           </Link>
@@ -290,6 +365,11 @@ export default function ProjectsPage() {
                 </div>
               )}
 
+              <CampaignShareToolbar
+                compact
+                title={locale === 'fr' ? 'Portefeuille Projets HORIZONXPERT' : 'HORIZONXPERT Project Portfolio'}
+                summary={locale === 'fr' ? 'Découvrez les projets ouverts au financement, précommandes et partenariats chez HORIZONXPERT (Togo).' : 'Explore projects open to funding, pre-orders and partnerships at HORIZONXPERT (Togo).'}
+              />
               <PortfolioMaturityChart projects={projects} />
             </div>
           )}

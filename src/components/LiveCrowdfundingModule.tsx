@@ -20,6 +20,8 @@ import {
 } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { useLanguage } from '../lib/Language';
+import { useCurrency } from '../lib/CurrencyContext';
+import CampaignShareToolbar from './CampaignShareToolbar';
 import { ECOSYSTEM_URLS } from '../lib/ecosystems';
 
 interface RewardTier {
@@ -247,6 +249,8 @@ function getEmbedUrl(raw: string): string {
 
 export default function LiveCrowdfundingModule(_props: { onSelectForAi?: (c: { title: string; sector?: string; summary?: string; budgetXof?: number }) => void }) {
   const { locale } = useLanguage();
+  const { formatFromXof } = useCurrency();
+  const fmtLive = (n: number) => formatFromXof(n || 0);
   const fr = locale === 'fr';
 
   const [campaigns, setCampaigns] = useState<PublicCampaign[]>([EQUIPMALL_V315_CAMPAIGN]);
@@ -479,13 +483,13 @@ export default function LiveCrowdfundingModule(_props: { onSelectForAi?: (c: { t
             email: donorEmail.trim(),
             phone: donorPhone.trim(),
             organization: pledgeType,
-            message: `Engagement ${fmtXof(numAmount)} (${pledgeType}) — ${note.trim()}`,
+            message: `Engagement ${fmtLive(numAmount)} (${pledgeType}) — ${note.trim()}`,
           });
         }
       }
       trackGtm('hx_crowdfunding_pledge_submit', pledgeType);
       setFeedback(
-        `Engagement enregistré (${fmtXof(numAmount)}) en statut "En attente de validation". L’équipe HORIZONXPERT vous contactera sur ${donorEmail.trim()} pour confirmation écrite et suivi.`
+        `Engagement enregistré (${fmtLive(numAmount)}) en statut "En attente de validation". L’équipe HORIZONXPERT vous contactera sur ${donorEmail.trim()} pour confirmation écrite et suivi.`
       );
       setDonorName('');
       setDonorEmail('');
@@ -499,7 +503,7 @@ export default function LiveCrowdfundingModule(_props: { onSelectForAi?: (c: { t
   }
 
   const shareText = encodeURIComponent(
-    `${current.title} — Objectif ${fmtXof(current.goalXof)} (Pilote Lomé 2027 · HORIZONXPERT)`
+    `${current.title} — Objectif ${fmtLive(current.goalXof)} (Pilote Lomé 2027 · HORIZONXPERT)`
   );
   const waHref = `https://wa.me/?text=${shareText}%20${encodeURIComponent(`${shareBaseUrl}&utm_source=whatsapp&utm_medium=social`)}`;
   const fbHref = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(`${shareBaseUrl}&utm_source=facebook&utm_medium=social`)}`;
@@ -512,7 +516,7 @@ export default function LiveCrowdfundingModule(_props: { onSelectForAi?: (c: { t
       <div>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginBottom: 10 }}>
           <div>
-            <span style={{ fontSize: 11.5, fontWeight: 800, color: '#087a5b', letterSpacing: '0.07em', textTransform: 'uppercase' }}>
+            <span style={{ fontSize: 11.5, fontWeight: 800, color: '#0032A8', letterSpacing: '0.07em', textTransform: 'uppercase' }}>
               CAMPAGNES OUVERTES · GLISSER & CLIQUER
             </span>
             <h2 style={{ margin: '2px 0 0', fontSize: 'clamp(1.2rem, 2.5vw, 1.55rem)', color: '#071b3a' }}>
@@ -549,10 +553,10 @@ export default function LiveCrowdfundingModule(_props: { onSelectForAi?: (c: { t
                   </div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12.5, color: '#334155' }}>
                     <span>
-                      <strong style={{ color: '#087a5b' }}>{fmtXof(c.raisedXof)}</strong> engagés
+                      <strong style={{ color: '#0032A8' }}>{fmtLive(c.raisedXof)}</strong> engagés
                     </span>
                     <span>
-                      Objectif <strong>{fmtXof(c.goalXof)}</strong>
+                      Objectif <strong>{fmtLive(c.goalXof)}</strong>
                     </span>
                   </div>
                   <button
@@ -615,7 +619,7 @@ export default function LiveCrowdfundingModule(_props: { onSelectForAi?: (c: { t
                     padding: '6px 12px',
                     borderRadius: 999,
                     border: 0,
-                    background: speaking ? '#dc2626' : '#087a5b',
+                    background: speaking ? '#dc2626' : '#0032A8',
                     color: '#fff',
                     fontWeight: 700,
                     fontSize: 12,
@@ -651,15 +655,15 @@ export default function LiveCrowdfundingModule(_props: { onSelectForAi?: (c: { t
               )}
 
               {!embedVideo && current.slides.length > 1 && (
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6, flexWrap: 'wrap', width: '100%' }}>
                   <button
                     type="button"
                     onClick={() => setSlideIdx((i) => (i === 0 ? current.slides.length - 1 : i - 1))}
-                    style={{ display: 'inline-flex', alignItems: 'center', gap: 4, padding: '6px 10px', borderRadius: 8, border: '1px solid rgba(255,255,255,0.22)', background: 'transparent', color: '#fff', fontSize: 12, cursor: 'pointer' }}
+                    style={{ display: 'inline-flex', alignItems: 'center', gap: 3, padding: '5px 8px', borderRadius: 8, border: '1px solid rgba(255,255,255,0.22)', background: 'transparent', color: '#fff', fontSize: 11.5, cursor: 'pointer', whiteSpace: 'nowrap', flexShrink: 0 }}
                   >
-                    <ChevronLeft size={14} /> Précédent
+                    <ChevronLeft size={13} /> Précédent
                   </button>
-                  <div style={{ display: 'flex', gap: 6 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 4, flexShrink: 1 }}>
                     {current.slides.map((s, idx) => (
                       <button
                         key={s.num}
@@ -667,8 +671,10 @@ export default function LiveCrowdfundingModule(_props: { onSelectForAi?: (c: { t
                         aria-label={`Slide ${idx + 1}`}
                         onClick={() => setSlideIdx(idx)}
                         style={{
-                          width: idx === slideIdx ? 22 : 8,
-                          height: 8,
+                          width: idx === slideIdx ? 16 : 6,
+                          height: 6,
+                          minWidth: 0,
+                          padding: 0,
                           borderRadius: 999,
                           border: 0,
                           background: idx === slideIdx ? '#fbbf24' : 'rgba(255,255,255,0.32)',
@@ -681,9 +687,9 @@ export default function LiveCrowdfundingModule(_props: { onSelectForAi?: (c: { t
                   <button
                     type="button"
                     onClick={() => setSlideIdx((i) => (i + 1) % current.slides.length)}
-                    style={{ display: 'inline-flex', alignItems: 'center', gap: 4, padding: '6px 10px', borderRadius: 8, border: '1px solid rgba(255,255,255,0.22)', background: 'transparent', color: '#fff', fontSize: 12, cursor: 'pointer' }}
+                    style={{ display: 'inline-flex', alignItems: 'center', gap: 3, padding: '5px 8px', borderRadius: 8, border: '1px solid rgba(255,255,255,0.22)', background: 'transparent', color: '#fff', fontSize: 11.5, cursor: 'pointer', whiteSpace: 'nowrap', flexShrink: 0 }}
                   >
-                    Suivant <ChevronRight size={14} />
+                    Suivant <ChevronRight size={13} />
                   </button>
                 </div>
               )}
@@ -742,7 +748,7 @@ export default function LiveCrowdfundingModule(_props: { onSelectForAi?: (c: { t
                     </div>
                     <div className="hx61-kpi-box">
                       <small style={{ color: '#64748b' }}>CA visé 2027 → 2036</small>
-                      <div style={{ fontWeight: 800, color: '#087a5b', fontSize: 15 }}>52,27 M → 317,91 M</div>
+                      <div style={{ fontWeight: 800, color: '#0032A8', fontSize: 15 }}>52,27 M → 317,91 M</div>
                     </div>
                     <div className="hx61-kpi-box">
                       <small style={{ color: '#64748b' }}>DSCR min (2029)</small>
@@ -750,7 +756,7 @@ export default function LiveCrowdfundingModule(_props: { onSelectForAi?: (c: { t
                     </div>
                     <div className="hx61-kpi-box">
                       <small style={{ color: '#64748b' }}>VAN (12 %) / TRI</small>
-                      <div style={{ fontWeight: 800, color: '#087a5b', fontSize: 15 }}>+21,44 M / 16,7 %</div>
+                      <div style={{ fontWeight: 800, color: '#0032A8', fontSize: 15 }}>+21,44 M / 16,7 %</div>
                     </div>
                   </div>
                   <div>
@@ -806,7 +812,7 @@ export default function LiveCrowdfundingModule(_props: { onSelectForAi?: (c: { t
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, marginBottom: 4 }}>
                         <strong style={{ color: '#071b3a', fontSize: 14 }}>{tier.title}</strong>
                         <span style={{ background: '#071b3a', color: '#fff', fontSize: 12, fontWeight: 800, padding: '3px 9px', borderRadius: 999, whiteSpace: 'nowrap' }}>
-                          {fmtXof(tier.amount)}
+                          {fmtLive(tier.amount)}
                         </span>
                       </div>
                       <p style={{ margin: 0, fontSize: 12.8, color: '#334155' }}>{tier.perk}</p>
@@ -827,43 +833,23 @@ export default function LiveCrowdfundingModule(_props: { onSelectForAi?: (c: { t
               )}
             </div>
 
-            {/* KIT PARTAGE RÉSEAUX SOCIAUX & CAMPAGNES UTM / GTM */}
-            <div style={{ background: '#f1f5f9', border: '1px solid #cbd5e1', borderRadius: 14, padding: 14 }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginBottom: 10 }}>
-                <strong style={{ fontSize: 13, color: '#071b3a', display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                  <Share2 size={14} /> Partager cette campagne
-                </strong>
-                {copyMsg && <span style={{ fontSize: 12, fontWeight: 700, color: '#087a5b' }}>{copyMsg}</span>}
-              </div>
-              <div className="hx61-share-row">
-                <a href={waHref} target="_blank" rel="noopener noreferrer" className="hx61-share-btn" onClick={() => trackGtm('hx_share_click', 'whatsapp')}>
-                  WhatsApp
-                </a>
-                <a href={fbHref} target="_blank" rel="noopener noreferrer" className="hx61-share-btn" onClick={() => trackGtm('hx_share_click', 'facebook')}>
-                  Facebook
-                </a>
-                <a href={liHref} target="_blank" rel="noopener noreferrer" className="hx61-share-btn" onClick={() => trackGtm('hx_share_click', 'linkedin')}>
-                  LinkedIn
-                </a>
-                <a href={xHref} target="_blank" rel="noopener noreferrer" className="hx61-share-btn" onClick={() => trackGtm('hx_share_click', 'x')}>
-                  X / Twitter
-                </a>
-                <button type="button" className="hx61-share-btn" onClick={() => copyUtmLink('google_ads')}>
-                  <Copy size={13} /> Copier le lien de partage
-                </button>
-              </div>
-            </div>
+            {/* KIT PARTAGE RÉSEAUX SOCIAUX OFFICIELS (V7.2) */}
+            <CampaignShareToolbar
+              title={current.title}
+              summary={current.subtitle || current.summary}
+              url={typeof window !== 'undefined' ? window.location.href : 'https://horizonxpert-portal.phattah6.workers.dev/projects'}
+            />
           </div>
 
           {/* COLONNE DROITE : COMPTEUR TRANSPARENT + FORMULAIRE D'ENGAGEMENT (100% RESPONSIVE) */}
           <div style={{ background: '#f8fafc', border: '1px solid #dbe3ed', borderRadius: 16, padding: 16, display: 'flex', flexDirection: 'column', gap: 14, minWidth: 0 }}>
             <div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 8 }}>
-                <span style={{ fontSize: 22, fontWeight: 900, color: '#087a5b' }}>{fmtXof(current.raisedXof)}</span>
+                <span style={{ fontSize: 22, fontWeight: 900, color: '#0032A8' }}>{fmtLive(current.raisedXof)}</span>
                 <span style={{ fontSize: 12, fontWeight: 700, color: '#475569' }}>{pct} %</span>
               </div>
               <div style={{ fontSize: 12.5, color: '#475569', margin: '2px 0 8px' }}>
-                engagés sur un objectif pilote de <strong style={{ color: '#071b3a' }}>{fmtXof(current.goalXof)}</strong>
+                engagés sur un objectif pilote de <strong style={{ color: '#071b3a' }}>{fmtLive(current.goalXof)}</strong>
               </div>
               <div className="hx61-progress-track">
                 <div className="hx61-progress-fill" style={{ width: `${Math.max(pct, 2)}%` }} />
@@ -873,14 +859,14 @@ export default function LiveCrowdfundingModule(_props: { onSelectForAi?: (c: { t
                   <Users size={13} /> <strong>{current.backersCount}</strong> engagé (promoteur)
                 </span>
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                  <TrendingUp size={13} /> Reste : <strong>{fmtXof(remaining)}</strong>
+                  <TrendingUp size={13} /> Reste : <strong>{fmtLive(remaining)}</strong>
                 </span>
               </div>
             </div>
 
             <form onSubmit={submitPledge} style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               <div style={{ fontWeight: 800, fontSize: 14.5, color: '#071b3a', display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                <HeartHandshake size={16} color="#087a5b" /> Soutenir, précommander ou demander la Data Room
+                <HeartHandshake size={16} color="#0032A8" /> Soutenir, précommander ou demander la Data Room
               </div>
 
               <select className="hx61-input" value={pledgeType} onChange={(e) => setPledgeType(e.target.value)}>

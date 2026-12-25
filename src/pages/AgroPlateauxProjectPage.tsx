@@ -24,6 +24,8 @@ import {
 import { useLanguage } from '../lib/Language';
 import { CURRENCY_LIST, useCurrency, type CurrencyCode } from '../lib/CurrencyContext';
 import { AGRO_PLATEAUX_PROJECT } from '../data/agroPlateauxProject';
+import CampaignShareToolbar from '../components/CampaignShareToolbar';
+import { HORIZONXPERT_CONTACT } from '../lib/contact';
 
 type TabKey = 'overview' | 'products' | 'finance' | 'governance' | 'esg';
 
@@ -44,6 +46,10 @@ export default function AgroPlateauxProjectPage() {
 
   const [activeTab, setActiveTab] = useState<TabKey>('overview');
   const [selectedDebtCode, setSelectedDebtCode] = useState<'A' | 'C' | 'D' | 'E' | 'F'>('E');
+  const [pledgeTierXof, setPledgeTierXof] = useState<number>(100_000);
+  const [pledgeName, setPledgeName] = useState<string>('');
+  const [pledgePhone, setPledgePhone] = useState<string>('');
+  const [pledgeSent, setPledgeSent] = useState<boolean>(false);
 
   // Interactive currency converter widget state
   const [convAmount, setConvAmount] = useState<string>('250000000');
@@ -933,6 +939,125 @@ export default function AgroPlateauxProjectPage() {
               </article>
             </div>
           )}
+
+          
+          {/* VOLET B : TRANCHE PARTICIPATIVE & PRÉCOMMANDES PILOTES (15 M FCFA EN PARALLÈLE DU DOSSIER BANCAIRE) */}
+          <div
+            className="hx-v4-card"
+            style={{
+              marginTop: 26,
+              background: '#FFFFFF',
+              border: '1px solid #C8D9FA',
+              borderTop: '4px solid #F07814',
+            }}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12, alignItems: 'flex-start', marginBottom: 14 }}>
+              <div>
+                <span style={{ fontSize: 11, fontWeight: 800, color: '#F07814', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
+                  {fr ? 'VOLET B · FINANCEMENT PARTICIPATIF & PRÉCOMMANDES (PARALLÈLE AU DOSSIER BANCAIRE)' : 'TRACK B · PARTICIPATORY PRE-ORDERS & SEED CO-INVESTMENT (PARALLEL TO BANK DOSSIER)'}
+                </span>
+                <h2 style={{ margin: '6px 0 4px', fontSize: 20, color: '#010D38' }}>
+                  {fr ? `Tranche Amorçage & Précommandes : ${formatFromXof(15_000_000, { compact: true })}` : `Seed & Pre-Order Tranche: ${formatFromXof(15_000_000, { compact: true })}`}
+                </h2>
+                <p style={{ margin: 0, fontSize: 13.5, color: '#475569', maxWidth: 760, lineHeight: 1.55 }}>
+                  {fr
+                    ? 'En parallèle du crédit bancaire/bailleurs (250 M FCFA), cette tranche correspond à la ligne co-investisseurs & précommandes (15 M FCFA sur les 62,5 M FCFA d’apport promoteur). Elle permet aux particuliers, professionnels et membres de la diaspora de précommander les récoltes, parrainer l’irrigation solaire ou manifester un intérêt co-investisseur privé.'
+                    : 'Running alongside the 250M XOF bank/DFI dossier, this tranche corresponds to the 15M XOF co-investor & pre-order line inside the 62.5M XOF sponsor equity. Individuals, B2B buyers and diaspora partners can pre-order harvests, sponsor solar irrigation or register private co-investor interest.'}
+                </p>
+              </div>
+              <span style={{ background: '#EDF3FF', color: '#002382', fontWeight: 800, fontSize: 12, padding: '6px 12px', borderRadius: 999 }}>
+                {fr ? 'Renforce l’apport bancaire · Sans appel public à l’épargne' : 'Strengthens bank equity · Non-public commercial pre-orders'}
+              </span>
+            </div>
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: 10, marginBottom: 16 }}>
+              {[
+                { xof: 25_000, fr: 'Précommande Coffret Bien-Être', en: 'Wellness Harvest Pre-Order', subFr: 'Gingembre, curcuma & hibiscus séchés livrés sur 1re récolte', subEn: 'Dried ginger, turmeric & hibiscus box from 1st harvest' },
+                { xof: 100_000, fr: 'Lot Pro / Diaspora', en: 'Pro / Diaspora Pack', subFr: 'Avoir commercial intégral sur poudres inox & infusions', subEn: 'Full commercial credit on milled spices & infusions' },
+                { xof: 500_000, fr: 'Parrainage Irrigation Solaire', en: 'Solar Irrigation Sponsor', subFr: 'Mention partenaire + visite site Danyi Wetrope + lots annuels', subEn: 'Partner recognition + site visit + annual botanical boxes' },
+                { xof: 2_500_000, fr: 'Intérêt Co-Investisseur SAS', en: 'Private SAS Co-Investor', subFr: 'Placement privé bilatéral sous NDA (ouverture 20–30 % SAS OHADA)', subEn: 'Bilateral private placement under NDA (20–30% OHADA SAS)' },
+              ].map((tier) => {
+                const active = pledgeTierXof === tier.xof;
+                return (
+                  <button
+                    key={tier.xof}
+                    type="button"
+                    onClick={() => setPledgeTierXof(tier.xof)}
+                    style={{
+                      textAlign: 'left',
+                      padding: 13,
+                      borderRadius: 12,
+                      border: active ? '2px solid #0032A8' : '1px solid #D8E2F2',
+                      background: active ? '#EDF3FF' : '#F8FAFF',
+                      cursor: 'pointer',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: 4,
+                    }}
+                  >
+                    <strong style={{ fontSize: 16, color: '#002382' }}>{formatFromXof(tier.xof)}</strong>
+                    <span style={{ fontSize: 13, fontWeight: 700, color: '#010D38' }}>{fr ? tier.fr : tier.en}</span>
+                    <span style={{ fontSize: 11.8, color: '#475569', lineHeight: 1.4 }}>{fr ? tier.subFr : tier.subEn}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 10, alignItems: 'end', marginBottom: 16 }}>
+              <label style={{ fontSize: 12.5, fontWeight: 600, color: '#1E293B' }}>
+                {fr ? 'Votre nom ou organisation' : 'Your name or organization'}
+                <input
+                  value={pledgeName}
+                  onChange={(e) => setPledgeName(e.target.value)}
+                  placeholder={fr ? 'Ex. K. Mensah / Diaspora' : 'e.g. K. Mensah'}
+                  style={{ width: '100%', marginTop: 4, padding: '9px 11px', borderRadius: 9, border: '1px solid #CBD5E1' }}
+                />
+              </label>
+              <label style={{ fontSize: 12.5, fontWeight: 600, color: '#1E293B' }}>
+                {fr ? 'WhatsApp ou e-mail' : 'WhatsApp or email'}
+                <input
+                  value={pledgePhone}
+                  onChange={(e) => setPledgePhone(e.target.value)}
+                  placeholder="+228 ... / email@..."
+                  style={{ width: '100%', marginTop: 4, padding: '9px 11px', borderRadius: 9, border: '1px solid #CBD5E1' }}
+                />
+              </label>
+              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                <a
+                  href={`https://wa.me/${HORIZONXPERT_CONTACT.phones[0].whatsapp}?text=${encodeURIComponent(
+                    `Bonjour HORIZONXPERT, je souhaite participer au Volet B (Tranche 15 M FCFA) du Complexe Agro-Industriel Intégré des Plateaux — Palier : ${formatFromXof(pledgeTierXof)} (${pledgeTierXof.toLocaleString('fr-FR')} FCFA). Nom : ${pledgeName || 'Non précisé'} | Contact : ${pledgePhone || 'WhatsApp'}`
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setPledgeSent(true)}
+                  className="button button-champagne"
+                  style={{ background: '#F07814', borderColor: '#F07814', color: '#FFFFFF', fontWeight: 700, padding: '10px 14px', fontSize: 13 }}
+                >
+                  {fr ? 'Confirmer mon engagement' : 'Confirm my pledge'} <ArrowUpRight size={14} />
+                </a>
+                <Link
+                  to={`/invest?project=${p.slug}&instrument=equity`}
+                  className="button"
+                  style={{ background: '#0032A8', borderColor: '#0032A8', color: '#FFFFFF', padding: '10px 14px', fontSize: 13 }}
+                >
+                  {fr ? 'Formulaire investisseur' : 'Investor form'}
+                </Link>
+              </div>
+            </div>
+
+            {pledgeSent && (
+              <p style={{ margin: '0 0 14px', fontSize: 12.5, color: '#065F46', background: '#ECFDF5', padding: '8px 12px', borderRadius: 10 }}>
+                {fr
+                  ? 'Votre intention de participation a été préparée. Aucun prélèvement automatique n’est effectué sur le site : HORIZONXPERT confirme chaque précommande ou dossier bilatéral par écrit.'
+                  : 'Your participation intent is ready. No automatic charge is made online: HORIZONXPERT confirms every pre-order or bilateral dossier in writing.'}
+              </p>
+            )}
+
+            <CampaignShareToolbar
+              title={fr ? p.titleFr : p.titleEn}
+              summary={fr ? '32,5 ha projetés sur le plateau de Danyi (Togo) · Financement bancaire 250 M FCFA + Tranche participative 15 M FCFA' : '32.5 ha projected in Danyi Plateaux (Togo) · 250M XOF bank dossier + 15M XOF participatory tranche'}
+            />
+          </div>
 
           {/* 4 PARCOURS D'ENGAGEMENT QUALIFIÉS + APERÇU DATA ROOM 12 DOSSIERS */}
           <div
