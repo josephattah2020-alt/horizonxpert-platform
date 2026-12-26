@@ -12,18 +12,18 @@
     "test:static": "node scripts/test-hx-integration-v2-4-6.mjs && node scripts/test-hx-google-oauth-v2-4-7.mjs && node scripts/test-hx-integration-v2-4-9.mjs && node scripts/test-hx-rbac-ui-v2-4-10.mjs && node scripts/test-hx-public-search-v2-4-12.mjs && node scripts/test-hx-live-rbac-alignment-v2-4-13.mjs && node scripts/test-hx-project-territories-v2-4-14.mjs && node scripts/test-hx-module-cms-v2-4-16.mjs && node scripts/test-hx-editorial-refresh-v2-4-17.mjs && node scripts/test-hx-public-experience-v2-4-19.mjs && node scripts/test-hx-launch-workflows.mjs"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.49.0",
+    "lucide-react": "^1.96.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-router-dom": "^7.1.0",
-    "lucide-react": "^0.468.0",
-    "@supabase/supabase-js": "^2.49.0"
+    "react-router-dom": "^7.1.0"
   },
   "devDependencies": {
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",
-    "@vitejs/plugin-react": "^5.0.0",
+    "@vitejs/plugin-react": "^6.4.0",
     "typescript": "~5.7.2",
-    "vite": "^8.4.5"
+    "vite": "^8.4.6"
   },
   "allowScripts": {
     "esbuild@0.25.12": true
